@@ -1,0 +1,678 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T18:34:33+00:00",
+ "shots": [
+  {
+   "name": "write-decisions",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-accepted-or-draft",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#accepted-or-draft",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-accepted-or-draft--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-save",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#save-a-decision-to-actual-ai",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-save--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-exit-codes",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#exit-codes",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-exit-codes--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-two-files",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#the-two-files",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "concepts-two-files--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4838,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-rule-file",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#a-rule-file",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "concepts-rule-file--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4838,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-accepted-or-draft",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#accepted-or-draft",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "concepts-accepted-or-draft--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4838,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-where-from",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#where-decisions-come-from",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "concepts-where-from--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4838,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in-table",
+   "target": "http://127.0.0.1:3312/sign-in#signed-out-and-signed-in",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "sign-in-table--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3195,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in-sign-out",
+   "target": "http://127.0.0.1:3312/sign-in#sign-out",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "sign-in-sign-out--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3195,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-what-it-does",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#what-it-does-for-your-agent",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "skill-actual-what-it-does--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4177,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-invoking",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#invoking-it",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "skill-actual-invoking--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4177,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-references",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#reference-files",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "skill-actual-references--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4177,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "find-decisions--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4202,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions-duplicates",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions#duplicates-of-a-new-decision",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "find-decisions-duplicates--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4202,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting-signed-out",
+   "target": "http://127.0.0.1:3312/resources/troubleshooting#signed-out-of-actual-ai",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "troubleshooting-signed-out--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5377,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-publish",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#publish-change-and-archive-in-actual-ai",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-publish--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-change-files",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#change-decision-files-in-the-repository",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-change-files--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-refresh",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#keep-the-rule-files-in-step",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-refresh--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-send-all",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#send-every-decision-file-to-actual-ai",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions-send-all--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions-files",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions#decision-files-in-the-repository",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "find-decisions-files--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4202,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-accepted-or-draft",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#accepted-or-draft",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-accepted-or-draft--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-save",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#save-a-decision-to-actual-ai",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-save--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-exit-codes",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#exit-codes",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-exit-codes--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-two-files",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#the-two-files",
+   "size": "phone",
+   "scheme": "light",
+   "file": "concepts-two-files--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7048,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-rule-file",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#a-rule-file",
+   "size": "phone",
+   "scheme": "light",
+   "file": "concepts-rule-file--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7048,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-accepted-or-draft",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#accepted-or-draft",
+   "size": "phone",
+   "scheme": "light",
+   "file": "concepts-accepted-or-draft--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7048,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "concepts-where-from",
+   "target": "http://127.0.0.1:3312/concepts/decisions-and-rule-files#where-decisions-come-from",
+   "size": "phone",
+   "scheme": "light",
+   "file": "concepts-where-from--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7048,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in-table",
+   "target": "http://127.0.0.1:3312/sign-in#signed-out-and-signed-in",
+   "size": "phone",
+   "scheme": "light",
+   "file": "sign-in-table--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4689,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in-sign-out",
+   "target": "http://127.0.0.1:3312/sign-in#sign-out",
+   "size": "phone",
+   "scheme": "light",
+   "file": "sign-in-sign-out--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4689,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-what-it-does",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#what-it-does-for-your-agent",
+   "size": "phone",
+   "scheme": "light",
+   "file": "skill-actual-what-it-does--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6227,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-invoking",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#invoking-it",
+   "size": "phone",
+   "scheme": "light",
+   "file": "skill-actual-invoking--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6227,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "skill-actual-references",
+   "target": "http://127.0.0.1:3312/plugin/skills/actual#reference-files",
+   "size": "phone",
+   "scheme": "light",
+   "file": "skill-actual-references--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6227,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions",
+   "size": "phone",
+   "scheme": "light",
+   "file": "find-decisions--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6052,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions-duplicates",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions#duplicates-of-a-new-decision",
+   "size": "phone",
+   "scheme": "light",
+   "file": "find-decisions-duplicates--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6052,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting-signed-out",
+   "target": "http://127.0.0.1:3312/resources/troubleshooting#signed-out-of-actual-ai",
+   "size": "phone",
+   "scheme": "light",
+   "file": "troubleshooting-signed-out--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8335,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-publish",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#publish-change-and-archive-in-actual-ai",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-publish--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-change-files",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#change-decision-files-in-the-repository",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-change-files--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-refresh",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#keep-the-rule-files-in-step",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-refresh--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions-send-all",
+   "target": "http://127.0.0.1:3312/guides/write-and-draft-decisions#send-every-decision-file-to-actual-ai",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions-send-all--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "find-decisions-files",
+   "target": "http://127.0.0.1:3312/guides/find-existing-decisions#decision-files-in-the-repository",
+   "size": "phone",
+   "scheme": "light",
+   "file": "find-decisions-files--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6052,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
