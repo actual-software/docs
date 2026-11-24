@@ -1,0 +1,38 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T22:06:38+00:00",
+ "shots": [
+  {
+   "name": "composite-phone",
+   "target": "http://127.0.0.1:36763/composite/phone3.html",
+   "size": "860x1000",
+   "scheme": "light",
+   "file": "composite-phone--860x1000--light.png",
+   "viewport": [
+    860,
+    1000
+   ],
+   "page_height": 3316,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "composite-desktop",
+   "target": "composite of the today and proposed full-page shots",
+   "size": "1536x1000",
+   "scheme": "light",
+   "file": "composite-desktop--1536x1000--light.png",
+   "viewport": [
+    1536,
+    1000
+   ],
+   "page_height": 1346,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "tool": "ui_shots.py",
+  "made_at": "2026-11-24T21:58:22+00:00",
+  "shots": [
+    {
+      "name": "overview",
+      "target": "http://localhost:3712/cli/overview",
+      "size": "1440x900",
+      "scheme": "light",
+      "file": "overview--1440x900--light.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "page_height": 2380,
+      "sideways_px": 0,
+      "ok": true,
+      "console_errors": [],
+      "page_errors": []
+    },
+    {
+      "name": "overview",
+      "target": "http://localhost:3712/cli/overview",
+      "size": "390x844",
+      "scheme": "light",
+      "file": "overview--390x844--light.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "page_height": 3326,
+      "sideways_px": 0,
+      "ok": true,
+      "console_errors": [],
+      "page_errors": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T22:06:24+00:00",
+ "shots": [
+  {
+   "name": "stats-report",
+   "target": "http://localhost:3712/cli/stats#reading-the-report",
+   "size": "1440x900",
+   "scheme": "light",
+   "file": "stats-report--1440x900--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2435,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "stats-report",
+   "target": "http://localhost:3712/cli/stats#reading-the-report",
+   "size": "390x844",
+   "scheme": "light",
+   "file": "stats-report--390x844--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3205,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
