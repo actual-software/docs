@@ -24,17 +24,17 @@ You need Claude Code and a git repository you can commit to. For Codex, follow [
     [Install the plugin](/install-plugin) covers updates and installing the skill on its own.
   </Step>
   <Step title="Install the Actual CLI">
-    The plugin calls the `actual` command, which installs separately:
+    The plugin calls the `actual` command, which installs separately. With Homebrew:
 
-    <CodeGroup>
-    ```bash Homebrew
+    ```bash
     brew install actual-software/actual/actual
     ```
 
-    ```bash npm
+    Or with npm:
+
+    ```bash
     npm install -g @actualai/actual
     ```
-    </CodeGroup>
 
     Check it with `actual --version`. If you run `/actual` before installing the CLI, the skill offers to install it with npm. On Linux, the prebuilt binary needs glibc 2.39 or newer; [Install the CLI](/install-cli) has the other options.
   </Step>

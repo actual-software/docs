@@ -26,15 +26,17 @@ Signed-out telemetry is pseudonymous, not anonymous. The installation id stays t
 
 ## Turning telemetry off
 
-<CodeGroup>
-```bash Every run
+For every run:
+
+```bash
 actual config set telemetry.enabled false
 ```
 
-```bash One process
+For one process:
+
+```bash
 export ACTUAL_NO_TELEMETRY=1
 ```
-</CodeGroup>
 
 `telemetry.enabled: false` in `~/.actualai/actual/config.yaml` stops every telemetry event, the plugin's hook runs included. `ACTUAL_NO_TELEMETRY`, with any non-empty value, does the same for one process and the commands it starts, which suits CI. Change the setting while no `actual adr-bot` run is in progress, because a running one can save the old value back when it ends.
 
