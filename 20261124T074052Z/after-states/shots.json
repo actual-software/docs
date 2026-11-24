@@ -1,6 +1,6 @@
 {
  "tool": "ui_shots.py states",
- "made_at": "2026-11-24T07:04:35+00:00",
+ "made_at": "2026-11-24T07:40:28+00:00",
  "sweep": {
   "screens": {
    "introduction": {
@@ -59,46 +59,46 @@
    }
   },
   "timings": {
-   "seconds": 34.3,
+   "seconds": 33.9,
    "frames": {
-    "phone light": 14.8,
-    "phone dark": 20.9,
-    "desktop dark": 25.7,
-    "desktop light": 27.6
+    "phone light": 16.8,
+    "phone dark": 22.7,
+    "desktop dark": 25.8,
+    "desktop light": 27.4
    },
    "steps": {
     "phone light": {
-     "load": 8.6,
-     "forced": 0.9,
-     "pictures": 1.3,
-     "openers": 7.2,
+     "load": 10.2,
+     "forced": 0.8,
+     "pictures": 1.1,
+     "openers": 8.6,
      "presses": 0.0,
      "extremes": 0.0
     },
     "phone dark": {
-     "load": 16.0,
-     "forced": 0.9,
-     "pictures": 0.4,
+     "load": 16.9,
+     "forced": 1.5,
+     "pictures": 0.6,
      "openers": 0.0,
      "presses": 0.0,
-     "extremes": 13.8
+     "extremes": 14.9
     },
     "desktop dark": {
-     "load": 17.5,
-     "forced": 3.4,
-     "pictures": 1.8,
+     "load": 17.6,
+     "forced": 4.0,
+     "pictures": 0.7,
      "openers": 0.0,
-     "presses": 14.8,
+     "presses": 13.3,
      "extremes": 0.0
     },
     "desktop light": {
-     "load": 13.3,
-     "forced": 3.8,
-     "pictures": 3.5,
-     "openers": 10.2,
+     "load": 12.2,
+     "forced": 5.0,
+     "pictures": 3.3,
+     "openers": 8.7,
      "presses": 0.0,
      "extremes": 0.0,
-     "kept": 4.2
+     "kept": 4.5
     }
    }
   },
@@ -148,13 +148,6 @@
    "name": "introduction-hover-a-text-shadow-0-2px-0-0-currentcolor-0-2p",
    "size": "desktop",
    "scheme": "dark",
-   "file": "introduction--desktop--dark--hover--2.png",
-   "ok": true
-  },
-  {
-   "name": "introduction-hover-a-text-shadow-0-2px-0-0-currentcolor-0-2p",
-   "size": "desktop",
-   "scheme": "light",
    "file": "introduction--desktop--light--hover--4.png",
    "ok": true
   },
@@ -162,7 +155,7 @@
    "name": "introduction-hover-a-h-fit",
    "size": "desktop",
    "scheme": "dark",
-   "file": "introduction--desktop--dark--hover--3.png",
+   "file": "introduction--desktop--dark--hover--2.png",
    "ok": true
   },
   {
@@ -190,28 +183,28 @@
    "name": "introduction-touch-target-button-span-line-clamp-1-aspect-sq",
    "size": "phone",
    "scheme": "light",
-   "file": "introduction--phone--dark--touch-target--3.png",
+   "file": "introduction--phone--dark--touch-target--4.png",
    "ok": true
   },
   {
    "name": "introduction-touch-target-button-after-inset-y-2-after-left-",
    "size": "phone",
    "scheme": "light",
-   "file": "introduction--phone--dark--touch-target--2.png",
+   "file": "introduction--phone--dark--touch-target--3.png",
    "ok": true
   },
   {
    "name": "introduction-touch-target-button-bg-background-light-border-",
    "size": "phone",
    "scheme": "light",
-   "file": "introduction--phone--light--touch-target--2.png",
+   "file": "introduction--phone--light--touch-target--1.png",
    "ok": true
   },
   {
    "name": "introduction-touch-target-button-dark-hover-text-gray-300-da",
    "size": "phone",
    "scheme": "light",
-   "file": "introduction--phone--light--touch-target--1.png",
+   "file": "introduction--phone--dark--touch-target--2.png",
    "ok": true
   },
   {
@@ -225,7 +218,7 @@
    "name": "quickstart-contrast-a-dark-hover-text-gray-300-dark-text-gra",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--contrast--3.png",
+   "file": "quickstart--phone--light--contrast--2.png",
    "ok": true
   },
   {
@@ -239,14 +232,7 @@
    "name": "quickstart-hover-a-text-shadow-0-2px-0-0-currentcolor-0-2px-",
    "size": "desktop",
    "scheme": "dark",
-   "file": "quickstart--desktop--dark--hover--4.png",
-   "ok": true
-  },
-  {
-   "name": "quickstart-hover-a-text-shadow-0-2px-0-0-currentcolor-0-2px-",
-   "size": "desktop",
-   "scheme": "light",
-   "file": "quickstart--desktop--light--hover--9.png",
+   "file": "quickstart--desktop--light--hover--10.png",
    "ok": true
   },
   {
@@ -281,49 +267,49 @@
    "name": "quickstart-hover-div-scroll-area-fade-size-32px-base-ui-disa",
    "size": "desktop",
    "scheme": "dark",
-   "file": "quickstart--desktop--dark--hover--5.png",
+   "file": "quickstart--desktop--dark--hover--3.png",
    "ok": true
   },
   {
    "name": "quickstart-hover-div-scroll-area-fade-size-32px-base-ui-disa",
    "size": "desktop",
    "scheme": "dark",
-   "file": "quickstart--desktop--light--hover--10.png",
+   "file": "quickstart--desktop--light--hover--9.png",
    "ok": true
   },
   {
    "name": "quickstart-touch-target-button-span-line-clamp-1-aspect-squa",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--touch-target--7.png",
+   "file": "quickstart--phone--light--touch-target--6.png",
    "ok": true
   },
   {
    "name": "quickstart-touch-target-button-code-block-has-data-fade-over",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--touch-target--8.png",
+   "file": "quickstart--phone--light--touch-target--7.png",
    "ok": true
   },
   {
    "name": "quickstart-touch-target-button-after-inset-y-2-after-left-1-",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--touch-target--5.png",
+   "file": "quickstart--phone--light--touch-target--4.png",
    "ok": true
   },
   {
    "name": "quickstart-touch-target-button-bg-background-light-border-bo",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--touch-target--6.png",
+   "file": "quickstart--phone--light--touch-target--5.png",
    "ok": true
   },
   {
    "name": "quickstart-touch-target-button-dark-hover-text-gray-300-dark",
    "size": "phone",
    "scheme": "light",
-   "file": "quickstart--phone--light--touch-target--4.png",
+   "file": "quickstart--phone--light--touch-target--3.png",
    "ok": true
   },
   {
@@ -382,21 +368,6 @@
    "detail": "no visible change on hover",
    "state": "hover",
    "selector": "#\\/ > a:nth-of-type(1)",
-   "file": "introduction--desktop--dark--hover--2.png"
-  },
-  {
-   "check": "hover",
-   "rule": "Usable",
-   "meaning": "no visible change on hover",
-   "screen": "introduction",
-   "kind": "a.[text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor].dark:hover:text-gray-300.dark:text-gray-200.flex.font-medium.gap-2.group.h-full.hover:text-gray-800.items-center.link.nav-tabs-item.relative.text-gray-800",
-   "count": 1,
-   "frames": [
-    "desktop light"
-   ],
-   "detail": "no visible change on hover",
-   "state": "hover",
-   "selector": "#navbar > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
    "file": "introduction--desktop--light--hover--4.png"
   },
   {
@@ -413,7 +384,7 @@
    "detail": "no visible change on hover",
    "state": "hover",
    "selector": "#footer > div:nth-of-type(1) > a:nth-of-type(1)",
-   "file": "introduction--desktop--dark--hover--3.png"
+   "file": "introduction--desktop--dark--hover--2.png"
   },
   {
    "check": "hover",
@@ -477,7 +448,7 @@
    "detail": "34 x 34 px, under 44 px",
    "state": "rest",
    "selector": "#base-ui-_R_1mcdeehkd74t9_",
-   "file": "introduction--phone--dark--touch-target--3.png"
+   "file": "introduction--phone--dark--touch-target--4.png"
   },
   {
    "check": "touch-target",
@@ -493,7 +464,7 @@
    "detail": "20 x 28 px, under 44 px",
    "state": "rest",
    "selector": "#navbar > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
-   "file": "introduction--phone--dark--touch-target--2.png"
+   "file": "introduction--phone--dark--touch-target--3.png"
   },
   {
    "check": "touch-target",
@@ -509,7 +480,7 @@
    "detail": "125 x 34 px, under 44 px",
    "state": "rest",
    "selector": "#header > div:nth-of-type(3) > button:nth-of-type(1)",
-   "file": "introduction--phone--light--touch-target--2.png"
+   "file": "introduction--phone--light--touch-target--1.png"
   },
   {
    "check": "touch-target",
@@ -525,7 +496,7 @@
    "detail": "32 x 32 px, under 44 px",
    "state": "rest",
    "selector": "#search-bar-entry-mobile",
-   "file": "introduction--phone--light--touch-target--1.png"
+   "file": "introduction--phone--dark--touch-target--2.png"
   },
   {
    "check": "open-label",
@@ -558,7 +529,7 @@
    "detail": "at rest 2.58:1 (rgb(158, 162, 161) on rgb(255, 255, 255))",
    "state": "rest",
    "selector": "#footer > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
-   "file": "quickstart--phone--light--contrast--3.png"
+   "file": "quickstart--phone--light--contrast--2.png"
   },
   {
    "check": "contrast",
@@ -589,22 +560,7 @@
    "detail": "no visible change on hover",
    "state": "hover",
    "selector": "#\\/quickstart > a:nth-of-type(1)",
-   "file": "quickstart--desktop--dark--hover--4.png"
-  },
-  {
-   "check": "hover",
-   "rule": "Usable",
-   "meaning": "no visible change on hover",
-   "screen": "quickstart",
-   "kind": "a.[text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor].dark:hover:text-gray-300.dark:text-gray-200.flex.font-medium.gap-2.group.h-full.hover:text-gray-800.items-center.link.nav-tabs-item.relative.text-gray-800",
-   "count": 1,
-   "frames": [
-    "desktop light"
-   ],
-   "detail": "no visible change on hover",
-   "state": "hover",
-   "selector": "#navbar > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)",
-   "file": "quickstart--desktop--light--hover--9.png"
+   "file": "quickstart--desktop--light--hover--10.png"
   },
   {
    "check": "hover",
@@ -684,7 +640,7 @@
    "detail": "no visible change on hover",
    "state": "hover",
    "selector": "#content > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
-   "file": "quickstart--desktop--dark--hover--5.png"
+   "file": "quickstart--desktop--dark--hover--3.png"
   },
   {
    "check": "hover",
@@ -700,7 +656,7 @@
    "detail": "no visible change on hover",
    "state": "hover",
    "selector": "#sidebar-content > div:nth-of-type(1)",
-   "file": "quickstart--desktop--light--hover--10.png"
+   "file": "quickstart--desktop--light--hover--9.png"
   },
   {
    "check": "touch-target",
@@ -716,7 +672,7 @@
    "detail": "34 x 34 px, under 44 px",
    "state": "rest",
    "selector": "#base-ui-_R_1mcdeehkd74t9_",
-   "file": "quickstart--phone--light--touch-target--7.png"
+   "file": "quickstart--phone--light--touch-target--6.png"
   },
   {
    "check": "touch-target",
@@ -732,7 +688,7 @@
    "detail": "26 x 26 px, under 44 px",
    "state": "rest",
    "selector": "#base-ui-_R_1uamb9deehkd74t9_ > button:nth-of-type(1)",
-   "file": "quickstart--phone--light--touch-target--8.png"
+   "file": "quickstart--phone--light--touch-target--7.png"
   },
   {
    "check": "touch-target",
@@ -748,7 +704,7 @@
    "detail": "20 x 28 px, under 44 px",
    "state": "rest",
    "selector": "#navbar > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
-   "file": "quickstart--phone--light--touch-target--5.png"
+   "file": "quickstart--phone--light--touch-target--4.png"
   },
   {
    "check": "touch-target",
@@ -764,7 +720,7 @@
    "detail": "125 x 34 px, under 44 px",
    "state": "rest",
    "selector": "#header > div:nth-of-type(3) > button:nth-of-type(1)",
-   "file": "quickstart--phone--light--touch-target--6.png"
+   "file": "quickstart--phone--light--touch-target--5.png"
   },
   {
    "check": "touch-target",
@@ -780,7 +736,7 @@
    "detail": "32 x 32 px, under 44 px",
    "state": "rest",
    "selector": "#search-bar-entry-mobile",
-   "file": "quickstart--phone--light--touch-target--4.png"
+   "file": "quickstart--phone--light--touch-target--3.png"
   },
   {
    "check": "open-label",
