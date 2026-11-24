@@ -1,10 +1,10 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-11-24T08:33:23+00:00",
+ "made_at": "2026-11-24T19:20:36+00:00",
  "shots": [
   {
    "name": "install-plugin-skill-on-its-own",
-   "target": "http://127.0.0.1:3342/install-plugin#the-skill-on-its-own",
+   "target": "http://127.0.0.1:3394/install-plugin#the-skill-on-its-own",
    "size": "desktop",
    "scheme": "light",
    "file": "install-plugin-skill-on-its-own--desktop--light.png",
@@ -20,7 +20,7 @@
   },
   {
    "name": "install-plugin-requirements",
-   "target": "http://127.0.0.1:3342/install-plugin#requirements",
+   "target": "http://127.0.0.1:3394/install-plugin#requirements",
    "size": "desktop",
    "scheme": "light",
    "file": "install-plugin-requirements--desktop--light.png",
@@ -36,7 +36,7 @@
   },
   {
    "name": "plugin-skill-actual",
-   "target": "http://127.0.0.1:3342/plugin/skills/actual",
+   "target": "http://127.0.0.1:3394/plugin/skills/actual",
    "size": "desktop",
    "scheme": "light",
    "file": "plugin-skill-actual--desktop--light.png",
@@ -52,7 +52,7 @@
   },
   {
    "name": "install-plugin-skill-on-its-own",
-   "target": "http://127.0.0.1:3342/install-plugin#the-skill-on-its-own",
+   "target": "http://127.0.0.1:3394/install-plugin#the-skill-on-its-own",
    "size": "phone",
    "scheme": "light",
    "file": "install-plugin-skill-on-its-own--phone--light.png",
@@ -68,7 +68,7 @@
   },
   {
    "name": "install-plugin-requirements",
-   "target": "http://127.0.0.1:3342/install-plugin#requirements",
+   "target": "http://127.0.0.1:3394/install-plugin#requirements",
    "size": "phone",
    "scheme": "light",
    "file": "install-plugin-requirements--phone--light.png",
@@ -84,7 +84,7 @@
   },
   {
    "name": "plugin-skill-actual",
-   "target": "http://127.0.0.1:3342/plugin/skills/actual",
+   "target": "http://127.0.0.1:3394/plugin/skills/actual",
    "size": "phone",
    "scheme": "light",
    "file": "plugin-skill-actual--phone--light.png",

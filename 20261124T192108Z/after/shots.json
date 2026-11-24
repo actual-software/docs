@@ -1,10 +1,10 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-11-24T08:41:01+00:00",
+ "made_at": "2026-11-24T19:20:21+00:00",
  "shots": [
   {
    "name": "install-plugin-skill-on-its-own",
-   "target": "http://127.0.0.1:3341/install-plugin#the-skill-on-its-own",
+   "target": "http://127.0.0.1:3393/install-plugin#the-skill-on-its-own",
    "size": "desktop",
    "scheme": "light",
    "file": "install-plugin-skill-on-its-own--desktop--light.png",
@@ -20,7 +20,7 @@
   },
   {
    "name": "install-plugin-requirements",
-   "target": "http://127.0.0.1:3341/install-plugin#requirements",
+   "target": "http://127.0.0.1:3393/install-plugin#requirements",
    "size": "desktop",
    "scheme": "light",
    "file": "install-plugin-requirements--desktop--light.png",
@@ -36,7 +36,7 @@
   },
   {
    "name": "plugin-skill-actual",
-   "target": "http://127.0.0.1:3341/plugin/skills/actual",
+   "target": "http://127.0.0.1:3393/plugin/skills/actual",
    "size": "desktop",
    "scheme": "light",
    "file": "plugin-skill-actual--desktop--light.png",
@@ -52,7 +52,7 @@
   },
   {
    "name": "plugin-skill-adr-draft",
-   "target": "http://127.0.0.1:3341/plugin/skills/adr-draft",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-draft",
    "size": "desktop",
    "scheme": "light",
    "file": "plugin-skill-adr-draft--desktop--light.png",
@@ -60,7 +60,23 @@
     1440,
     900
    ],
-   "page_height": 5288,
+   "page_height": 5308,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill-adr-draft-signed-in",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-draft#signed-out-and-signed-in",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "plugin-skill-adr-draft-signed-in--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5308,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -68,7 +84,7 @@
   },
   {
    "name": "plugin-skill-adr-bootstrap",
-   "target": "http://127.0.0.1:3341/plugin/skills/adr-bootstrap",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-bootstrap",
    "size": "desktop",
    "scheme": "light",
    "file": "plugin-skill-adr-bootstrap--desktop--light.png",
@@ -84,7 +100,7 @@
   },
   {
    "name": "install-plugin-skill-on-its-own",
-   "target": "http://127.0.0.1:3341/install-plugin#the-skill-on-its-own",
+   "target": "http://127.0.0.1:3393/install-plugin#the-skill-on-its-own",
    "size": "phone",
    "scheme": "light",
    "file": "install-plugin-skill-on-its-own--phone--light.png",
@@ -100,7 +116,7 @@
   },
   {
    "name": "install-plugin-requirements",
-   "target": "http://127.0.0.1:3341/install-plugin#requirements",
+   "target": "http://127.0.0.1:3393/install-plugin#requirements",
    "size": "phone",
    "scheme": "light",
    "file": "install-plugin-requirements--phone--light.png",
@@ -116,7 +132,7 @@
   },
   {
    "name": "plugin-skill-actual",
-   "target": "http://127.0.0.1:3341/plugin/skills/actual",
+   "target": "http://127.0.0.1:3393/plugin/skills/actual",
    "size": "phone",
    "scheme": "light",
    "file": "plugin-skill-actual--phone--light.png",
@@ -132,7 +148,7 @@
   },
   {
    "name": "plugin-skill-adr-draft",
-   "target": "http://127.0.0.1:3341/plugin/skills/adr-draft",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-draft",
    "size": "phone",
    "scheme": "light",
    "file": "plugin-skill-adr-draft--phone--light.png",
@@ -140,7 +156,23 @@
     390,
     844
    ],
-   "page_height": 7882,
+   "page_height": 7902,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill-adr-draft-signed-in",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-draft#signed-out-and-signed-in",
+   "size": "phone",
+   "scheme": "light",
+   "file": "plugin-skill-adr-draft-signed-in--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7902,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -148,7 +180,7 @@
   },
   {
    "name": "plugin-skill-adr-bootstrap",
-   "target": "http://127.0.0.1:3341/plugin/skills/adr-bootstrap",
+   "target": "http://127.0.0.1:3393/plugin/skills/adr-bootstrap",
    "size": "phone",
    "scheme": "light",
    "file": "plugin-skill-adr-bootstrap--phone--light.png",
