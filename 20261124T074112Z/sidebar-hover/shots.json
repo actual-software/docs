@@ -1,0 +1,34 @@
+{
+ "made_at": "2026-11-24T07:41:12+00:00",
+ "shots": [
+  {
+   "name": "sidebar-scrollbar-light",
+   "target": "http://127.0.0.1:3311/",
+   "size": "60x400",
+   "scheme": "light",
+   "file": "sidebar-light-strip.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sidebar-scrollbar-dark",
+   "target": "http://127.0.0.1:3311/",
+   "size": "60x400",
+   "scheme": "dark",
+   "file": "sidebar-dark-strip.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ],
+ "tool": "ui_shots.py"
+}
