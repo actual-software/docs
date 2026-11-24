@@ -1,0 +1,116 @@
+name: CLI release
+
+# For each new Actual CLI release, regenerate the CLI reference from the
+# release's help text, add its CHANGELOG section to the Changelog page and
+# open one pull request for a person to approve. Every run also merges the
+# open pull requests labelled awaits-cli-release whose conditions the latest
+# release meets (see CONTRIBUTING.md). actual-cli is public, so the workflow's
+# own token reads it; the job writes only to this repository.
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to document, such as v0.17.0 (default: the latest release)"
+        required: false
+        default: ""
+      regenerate:
+        description: "Regenerate even when the pages already describe that release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cli-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the release to document
+        id: find
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_REGENERATE: ${{ inputs.regenerate }}
+        run: |
+          args=(find --tag "$INPUT_TAG")
+          if [ "$INPUT_REGENERATE" = "true" ]; then args+=(--force); fi
+          python3 scripts/release_job.py "${args[@]}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Download and verify the release
+        if: steps.find.outputs.needed == 'true'
+        env:
+          TAG: ${{ steps.find.outputs.tag }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cli"
+          cd "$RUNNER_TEMP/cli"
+          gh release download "$TAG" --repo actual-software/actual-cli --pattern actual-linux-x64.tar.gz --pattern SHA256SUMS
+          grep ' actual-linux-x64.tar.gz$' SHA256SUMS | sha256sum --check --strict -
+          tar -xzf actual-linux-x64.tar.gz
+          ./actual --version
+          gh api "repos/actual-software/actual-cli/contents/CHANGELOG.md?ref=$TAG" -H "Accept: application/vnd.github.raw" > CHANGELOG.md
+          gh release view "$TAG" --repo actual-software/actual-cli --json body --jq .body > release-notes.md
+
+      - name: Regenerate the reference and the changelog
+        if: steps.find.outputs.needed == 'true'
+        env:
+          TAG: ${{ steps.find.outputs.tag }}
+          DATE: ${{ steps.find.outputs.date }}
+        run: |
+          python3 scripts/cli_reference.py reference --binary "$RUNNER_TEMP/cli/actual" --tag "$TAG" --date "$DATE"
+          python3 scripts/cli_reference.py changelog --changelog "$RUNNER_TEMP/cli/CHANGELOG.md" --tag "$TAG" --notes "$RUNNER_TEMP/cli/release-notes.md" --date "$DATE"
+
+      - uses: actions/setup-node@v4
+        if: steps.find.outputs.needed == 'true'
+        with:
+          node-version: "22"
+
+      - name: Check the site
+        if: steps.find.outputs.needed == 'true'
+        run: |
+          npm install --global mint@4.3.88
+          mint validate
+          mint broken-links
+
+      - name: Open the pull request
+        if: steps.find.outputs.needed == 'true'
+        env:
+          TAG: ${{ steps.find.outputs.tag }}
+          BRANCH: ${{ steps.find.outputs.branch }}
+          DOCUMENTED: ${{ steps.find.outputs.documented }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add --all cli docs.json snippets resources/changelog.mdx
+          if git diff --cached --quiet; then
+            echo "The pages already match $TAG, so there is nothing to open."
+            exit 0
+          fi
+          git commit -m "docs: CLI reference and changelog for Actual CLI $TAG"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Regenerates the CLI reference from the help text of Actual CLI $TAG and adds its changelog section to the Changelog page. Before this, the pages described ${DOCUMENTED:-no release}."
+            echo
+            echo "The release job (\`.github/workflows/cli-release.yml\`) opened this. Main needs an approving review, so check the diff, approve and squash-merge. A command the release added sits under **Other commands** in \`docs.json\` until someone moves it into a group."
+            echo
+            echo "Release: https://github.com/actual-software/actual-cli/releases/tag/$TAG"
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$BRANCH" --title "CLI reference and changelog for Actual CLI $TAG" --body-file "$RUNNER_TEMP/body.md"
+
+      - name: Merge the docs pull requests that waited for a release
+        if: ${{ !cancelled() && steps.find.outcome == 'success' }}
+        env:
+          LATEST_TAG: ${{ steps.find.outputs.latest_tag }}
+        run: python3 scripts/release_job.py merge-waiting --tag "$LATEST_TAG"

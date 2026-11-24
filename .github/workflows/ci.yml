@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mint:
+    name: Mintlify checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the Mintlify CLI
+        run: npm install --global mint@4.3.88
+      - name: Build (mint validate)
+        run: mint validate
+      - name: Links (mint broken-links)
+        run: mint broken-links
+      - name: Contrast and alt text (mint a11y)
+        run: mint a11y
+
+  scripts:
+    name: Release job scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
