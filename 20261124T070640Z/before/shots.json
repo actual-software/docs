@@ -1,0 +1,134 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T06:56:58+00:00",
+ "shots": [
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3312/",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "introduction--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1171,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3312/quickstart",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "quickstart--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1826,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3312/",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "introduction--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1171,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3312/quickstart",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "quickstart--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1826,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3312/",
+   "size": "phone",
+   "scheme": "light",
+   "file": "introduction--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 1433,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3312/quickstart",
+   "size": "phone",
+   "scheme": "light",
+   "file": "quickstart--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 2208,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3312/",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "introduction--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 1433,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3312/quickstart",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "quickstart--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 2208,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

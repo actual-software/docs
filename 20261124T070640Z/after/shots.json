@@ -1,0 +1,326 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T07:04:01+00:00",
+ "shots": [
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3311/",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "introduction--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1351,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3311/quickstart",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "quickstart--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "cli-plan-check",
+   "target": "http://127.0.0.1:3311/cli/plan-check",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "cli-plan-check--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3105,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill",
+   "target": "http://127.0.0.1:3311/plugin/skills/actual",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "plugin-skill--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3348,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3311/resources/troubleshooting",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "troubleshooting--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5293,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3311/",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "introduction--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1351,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3311/quickstart",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "quickstart--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "cli-plan-check",
+   "target": "http://127.0.0.1:3311/cli/plan-check",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "cli-plan-check--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3105,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill",
+   "target": "http://127.0.0.1:3311/plugin/skills/actual",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "plugin-skill--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3348,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3311/resources/troubleshooting",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "troubleshooting--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5293,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3311/",
+   "size": "phone",
+   "scheme": "light",
+   "file": "introduction--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 2085,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3311/quickstart",
+   "size": "phone",
+   "scheme": "light",
+   "file": "quickstart--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3995,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "cli-plan-check",
+   "target": "http://127.0.0.1:3311/cli/plan-check",
+   "size": "phone",
+   "scheme": "light",
+   "file": "cli-plan-check--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6135,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill",
+   "target": "http://127.0.0.1:3311/plugin/skills/actual",
+   "size": "phone",
+   "scheme": "light",
+   "file": "plugin-skill--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4890,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3311/resources/troubleshooting",
+   "size": "phone",
+   "scheme": "light",
+   "file": "troubleshooting--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8139,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "introduction",
+   "target": "http://127.0.0.1:3311/",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "introduction--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 2085,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3311/quickstart",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "quickstart--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3995,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "cli-plan-check",
+   "target": "http://127.0.0.1:3311/cli/plan-check",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "cli-plan-check--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6135,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-skill",
+   "target": "http://127.0.0.1:3311/plugin/skills/actual",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "plugin-skill--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4890,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3311/resources/troubleshooting",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "troubleshooting--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8139,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
