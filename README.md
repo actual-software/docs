@@ -1,55 +1,33 @@
-# Mintlify Starter Kit
+# docs.actual.ai
 
-Use the starter kit to get your docs deployed and ready to customize.
+Source of the documentation site for the Actual.AI Plugin: the Actual CLI and the plugin that checks a coding agent's plans and changes against a team's architecture decisions in Claude Code and Codex. The site is built with [Mintlify](https://mintlify.com), which deploys `main` on every push.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Layout
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+| Path | What it holds |
+| --- | --- |
+| `docs.json` | Navigation, theme, logos and links |
+| `index.mdx`, `quickstart.mdx`, `install-*.mdx`, `sign-in.mdx`, `concepts/`, `guides/` | The Documentation tab |
+| `cli/` | The CLI reference, generated from each release's help text, plus two hand-written pages |
+| `plugin/` | The plugin reference |
+| `resources/` | Troubleshooting, privacy and the changelog |
+| `snippets/cli-version.mdx` | The Actual CLI version the pages describe |
+| `scripts/` | The release job's generator and GitHub steps, with their tests |
+| `.github/workflows/` | CI (`ci.yml`) and the release job (`cli-release.yml`) |
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
+## Preview
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
+npm install --global mint@4.3.88
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+The preview runs at http://localhost:3000.
 
-## Publishing changes
+## Release job
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+`.github/workflows/cli-release.yml` runs every six hours and on demand. When actual-cli publishes a release, it regenerates the CLI reference from the release's help text, adds the release's changelog section to the Changelog page and opens one pull request for review. Each run also merges the open pull requests labelled `awaits-cli-release` whose conditions the latest release meets. `CONTRIBUTING.md` describes both.
 
-## Need help?
+## Contributing
 
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+See [CONTRIBUTING.md](CONTRIBUTING.md).

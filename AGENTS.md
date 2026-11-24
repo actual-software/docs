@@ -1,37 +1,10 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Instructions for coding agents
 
-# Documentation project instructions
+This repository is docs.actual.ai, the Mintlify site for the Actual.AI Plugin. Read `CONTRIBUTING.md` before changing a page: it sets the released-only rule, the product names, which files the release job generates and how a pull request waits for a CLI release.
 
-## About this project
-
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
-
-## Terminology
-
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
-
-## Style preferences
-
-{/* Add any project-specific style rules below */}
-
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
-
-## Content boundaries
-
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- Pages are MDX with YAML frontmatter (`title`, `description`); `docs.json` holds the navigation. A new page needs a `docs.json` entry.
+- MDX is strict: put any `<`, `>`, `{` or `}` in prose inside backticks, and use `{/* ... */}` for comments.
+- Don't edit the generated part of `cli/<command>.mdx`, `cli/overview.mdx`, `snippets/cli-version.mdx` or the `Actual CLI` changelog entries; regenerate them with `scripts/cli_reference.py`.
+- Check every command, flag, default and version against the released Actual CLI (`actual <command> --help`) and the plugin on actual-skill `main`.
+- Before finishing, run `mint validate`, `mint broken-links` and `mint a11y` (mint 4.3.88), and `python3 -m unittest discover -s scripts/tests` when you change `scripts/`.
+- If you can run shell commands, `mint instructions` prints Mintlify's current guidance for its CLI.

@@ -1,53 +1,179 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Actual.AI Plugin",
+  "description": "Documentation for the Actual.AI Plugin: the Actual CLI and the plugin that checks your coding agent's plans and changes against your team's architecture decisions in Claude Code and Codex.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#047857",
+    "light": "#06E58B",
+    "dark": "#047857"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.png",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png",
+    "href": "https://actual.ai"
+  },
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart",
+              "install-plugin",
+              "install-cli",
+              "sign-in"
+            ]
+          },
+          {
+            "group": "Concepts",
+            "pages": [
+              "concepts/how-it-works",
+              "concepts/decisions-and-rule-files",
+              "concepts/plan-and-change-checks"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/write-and-draft-decisions",
+              "guides/find-existing-decisions",
+              "guides/context-files-with-adr-bot",
+              "guides/rule-briefs",
+              "guides/ask-the-advisor",
+              "guides/overrides",
+              "guides/unattended-agents-and-ci",
+              "guides/codex"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "cli/overview"
+            ]
+          },
+          {
+            "group": "Checks",
+            "pages": [
+              "cli/plan-check",
+              "cli/impl-check",
+              "cli/check-override"
+            ]
+          },
+          {
+            "group": "Rules and decisions",
+            "pages": [
+              "cli/rules",
+              "cli/adr",
+              "cli/adr-bot",
+              "cli/advisor"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "cli/login",
+              "cli/logout",
+              "cli/whoami",
+              "cli/auth",
+              "cli/mint-token"
+            ]
+          },
+          {
+            "group": "Setup and upkeep",
+            "pages": [
+              "cli/config",
+              "cli/runners",
+              "cli/models",
+              "cli/cache",
+              "cli/status",
+              "cli/session",
+              "cli/version",
+              "cli/self-update"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "cli/configuration-keys",
+              "cli/environment-variables"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Plugin reference",
+        "groups": [
+          {
+            "group": "Skills",
+            "pages": [
+              "plugin/skills/actual"
+            ]
+          },
+          {
+            "group": "Plugin",
+            "pages": [
+              "plugin/slash-command",
+              "plugin/hooks",
+              "plugin/settings"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/troubleshooting",
+              "resources/privacy-and-telemetry",
+              "resources/changelog"
+            ]
+          }
         ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "Actual CLI on GitHub",
+          "href": "https://github.com/actual-software/actual-cli",
+          "icon": "github"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "Plugin on GitHub",
+          "href": "https://github.com/actual-software/actual-skill",
+          "icon": "github"
+        },
+        {
+          "anchor": "actual.ai",
+          "href": "https://actual.ai",
+          "icon": "globe"
         }
       ]
     }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
   },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "https://github.com/actual-software/actual-cli/issues/new/choose"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open Actual AI",
+      "href": "https://app.actual.ai"
     }
   },
   "contextual": {
@@ -64,9 +190,7 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/actual-software"
     }
   }
 }
