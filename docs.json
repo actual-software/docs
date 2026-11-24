@@ -116,7 +116,9 @@
           {
             "group": "Skills",
             "pages": [
-              "plugin/skills/actual"
+              "plugin/skills/actual",
+              "plugin/skills/adr-draft",
+              "plugin/skills/adr-bootstrap"
             ]
           },
           {
