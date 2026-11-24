@@ -57,7 +57,7 @@ A runner that isn't installed or signed in stops the command with exit code 2 an
 
 ## Signed out of Actual AI
 
-`actual advisor` stops with "Not signed in to Actual AI" (exit code 2) when there's no sign-in. The `actual adr` commands only Actual AI can run, such as `unpublish` and `create --all`, stop with exit code 2 too and say they need `actual login`. Signed out, the other `actual adr` commands work on the decision files under `docs/adr/` (CLI 0.17.0 or later). A stored sign-in decides even when it has lapsed: those commands then fail with the step that fixes it rather than fall back to the files. This sign-in is separate from your runner's: the checks and `actual rules` run without it.
+`actual advisor` stops with "Not signed in to Actual AI" (exit code 2) when there's no sign-in. The `actual adr` commands only Actual AI can run, such as `unpublish` and `create --all`, stop with exit code 2 too and say they need `actual login`. Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/` instead (CLI 0.17.0 or later). A stored sign-in decides even when it has lapsed: those commands then fail with the step that fixes it rather than fall back to the files. This sign-in is separate from your runner's: the checks and `actual rules` run without it.
 
 Plain `actual whoami` reads only the credentials on your machine. `actual whoami --check` (CLI 0.15.0 or later) asks the server:
 

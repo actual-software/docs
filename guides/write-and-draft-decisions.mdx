@@ -3,7 +3,7 @@ title: Write and draft decisions
 description: Write a decision and its rule file into your repository, or save it to Actual AI and publish it when it's ready.
 ---
 
-A decision governs your agent once its rule file sits under `.actual/rules/`. `actual adr create` puts it there, and your sign-in decides how. Signed out, it writes the decision and its rule file into your repository. Signed in with `actual login`, it saves the decision to Actual AI, where you can keep it as a draft and publish it when it's ready, and Actual AI's sync pull request writes the same files. The other `actual adr` commands split the same way: signed out they work on the decision files under `docs/adr/`, and signed in on your organization's decisions in Actual AI. Both pathways need Actual CLI 0.17.0 or later. From 0.14.0 through 0.16.0, `actual adr new` and `actual adr check` are the commands that run signed out, and the rest need a sign-in.
+A decision governs your agent once its rule file sits under `.actual/rules/`. `actual adr create` puts it there, and your sign-in decides how. Signed out, it writes the decision and its rule file into your repository. Signed in with `actual login`, it saves the decision to Actual AI, where you can keep it as a draft and publish it when it's ready, and Actual AI's sync pull request writes the same files. `list`, `show`, `update`, `publish` and `delete` split the same way: signed out they work on the decision files under `docs/adr/`, and signed in on your organization's decisions in Actual AI. Both pathways need Actual CLI 0.17.0 or later. From 0.14.0 through 0.16.0, `actual adr new` and `actual adr check` are the commands that run signed out, and the rest need a sign-in.
 
 ## Write a decision into the repository
 
