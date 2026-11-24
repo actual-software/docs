@@ -1,6 +1,6 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-11-24T18:34:33+00:00",
+ "made_at": "2026-11-24T18:55:50+00:00",
  "shots": [
   {
    "name": "write-decisions",
@@ -140,7 +140,7 @@
     1440,
     900
    ],
-   "page_height": 3195,
+   "page_height": 3251,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -156,7 +156,7 @@
     1440,
     900
    ],
-   "page_height": 3195,
+   "page_height": 3251,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -476,7 +476,7 @@
     390,
     844
    ],
-   "page_height": 4689,
+   "page_height": 4773,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -492,7 +492,7 @@
     390,
     844
    ],
-   "page_height": 4689,
+   "page_height": 4773,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -508,7 +508,7 @@
     390,
     844
    ],
-   "page_height": 6227,
+   "page_height": 6255,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -524,7 +524,7 @@
     390,
     844
    ],
-   "page_height": 6227,
+   "page_height": 6255,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -540,7 +540,7 @@
     390,
     844
    ],
-   "page_height": 6227,
+   "page_height": 6255,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -588,7 +588,7 @@
     390,
     844
    ],
-   "page_height": 8335,
+   "page_height": 8363,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
