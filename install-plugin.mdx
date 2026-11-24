@@ -143,7 +143,7 @@ Then restart Claude Code, or run `/reload-plugins` in a session that's already o
 ## Requirements
 
 - **Claude Code or Codex** for the checks, rule briefs and overrides. The skill on its own also runs in ChatGPT, Cursor and OpenCode.
-- **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file, and in a session the `adr-draft` and `adr-bootstrap` skills write them with your agent. [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
+- **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file, and in a session the `adr-draft` and `adr-bootstrap` skills write them with your agent while you're signed out. [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
 - **Actual CLI 0.8.0 or later.** In Claude Code, each session start in a repository with rules compares the installed CLI with the version the plugin needs, and offers the upgrade with the command for however you installed it. A declined offer doesn't come back as an interruption after a compaction or a resume.
 - **Claude Code 2.1.287 or later** for the override dialog, overrides typed in the session and briefing on shell reads. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
 

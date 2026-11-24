@@ -26,7 +26,7 @@ What each command does depends on whether you're signed in to Actual AI with `ac
 
 | Signed out | Signed in |
 |---|---|
-| `create` writes an accepted decision document to `docs/adr/` and its rule file to `.actual/rules/`, so the checks enforce it at once | `create` saves a decision to Actual AI, accepted or a draft as you pick, and writes an accepted one's rule file to `.actual/rules/` |
+| `create` writes an accepted decision document to `docs/adr/` and its rule file to `.actual/rules/`, so the checks enforce it at once | `create` saves a decision to Actual AI, accepted or a draft as you pick, and writes no file; for an accepted one, Actual AI opens a pull request that writes its rule file to `.actual/rules/` |
 | `update` rewrites the decision document and its rule file | `update` changes the decision in Actual AI |
 | `delete` removes both files, and `git restore` brings back a file git tracks while the deletion is uncommitted | `delete` archives the decision, and `actual adr restore <id>` brings it back |
 | No drafts: they live in Actual AI, so sign in first for one | A draft governs once someone publishes it |
