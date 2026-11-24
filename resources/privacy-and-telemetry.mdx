@@ -1,0 +1,92 @@
+---
+title: "Privacy and telemetry"
+description: "What the Actual CLI sends to Actual, what it sends to your AI provider, what stays on your machine, and how to turn telemetry off."
+---
+
+The Actual CLI sends usage telemetry to Actual, sends your plans, diffs and rules to your own AI provider when it checks them, and keeps the rest on your machine. One setting turns telemetry off; it doesn't stop the requests that do the work you asked for. This page summarizes the CLI's privacy notice for v0.16.0. The [full notice](https://github.com/actual-software/actual-cli/blob/v0.16.0/PRIVACY.md) lists every event and field.
+
+## Telemetry Actual receives
+
+- **Counters from `actual adr-bot`.** Each successful run counts the decisions it fetched, tailored, filtered out, wrote and recommended, tagged with one-way hashes of the repository's URL.
+- **Check outcomes.** When `plan-check` or `impl-check` reaches a verdict, and when you record an override, the CLI sends which rule was involved (its internal id and slug), the outcome (`allow`, `warn` or `block`), timings, exit codes and round numbers. These go through Actual's API to PostHog, Actual's analytics provider. A check that fails open before judging anything sends none of them.
+- **Decision events.** OpenTelemetry events go to Actual's API when the plugin's briefing adds a decision to your agent's context, when a check judges, blocks or stops blocking on a decision, when you override one, when the agent reports which decisions it used, when you create, check or change a decision with `actual adr`, and when a Claude Code session ends. Each check also reports its start, its outcome and how its selection narrowed the repository's rules, as counts.
+
+Telemetry never carries plan text, diff content, source code, file contents, rule text, decision titles or policies, usernames or email addresses. Three things go only in a signed-in request: the text you type as the reason for an override coded `other` (with anything that looks like a secret replaced by `[redacted]`, cut to 280 characters, and shown only to your organization's admins), the file path of a claim the agent made about a decision that checked out against the turn's diff, and the id of the decision an `actual adr` command saved or changed.
+
+## Signed in and signed out
+
+| | Signed in | Signed out |
+|---|---|---|
+| Check outcomes | Carry one-way hashes of your user and organization ids, which Actual resolves to your account. Never the raw ids. | Carry no account credential, but carry an installation id and may carry repository hashes. |
+| Decision events | Carry your sign-in's access token, so Actual ties them to your organization. | Name no account or organization. |
+| Who can attribute them | Actual, as the first party. | Actual, through the repository the decisions belong to. |
+| Deletion | Deleted or unlinked when the account or organization is deleted, or on a verified request. | Not stored with an account, so a deletion request can't remove them. |
+
+Signed-out telemetry is pseudonymous, not anonymous. The installation id stays the same across sign-in and sign-out, so once an installation has sent a signed-in event, Actual can link its signed-out events to your account. Repository hashes are plain hashes of the repository's URL, so anyone who knows a repository can recompute them and match its events. Actual doesn't sell telemetry or share it for anyone else's purposes. Before check outcomes reach PostHog, Actual's servers pepper the account and organization hashes, so PostHog can't reverse them to raw ids.
+
+## Turning telemetry off
+
+For every run:
+
+```bash
+actual config set telemetry.enabled false
+```
+
+For one process:
+
+```bash
+export ACTUAL_NO_TELEMETRY=1
+```
+
+`telemetry.enabled: false` in `~/.actualai/actual/config.yaml` stops every telemetry event, the plugin's hook runs included. `ACTUAL_NO_TELEMETRY`, with any non-empty value, does the same for one process and the commands it starts, which suits CI. Change the setting while no `actual adr-bot` run is in progress, because a running one can save the old value back when it ends.
+
+Events queued before you turned telemetry off stay on your machine, unsent. With telemetry off, the change check at the end of a Claude Code turn no longer asks your agent which decisions it used (debug mode still asks).
+
+Turning telemetry off doesn't stop:
+
+- prompts to your AI provider (below);
+- `actual advisor` questions, sign-in and token requests;
+- `actual adr-bot`'s request to match decisions to your project, and its download of the `semgrep-core` scanner when the CLI has no copy;
+- the daily update check, which has its own switch: `ACTUAL_NO_UPDATE_CHECK=1` or `update_check.enabled: false`.
+
+## Seeing what telemetry sends
+
+Set `ACTUAL_TELEMETRY_DEBUG=1`, and each run that records an event prints one line on standard error:
+
+```text
+telemetry debug: 7f3c2a91 -> ~/.actualai/actual/telemetry-debug/7f3c2a91.jsonl
+```
+
+The file holds every event the CLI queued, sent or held back, in the form it goes out, and never a token. Inside a coding-agent hook the id is the session id, so one session's hooks share a file, and the plugin shows the line after its plan and change checks. With telemetry off, events are still logged, marked `not_sent`, and nothing is sent. Nothing deletes these logs, so remove `~/.actualai/actual/telemetry-debug/` when you're done.
+
+## What reaches your AI provider
+
+The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `codex-cli` or `cursor-cli` hand prompts to that tool, and `anthropic-api` or `openai-api` post them to the provider's API. None of it passes through Actual's servers, and turning telemetry off doesn't stop it. With the plugin installed, the checks run on every plan and every turn without anyone typing a command.
+
+| Command | What the prompt holds |
+|---|---|
+| `plan-check` | The plan's full text, and each judged rule's slug, id, level and statement |
+| `impl-check` | The diff's full text, including the whole of any new file git doesn't ignore, and the same rule fields |
+| `rules select` | The plan, the paths it names, and each candidate rule's slug, title, scope and up to four path patterns, sent only when more rules match than the limit keeps |
+| `adr-bot` | The decisions being tailored, the detected project, your existing `CLAUDE.md`, `AGENTS.md` or Cursor rules file, a file tree of up to 200 names, and key files such as manifests and entry points, each cut at 200 lines and 32 KB in all |
+
+`claude-cli` runs the checks with no tools, and the API runners have none. For `adr-bot`, `claude-cli` gives the model Read, Glob and Grep for up to 10 turns. `codex-cli` and `cursor-cli` run as agents in your repository and can read files the prompt left out, and whatever they read goes to their provider. `adr-bot` leaves files such as `.env`, `.npmrc` and private keys out of its prompt, judging by file name only, so a secret inside a file it does send goes with it; `actual adr-bot --no-tailor` sends no prompt at all. Your provider's own policy covers what it does with the prompts.
+
+## Other requests
+
+- **`actual advisor`** sends your question as typed, your sign-in's access token, your organization's id and, when the question is scoped to a connected repository, that repository's id to Actual's API.
+- **`actual adr-bot`** sends Actual each detected project's path, name, languages and frameworks, and what the CLI's built-in analysis found (categories and matched rule ids, without the matched values or files), to match decisions to it. The request carries no source code or repository URLs.
+- **Sign-in** requests go to `app.actual.ai` and carry no repository data.
+- **The update check** asks the npm registry for the latest version at most once a day, from a background process, with no account or repository data. `actual version --check` and `actual self-update` make the same request, and `self-update` downloads a newer release, its checksums and its signature from GitHub.
+
+## What stays on your machine
+
+| Path | What it holds |
+|---|---|
+| `~/.actualai/actual/config.yaml` | Your configuration, `telemetry.enabled` included |
+| `~/.actualai/actual/plan-check-sessions/` | Each session's check state: the rounds, the rules blocked and overridden, and the agent's answers about which decisions it used. Pruned after 7 days. |
+| `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code |
+| `~/.actualai/actual/update-check.yaml` | The last update check's answer |
+| `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
+
+An override's reason never goes into a prompt, but later hook rounds in that session repeat it to your agent, so it can reach the provider running the agent.

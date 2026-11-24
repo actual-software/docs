@@ -1,0 +1,15 @@
+/* Hover looks for two Mintlify controls that have none, in the theme's own colours. */
+
+#navbar .nav-tabs-item:hover {
+  color: rgb(var(--primary));
+}
+
+.dark #navbar .nav-tabs-item:hover {
+  color: rgb(var(--primary-light));
+}
+
+/* Mintlify shows the sidebar's scrollbar when a pointer enters it; this shows it on :hover and keyboard focus too. */
+#sidebar-content:hover > [data-component-part="scroll-area-scrollbar"],
+#sidebar-content > [data-component-part="scroll-area-viewport"]:is(:hover, :focus-visible) ~ [data-component-part="scroll-area-scrollbar"] {
+  opacity: 1;
+}

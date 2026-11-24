@@ -1,47 +1,83 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Install the plugin and the Actual CLI, add one decision and watch a check run."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+You need Claude Code and a git repository you can commit to. For Codex, follow [Codex](/guides/codex) instead. Signing in to Actual AI is optional, and everything on this page works signed out.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Install the plugin">
+    In a Claude Code session, run each command on its own:
+
+    ```text
+    /plugin marketplace add actual-software/actual-skill
+    ```
+
+    ```text
+    /plugin install actual-cli@actual-cli-skills
+    ```
+
+    ```text
+    /reload-plugins
+    ```
+
+    [Install the plugin](/install-plugin) covers updates and installing the skill on its own.
+  </Step>
+  <Step title="Install the Actual CLI">
+    The plugin calls the `actual` command, which installs separately. With Homebrew:
 
     ```bash
-    npm install your-package
+    brew install actual-software/actual/actual
+    ```
+
+    Or with npm:
+
+    ```bash
+    npm install -g @actualai/actual
+    ```
+
+    Check it with `actual --version`. If you run `/actual` before installing the CLI, the skill offers to install it with npm. On Linux, the prebuilt binary needs glibc 2.39 or newer; [Install the CLI](/install-cli) has the other options.
+  </Step>
+  <Step title="Check the runner">
+    The checks ask an AI model whether a plan or a diff follows your rules. The default runner, `claude-cli`, uses your Claude Code sign-in, so it works as it is. To use an API key or another coding agent, set `runner` as [Configuration keys](/cli/configuration-keys) shows.
+  </Step>
+  <Step title="Add a decision">
+    From your own terminal, inside the repository:
+
+    ```bash
+    actual adr new "Use Postgres for storage" --policy "MUST: Services store relational data in Postgres."
+    ```
+
+    This writes the decision under `docs/adr/` and its rule file under `.actual/rules/`. Run it yourself: from a coding agent's shell, `actual adr new` writes a draft, which no check reads. Commit both files, then confirm the CLI reads the rule:
+
+    ```bash
+    actual rules ls
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Watch a check run">
+    In Claude Code, ask for a plan that breaks the decision, such as "Plan an orders service that keeps its data in MongoDB." When the agent leaves plan mode, the plugin checks the plan. A conflicting plan goes back to the agent with the rule it breaks, and Claude Code asks whether to revise it or override the rule.
+
+    You can run the same check from a terminal:
 
     ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
+    actual plan-check "Add an orders service that keeps its data in MongoDB."
     ```
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Next steps
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card title="How it works" icon="diagram-project" href="/concepts/how-it-works">
+    What runs when, in Claude Code, in Codex and in CI.
+  </Card>
+  <Card title="Write and draft decisions" icon="pen-to-square" href="/guides/write-and-draft-decisions">
+    Policies, scopes and drafts, signed out and signed in.
+  </Card>
+  <Card title="Overrides" icon="hand" href="/guides/overrides">
+    What to do when a check stops a change you want.
+  </Card>
+  <Card title="Sign in" icon="right-to-bracket" href="/sign-in">
+    Keep decisions in Actual AI and use the commands that need an account.
+  </Card>
+</CardGroup>
