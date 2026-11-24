@@ -62,41 +62,39 @@ Codex's public plugin directory doesn't list plugins that carry hooks, so you wo
 
 These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and on first use it offers to install the CLI when it isn't on your `PATH`.
 
-<Tabs>
-  <Tab title="skills.sh">
-    ```bash
-    npx skills add actual-software/actual-skill
-    ```
+With skills.sh:
 
-    This installs the plugin's skills, the `actual` skill among them, into the agents you pick.
-  </Tab>
-  <Tab title="Codex">
-    ```text
-    $skill-installer install the actual skill from actual-software/actual-skill
-    ```
+```bash
+npx skills add actual-software/actual-skill
+```
 
-    Start a prompt with `$actual` to call the skill directly.
-  </Tab>
-  <Tab title="Manual">
-    Clone the repository, then link the skill into your agent's global skills directory:
+This installs the plugin's skills, the `actual` skill among them, into the agents you pick.
 
-    ```bash
-    git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
+In Codex:
 
-    # OpenCode
-    ln -s ~/.local/share/actual-skill/skills/actual ~/.config/opencode/skills/actual
+```text
+$skill-installer install the actual skill from actual-software/actual-skill
+```
 
-    # Cursor
-    ln -s ~/.local/share/actual-skill/skills/actual ~/.cursor/skills/actual
+Start a prompt with `$actual` to call the skill directly.
 
-    # Claude Code, in place of the marketplace
-    ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
+By hand, clone the repository, then link the skill into your agent's global skills directory:
 
-    # Codex, in place of $skill-installer
-    ln -s ~/.local/share/actual-skill/skills/actual ~/.agents/skills/actual
-    ```
-  </Tab>
-</Tabs>
+```bash
+git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
+
+# OpenCode
+ln -s ~/.local/share/actual-skill/skills/actual ~/.config/opencode/skills/actual
+
+# Cursor
+ln -s ~/.local/share/actual-skill/skills/actual ~/.cursor/skills/actual
+
+# Claude Code, in place of the marketplace
+ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
+
+# Codex, in place of $skill-installer
+ln -s ~/.local/share/actual-skill/skills/actual ~/.agents/skills/actual
+```
 
 ## Updates in Claude Code
 

@@ -177,19 +177,22 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
         except GitHubError as err:
             row["outcome"] = "not merged"
             row["reasons"].append(err.message)
-            if not _already_commented(gh, repo, number, sha):
-                gh.request(
-                    "POST",
-                    f"/repos/{repo}/issues/{number}/comments",
-                    {
-                        "body": (
-                            f"Actual CLI {tag} meets this pull request's conditions "
-                            f"({'; '.join(reasons)}), but the release job couldn't merge it: {err.message}. "
-                            "Approve its latest commit or resolve the conflict, and the next run merges it.\n\n"
-                            + COMMENT_MARK.format(sha=sha)
-                        )
-                    },
-                )
+            try:
+                if not _already_commented(gh, repo, number, sha):
+                    gh.request(
+                        "POST",
+                        f"/repos/{repo}/issues/{number}/comments",
+                        {
+                            "body": (
+                                f"Actual CLI {tag} meets this pull request's conditions "
+                                f"({'; '.join(reasons)}), but the release job couldn't merge it: {err.message}. "
+                                "Approve its latest commit or resolve the conflict, and the next run merges it.\n\n"
+                                + COMMENT_MARK.format(sha=sha)
+                            )
+                        },
+                    )
+            except GitHubError as comment_err:
+                row["reasons"].append(f"couldn't comment: {comment_err.message}")
     return results
 
 

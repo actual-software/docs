@@ -48,30 +48,30 @@ The skill keeps its detail in reference files the agent loads only when a questi
 
 ## Where it installs
 
-The skill comes with the plugin in Claude Code and Codex; see [Install the plugin](/install-plugin). To use it without the plugin, in Claude Code, Codex or another agent, install the skills alone:
+The skill comes with the plugin in Claude Code and Codex; see [Install the plugin](/install-plugin). To use it without the plugin, in Claude Code, Codex or another agent, install the skills alone.
 
-<Tabs>
-  <Tab title="skills.sh">
-    ```bash
-    npx skills add actual-software/actual-skill
-    ```
+With skills.sh:
 
-    This installs the plugin's skills into the agents you pick.
-  </Tab>
-  <Tab title="Codex">
-    ```text
-    $skill-installer install the actual skill from actual-software/actual-skill
-    ```
-  </Tab>
-  <Tab title="Manual">
-    ```bash
-    git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
-    ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
-    ```
+```bash
+npx skills add actual-software/actual-skill
+```
 
-    Link the same folder into `~/.cursor/skills/actual` for Cursor, `~/.config/opencode/skills/actual` for OpenCode, or `~/.agents/skills/actual` for Codex.
-  </Tab>
-</Tabs>
+This installs the plugin's skills into the agents you pick.
+
+In Codex:
+
+```text
+$skill-installer install the actual skill from actual-software/actual-skill
+```
+
+By hand:
+
+```bash
+git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
+ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
+```
+
+Link the same folder into `~/.cursor/skills/actual` for Cursor, `~/.config/opencode/skills/actual` for OpenCode, or `~/.agents/skills/actual` for Codex.
 
 <Note>
 A skill installed on its own runs no checks. The plan and change checks, rule briefing and in-session overrides need the plugin's hooks, which only Claude Code and Codex run.

@@ -13,10 +13,11 @@ DOCS = "actual-software/docs"
 class FakeGitHub:
     """Answers the job's REST calls from dicts, and records its writes."""
 
-    def __init__(self, cli_prs=None, contains=None, merge_error=None, comments=None):
+    def __init__(self, cli_prs=None, contains=None, merge_error=None, comments=None, comment_error=None):
         self.cli_prs = cli_prs or {}
         self.contains = contains or set()
         self.merge_error = merge_error
+        self.comment_error = comment_error
         self.comments = comments or {}
         self.pulls = []
         self.writes = []
@@ -51,6 +52,8 @@ class FakeGitHub:
         self.writes.append((method, path, body))
         if path.endswith("/merge") and self.merge_error:
             raise job.GitHubError(405, self.merge_error)
+        if path.endswith("/comments") and self.comment_error:
+            raise job.GitHubError(403, self.comment_error)
         return {}
 
 
@@ -134,6 +137,15 @@ class MergeTests(unittest.TestCase):
         gh2.pulls = gh.pulls
         job.merge_waiting(gh2, DOCS, "v0.17.0")
         self.assertEqual([w for w in gh2.writes if w[0] == "POST"], [])
+
+    def test_failed_comment_leaves_the_other_pulls_processed(self):
+        gh = FakeGitHub(merge_error="Repository rule violations found", comment_error="Resource not accessible by integration")
+        gh.pulls = [pull(7, "Minimum CLI version: 0.17.0", sha="a7"), pull(8, "Minimum CLI version: 0.16.0", sha="a8")]
+        results = {r["number"]: r for r in job.merge_waiting(gh, DOCS, "v0.17.0")}
+        self.assertEqual([w[1] for w in gh.writes if w[0] == "PUT"], [f"/repos/{DOCS}/pulls/7/merge", f"/repos/{DOCS}/pulls/8/merge"])
+        for number in (7, 8):
+            self.assertEqual(results[number]["outcome"], "not merged")
+            self.assertEqual(results[number]["reasons"][-1], "couldn't comment: Resource not accessible by integration")
 
     def test_dry_run_writes_nothing(self):
         gh = FakeGitHub()

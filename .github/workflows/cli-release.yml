@@ -82,6 +82,7 @@ jobs:
           npm install --global mint@4.3.88
           mint validate
           mint broken-links
+          mint a11y
 
       - name: Open the pull request
         if: steps.find.outputs.needed == 'true'
