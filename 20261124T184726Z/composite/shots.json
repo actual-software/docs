@@ -1,0 +1,38 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T18:45:03+00:00",
+ "shots": [
+  {
+   "name": "composite-light",
+   "target": "http://127.0.0.1:41263/composite-light.html",
+   "size": "2064x1500",
+   "scheme": "light",
+   "file": "composite-light--2064x1500--light.png",
+   "viewport": [
+    2064,
+    1500
+   ],
+   "page_height": 1626,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "composite-dark",
+   "target": "http://127.0.0.1:41263/composite-dark.html",
+   "size": "2064x1500",
+   "scheme": "light",
+   "file": "composite-dark--2064x1500--light.png",
+   "viewport": [
+    2064,
+    1500
+   ],
+   "page_height": 1626,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

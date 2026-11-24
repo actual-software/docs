@@ -1,0 +1,22 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T18:44:35+00:00",
+ "shots": [
+  {
+   "name": "states",
+   "target": "http://127.0.0.1:41263/states/index.html",
+   "size": "960x300",
+   "scheme": "light",
+   "file": "states--960x300--light.png",
+   "viewport": [
+    960,
+    300
+   ],
+   "page_height": 310,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

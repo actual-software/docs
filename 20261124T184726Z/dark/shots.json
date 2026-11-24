@@ -1,0 +1,134 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T18:44:00+00:00",
+ "shots": [
+  {
+   "name": "today",
+   "target": "http://127.0.0.1:41263/today-dark.html",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "today--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed",
+   "target": "http://127.0.0.1:41263/proposed-dark.html",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "proposed--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today-footer",
+   "target": "http://127.0.0.1:41263/today-dark.html#footer",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "today-footer--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed-footer",
+   "target": "http://127.0.0.1:41263/proposed-nobanner-dark.html#footer",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "proposed-footer--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today",
+   "target": "http://127.0.0.1:41263/today-dark.html",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "today--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3987,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed",
+   "target": "http://127.0.0.1:41263/proposed-dark.html",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "proposed--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4031,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today-footer",
+   "target": "http://127.0.0.1:41263/today-dark.html#footer",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "today-footer--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3987,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed-footer",
+   "target": "http://127.0.0.1:41263/proposed-nobanner-dark.html#footer",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "proposed-footer--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4031,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

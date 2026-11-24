@@ -1,0 +1,134 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-24T18:43:34+00:00",
+ "shots": [
+  {
+   "name": "today",
+   "target": "http://127.0.0.1:41263/today-light.html",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "today--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed",
+   "target": "http://127.0.0.1:41263/proposed-light.html",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "proposed--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today-footer",
+   "target": "http://127.0.0.1:41263/today-light.html#footer",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "today-footer--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed-footer",
+   "target": "http://127.0.0.1:41263/proposed-nobanner-light.html#footer",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "proposed-footer--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today",
+   "target": "http://127.0.0.1:41263/today-light.html",
+   "size": "phone",
+   "scheme": "light",
+   "file": "today--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3987,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed",
+   "target": "http://127.0.0.1:41263/proposed-light.html",
+   "size": "phone",
+   "scheme": "light",
+   "file": "proposed--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4031,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "today-footer",
+   "target": "http://127.0.0.1:41263/today-light.html#footer",
+   "size": "phone",
+   "scheme": "light",
+   "file": "today-footer--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3987,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "proposed-footer",
+   "target": "http://127.0.0.1:41263/proposed-nobanner-light.html#footer",
+   "size": "phone",
+   "scheme": "light",
+   "file": "proposed-footer--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4031,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
