@@ -1,0 +1,262 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-25T10:10:44+00:00",
+ "shots": [
+  {
+   "name": "bootstrap-top",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-top--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5224,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-scopes",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-scopes--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5224,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-past-sessions",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#past-sessions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-past-sessions--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5224,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-findings",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#findings",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-findings--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5224,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-requirements",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#requirements",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-requirements--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5224,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "draft-calling",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-draft#calling-the-skill",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "draft-calling--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5336,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-policies",
+   "target": "http://127.0.0.1:3461/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "guide-policies--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 10574,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-top",
+   "target": "http://127.0.0.1:3461/guides/write-and-draft-decisions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "guide-top--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 10574,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-top",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-top--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8370,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-scopes",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-scopes--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8370,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-past-sessions",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#past-sessions",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-past-sessions--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8370,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-findings",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#findings",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-findings--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8370,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-requirements",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-bootstrap#requirements",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-requirements--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8370,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "draft-calling",
+   "target": "http://127.0.0.1:3461/plugin/skills/adr-draft#calling-the-skill",
+   "size": "phone",
+   "scheme": "light",
+   "file": "draft-calling--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7974,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-policies",
+   "target": "http://127.0.0.1:3461/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "phone",
+   "scheme": "light",
+   "file": "guide-policies--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16684,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-top",
+   "target": "http://127.0.0.1:3461/guides/write-and-draft-decisions",
+   "size": "phone",
+   "scheme": "light",
+   "file": "guide-top--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16684,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
