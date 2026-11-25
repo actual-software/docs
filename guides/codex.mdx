@@ -37,6 +37,7 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
 | `PostToolUse` on `request_user_input` | Records your answer to a picker |
 | `Stop` | Checks the plan a Plan-mode turn proposed, checks the turn's changes, and shows the session summary line |
+| `SessionEnd` | Reports the session's end in telemetry, with its token totals per model when you're signed in and your Actual CLI is newer than 0.17.0. Needs Codex 0.166 or later |
 
 [Hooks](/plugin/hooks) compares them with the Claude Code hooks.
 

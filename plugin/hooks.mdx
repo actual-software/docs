@@ -3,7 +3,7 @@ title: "Hooks"
 description: "The hook events the plugin registers in Claude Code and Codex, the Actual CLI command each one runs, and how every one of them fails open."
 ---
 
-The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in Claude Code and 5 in Codex, and adds a mod in Claude Code. Every hook does nothing in a repository without rule files in `.actual/rules/` (or the directory `ACTUAL_RULES_DIR` names), so installing the plugin changes nothing in a repository Actual doesn't govern. The one exception is the plan-approval hook once you turn on unattended mode.
+The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in Claude Code and 6 in Codex, and adds a mod in Claude Code. Every hook does nothing in a repository without rule files in `.actual/rules/` (or the directory `ACTUAL_RULES_DIR` names), so installing the plugin changes nothing in a repository Actual doesn't govern. The one exception is the plan-approval hook once you turn on unattended mode.
 
 ```mermaid
 flowchart LR
@@ -48,8 +48,9 @@ Codex runs a plugin's hooks only after you trust them: open `/hooks` in the CLI,
 | `Stop` | every turn | `plan-gate.sh` | Checks the plan a Plan-mode turn proposed, once the turn ends. A conflict ends the turn and asks you, or sends the agent back in an unattended run. | `actual plan-check --codex-hook` |
 | `Stop` | every turn | `impl-gate.sh` | Checks the turn's changes, and tells you when the CLI is missing, unreadable or too old. | `actual impl-check --codex-hook` |
 | `Stop` | every turn | `session-summary.sh` | Shows the session summary line when it has changed since it was last shown. | `actual session summary --codex-hook` |
+| `SessionEnd` | every end | `session-end.sh` | Hands the session's end to the CLI, which queues the session-end telemetry event and starts its uploader, within the hook's 1-second timeout. Codex gives every end the reason `other`. Signed in, an Actual CLI newer than 0.17.0 also sends the session's token totals per model, read from its rollout. | an internal CLI command |
 
-Codex has no session-end hook, so a Codex session sends no session-end event. [Codex](/guides/codex) covers what governance looks like there.
+Codex runs `SessionEnd` from version 0.166, so an older Codex sends no session-end event. [Codex](/guides/codex) covers what governance looks like there.
 
 ## The Claude Code mod
 
