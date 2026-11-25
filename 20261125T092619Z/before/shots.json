@@ -1,0 +1,70 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-25T09:10:01+00:00",
+ "shots": [
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3482/quickstart",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "quickstart--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3482/quickstart",
+   "size": "desktop",
+   "scheme": "dark",
+   "file": "quickstart--desktop--dark.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2897,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3482/quickstart",
+   "size": "phone",
+   "scheme": "light",
+   "file": "quickstart--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3995,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://127.0.0.1:3482/quickstart",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "quickstart--phone--dark.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3995,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

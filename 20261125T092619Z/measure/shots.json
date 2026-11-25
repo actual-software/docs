@@ -1,0 +1,726 @@
+{
+ "tool": "consent-measure",
+ "made_at": "2026-11-25T09:24:43.375Z",
+ "base": "http://127.0.0.1:3481",
+ "method": "Targets: getBoundingClientRect of each control (inline padding included). Contrast: computed text colour against the background composited from the element up to the first opaque ancestor over the body colour, colours read through a 1 px canvas, WCAG 2 relative luminance.",
+ "shots": [
+  {
+   "name": "banner",
+   "size": "phone",
+   "scheme": "light",
+   "file": "banner--phone--light.png",
+   "ok": true
+  },
+  {
+   "name": "banner",
+   "size": "phone",
+   "scheme": "dark",
+   "file": "banner--phone--dark.png",
+   "ok": true
+  }
+ ],
+ "targets": [
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Decline button",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "width": 316,
+   "height": 44
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Accept button",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "width": 316,
+   "height": 44
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Privacy Policy link (inline in the sentence)",
+   "selector": "section.actual-consent p a",
+   "width": 97,
+   "height": 45
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "footer",
+   "name": "Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "width": 49,
+   "height": 44
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "footer",
+   "name": "Cookie preferences button",
+   "selector": "#footer button[data-actual-consent]",
+   "width": 135,
+   "height": 44
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Decline button",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "width": 87,
+   "height": 40
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Accept button",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "width": 82,
+   "height": 40
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Privacy Policy link (inline in the sentence)",
+   "selector": "section.actual-consent p a",
+   "width": 97,
+   "height": 17
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "width": 49,
+   "height": 20
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Cookie preferences button",
+   "selector": "#footer button[data-actual-consent]",
+   "width": 135,
+   "height": 20
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Decline button",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "width": 316,
+   "height": 44
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Accept button",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "width": 316,
+   "height": 44
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Privacy Policy link (inline in the sentence)",
+   "selector": "section.actual-consent p a",
+   "width": 97,
+   "height": 45
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "footer",
+   "name": "Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "width": 49,
+   "height": 44
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "footer",
+   "name": "Cookie preferences button",
+   "selector": "#footer button[data-actual-consent]",
+   "width": 135,
+   "height": 44
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Decline button",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "width": 87,
+   "height": 40
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Accept button",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "width": 82,
+   "height": 40
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Privacy Policy link (inline in the sentence)",
+   "selector": "section.actual-consent p a",
+   "width": 97,
+   "height": 17
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "width": 49,
+   "height": 20
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Cookie preferences button",
+   "selector": "#footer button[data-actual-consent]",
+   "width": 135,
+   "height": 20
+  }
+ ],
+ "contrast": [
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Banner title",
+   "selector": "#actual-consent-title",
+   "fg": "#161a19",
+   "bg": "#ffffff",
+   "ratio": 17.56,
+   "font": "16px / 600",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Banner body",
+   "selector": "#actual-consent-body",
+   "fg": "#505352",
+   "bg": "#ffffff",
+   "ratio": 7.78,
+   "font": "14px / 400",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Privacy Policy link",
+   "selector": "section.actual-consent p a",
+   "fg": "#047857",
+   "bg": "#ffffff",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Decline label",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "fg": "#161a19",
+   "bg": "#ffffff",
+   "ratio": 17.56,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "banner",
+   "name": "Accept label",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "fg": "#ffffff",
+   "bg": "#047857",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [4,120,87,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "footer",
+   "name": "Footer Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "fg": "#707372",
+   "bg": "#ffffff",
+   "ratio": 4.79,
+   "font": "14px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "footer",
+   "name": "Footer Cookie preferences",
+   "selector": "#footer button[data-actual-consent]",
+   "fg": "#707372",
+   "bg": "#ffffff",
+   "ratio": 4.79,
+   "font": "14px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "privacy",
+   "name": "This website paragraph",
+   "selector": "#this-website + [data-as=p]",
+   "fg": "#3e4241",
+   "bg": "#ffffff",
+   "ratio": 10.19,
+   "font": "16px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "phone",
+   "area": "privacy",
+   "name": "This website privacy policy link",
+   "selector": "#this-website + [data-as=p] a",
+   "fg": "#101828",
+   "bg": "#ffffff",
+   "ratio": 17.75,
+   "font": "16px / 600",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Banner title",
+   "selector": "#actual-consent-title",
+   "fg": "#161a19",
+   "bg": "#ffffff",
+   "ratio": 17.56,
+   "font": "16px / 600",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Banner body",
+   "selector": "#actual-consent-body",
+   "fg": "#505352",
+   "bg": "#ffffff",
+   "ratio": 7.78,
+   "font": "14px / 400",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Privacy Policy link",
+   "selector": "section.actual-consent p a",
+   "fg": "#047857",
+   "bg": "#ffffff",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "section.actual-consent [255,255,255,0.969]",
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Decline label",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "fg": "#161a19",
+   "bg": "#ffffff",
+   "ratio": 17.56,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Accept label",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "fg": "#ffffff",
+   "bg": "#047857",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [4,120,87,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Footer Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "fg": "#707372",
+   "bg": "#ffffff",
+   "ratio": 4.79,
+   "font": "14px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Footer Cookie preferences",
+   "selector": "#footer button[data-actual-consent]",
+   "fg": "#707372",
+   "bg": "#ffffff",
+   "ratio": 4.79,
+   "font": "14px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "privacy",
+   "name": "This website paragraph",
+   "selector": "#this-website + [data-as=p]",
+   "fg": "#3e4241",
+   "bg": "#ffffff",
+   "ratio": 10.19,
+   "font": "16px / 400",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "light",
+   "size": "desktop",
+   "area": "privacy",
+   "name": "This website privacy policy link",
+   "selector": "#this-website + [data-as=p] a",
+   "fg": "#101828",
+   "bg": "#ffffff",
+   "ratio": 17.75,
+   "font": "16px / 600",
+   "layers": [
+    "html.light [255,255,255,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Banner title",
+   "selector": "#actual-consent-title",
+   "fg": "#ffffff",
+   "bg": "#090d0e",
+   "ratio": 19.53,
+   "font": "16px / 600",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Banner body",
+   "selector": "#actual-consent-body",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Privacy Policy link",
+   "selector": "section.actual-consent p a",
+   "fg": "#06e58b",
+   "bg": "#090d0e",
+   "ratio": 11.7,
+   "font": "14px / 500",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Decline label",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "fg": "#ffffff",
+   "bg": "#181b1c",
+   "ratio": 17.3,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [255,255,255,0.059]",
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "banner",
+   "name": "Accept label",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "fg": "#ffffff",
+   "bg": "#047857",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [4,120,87,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "footer",
+   "name": "Footer Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "footer",
+   "name": "Footer Cookie preferences",
+   "selector": "#footer button[data-actual-consent]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "privacy",
+   "name": "This website paragraph",
+   "selector": "#this-website + [data-as=p]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "16px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "phone",
+   "area": "privacy",
+   "name": "This website privacy policy link",
+   "selector": "#this-website + [data-as=p] a",
+   "fg": "#f2f6f5",
+   "bg": "#090d0e",
+   "ratio": 17.92,
+   "font": "16px / 600",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Banner title",
+   "selector": "#actual-consent-title",
+   "fg": "#ffffff",
+   "bg": "#090d0e",
+   "ratio": 19.53,
+   "font": "16px / 600",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Banner body",
+   "selector": "#actual-consent-body",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Privacy Policy link",
+   "selector": "section.actual-consent p a",
+   "fg": "#06e58b",
+   "bg": "#090d0e",
+   "ratio": 11.7,
+   "font": "14px / 500",
+   "layers": [
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Decline label",
+   "selector": "section.actual-consent [data-decision=declined]",
+   "fg": "#ffffff",
+   "bg": "#181b1c",
+   "ratio": 17.3,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [255,255,255,0.059]",
+    "section.actual-consent [9,13,14,0.969]",
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "banner",
+   "name": "Accept label",
+   "selector": "section.actual-consent [data-decision=accepted]",
+   "fg": "#ffffff",
+   "bg": "#047857",
+   "ratio": 5.48,
+   "font": "14px / 500",
+   "layers": [
+    "button.actual-consent-button [4,120,87,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Footer Privacy link",
+   "selector": "#footer a[data-actual-consent]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "footer",
+   "name": "Footer Cookie preferences",
+   "selector": "#footer button[data-actual-consent]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "14px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "privacy",
+   "name": "This website paragraph",
+   "selector": "#this-website + [data-as=p]",
+   "fg": "#9ea2a1",
+   "bg": "#090d0e",
+   "ratio": 7.57,
+   "font": "16px / 400",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  },
+  {
+   "scheme": "dark",
+   "size": "desktop",
+   "area": "privacy",
+   "name": "This website privacy policy link",
+   "selector": "#this-website + [data-as=p] a",
+   "fg": "#f2f6f5",
+   "bg": "#090d0e",
+   "ratio": 17.92,
+   "font": "16px / 600",
+   "layers": [
+    "html.dark [9,13,14,1]"
+   ]
+  }
+ ]
+}
