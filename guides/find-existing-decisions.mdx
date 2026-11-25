@@ -3,7 +3,7 @@ title: Find existing decisions
 description: See which decisions govern a repository, a path or a plan, in the rule files and in Actual AI.
 ---
 
-The rule files under `.actual/rules/` are the decisions that govern a repository today: they're what `plan-check` and `impl-check` read. `actual rules` lists them and picks the ones that govern a path or a plan, with no sign-in. Signed in, `actual adr list` and `actual adr show` read your organization's decisions in Actual AI, drafts and suggestions included.
+The rule files under `.actual/rules/` are the decisions that govern a repository today: they're what `plan-check` and `impl-check` read. `actual rules` lists them and picks the ones that govern a path or a plan, with no sign-in. `actual adr list` and `actual adr show` read the decision files under `docs/adr/` when you're signed out, and your organization's decisions in Actual AI, drafts and suggestions included, when you're signed in.
 
 ## The rule files in a repository
 
@@ -62,6 +62,20 @@ actual rules index --rebuild  # rebuild even when the cached index is still vali
 actual rules index --clear    # remove every cached index, then rebuild this one
 ```
 
+## Decision files in the repository
+
+Signed out, `actual adr list` and `actual adr show` (CLI 0.17.0 or later) read the decision files under `docs/adr/`, leaving out `docs/adr/drafts/`:
+
+```bash
+actual adr list                 # files with an ADR header
+actual adr list --state draft   # only the drafts
+actual adr show <id>            # one file, with its rule ids
+```
+
+`list` gives each file's title, id and state: `active` for a file whose status governs, or else the status itself. `--state active` or `--state draft` narrows the list, and `--limit` and `--offset` page through it. It ends by saying how many files under `docs/adr/` it left out for having no ADR header, and `actual adr check --json` names them. `show` gives each policy the rule id its rule file prints, such as `R-0B6F-001`, which `actual adr update` takes.
+
+An ADR with no ADR header, written by hand or by another tool, governs nothing yet. `actual adr discover` lists every ADR under `docs/adr/` by state, those included, and the actual skill can convert them with you; see [The actual skill](/plugin/skills/actual).
+
 ## Decisions in Actual AI
 
 Sign in with `actual login` (see [Sign in](/sign-in)) to read the decisions your organization keeps in Actual AI, including drafts and suggestions that don't govern yet.
@@ -78,4 +92,4 @@ The same decisions are in the web app at [app.actual.ai](https://app.actual.ai).
 
 ## Duplicates of a new decision
 
-Check for one that already says it. `actual adr check` lists likely duplicates among your decision files and, signed in, your decisions in Actual AI, and `actual adr create` refuses a look-alike unless you pass `--allow-duplicate`. [Write and draft decisions](/guides/write-and-draft-decisions) covers both.
+Check for one that already says it. `actual adr check` lists likely duplicates among your decision files and, signed in, your decisions in Actual AI. Signed in, `actual adr create` also refuses a look-alike unless you pass `--allow-duplicate`. [Write and draft decisions](/guides/write-and-draft-decisions) covers both.
