@@ -1,9 +1,9 @@
 ---
 title: "The adr-bootstrap skill"
-description: "The plugin's adr-bootstrap skill proposes ADRs for the decisions a repository's code already follows, and creates the ones you pick."
+description: "The plugin's adr-bootstrap skill proposes ADRs for the decisions a repository's code already follows or your recent sessions settled, and creates the ones you pick."
 ---
 
-The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks which to create, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
+The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks which to create, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick. Its `sessions` scope drafts up to five from the decisions settled in your sessions of the last seven days instead.
 
 Call it with `/actual-cli:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words. It comes with the plugin and needs Actual CLI 0.17.0 or later, with `adr-draft` beside it.
 
@@ -16,21 +16,32 @@ In Claude Code, add the scope you want to the command:
 | `/actual-cli:adr-bootstrap` | The whole repository: the code, the files under `docs/adr/` and, once you agree, this checkout's Claude Code or Codex sessions |
 | `/actual-cli:adr-bootstrap 5` | Only what the last five commits changed |
 | `/actual-cli:adr-bootstrap this session` | Only what changed in the current session |
+| `/actual-cli:adr-bootstrap sessions` | The decisions settled in this checkout's Claude Code and Codex sessions of the last seven days |
 
-In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits or "this session" to narrow it. In plain words, ask for something like "Propose the foundation ADRs for this repository". The two narrower scopes read no past sessions.
+In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits, "this session" or "sessions" to pick a scope. In plain words, ask for something like "Propose the foundation ADRs for this repository" or "Propose ADRs from my recent sessions". The last-commits and this-session scopes read no past sessions.
 
 When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
 
 ## Past sessions
 
-Earlier coding-agent sessions in a checkout often hold decisions the code doesn't show yet: a rule someone stated, a correction made more than once, a trade-off settled along the way. In a whole-repository survey your agent asks before it reads them, and says that reading them puts their text in its context, which reaches its model provider. When you decline, it surveys without them.
+Earlier coding-agent sessions in a checkout often hold decisions the code doesn't show yet: a rule someone stated, a correction made more than once, a trade-off settled along the way. In a whole-repository survey your agent asks before it reads them, and says that reading them puts their text in its context, which reaches its model provider. When you decline, it surveys without them. The `sessions` scope, in the next section, reads them without asking.
 
 It reads only the sessions recorded for this checkout, the folder `git rev-parse --show-toplevel` prints:
 
 - **Claude Code** sessions under `~/.claude/projects/` (or `$CLAUDE_CONFIG_DIR/projects/`), in the folder named for the checkout's path, and only the files whose first recorded working directory is the checkout.
 - **Codex** sessions under `~/.codex/sessions/` (or `$CODEX_HOME/sessions/`), and only the files whose opening entry names the checkout as the working directory.
 
-Your agent uses the sessions to find decisions, and that's all. No draft, question or report quotes a transcript, says who said what or when, or repeats a credential, a name or any other personal detail found there. Each ADR states its decision in its own words, and its policies rest on the code or on what you confirm.
+Your agent uses the sessions to find decisions, and that's all. No draft, question or report quotes a transcript, even a few words to name a decision, says who said what or when, or repeats a credential, a name or any other personal detail found there. Each ADR states its decision in its own words, and its policies rest on the code or on what you confirm.
+
+## Sessions of the last seven days
+
+`/actual-cli:adr-bootstrap sessions`, or `$adr-bootstrap sessions` in Codex, proposes ADRs from your recent sessions alone. You asked for the read, so your agent doesn't ask before it. It tells you first that reading the sessions puts their text in its context, which reaches its model provider, and that no ADR will quote them.
+
+It reads the session files written in the last seven days, from the folders above, and only their messages from those days, so a session that began earlier adds just its recent part. It reads every one of them except the session it's running in. When they hold more text than it can take in, it reads your messages first, and the agent's replies only around the decisions those messages point to.
+
+The code and the files under `docs/adr/` ground each decision and rule out any that an ADR already covers, but add no findings of their own. Your agent proposes at most five ADRs. Each decision an ADR already covers gets one line beside that ADR, in the agent's words, never the session's. The report adds how many sessions it read from each tool, not counting the current one, and lists those covered decisions again.
+
+When the checkout has no session from the last seven days, your agent says so and stops. For a survey of the code, call `/actual-cli:adr-bootstrap` with no scope.
 
 ## Findings
 
@@ -42,7 +53,7 @@ Your agent sorts what it finds into three kinds, and notes where each one shows 
 | Observations | What the code does consistently: one database client or HTTP layer, module boundaries nothing crosses, how errors, retries, logging or configuration are handled, test conventions |
 | Signals | Signs that a decision is being made or is changing: a dependency added or removed, a migration under way, a new lint rule or CI check, a TODO that names a direction, an ADR the code no longer follows |
 
-An ADR is warranted only for an architectural or cross-cutting decision that no existing ADR covers. Findings that point at one decision become one draft. When findings disagree, such as a stated rule the code breaks, the draft follows the direction they point and names the conflict. The agent ranks the decisions by how much of the code each one governs and what breaking it would cost, and proposes at most ten, most significant first. When nothing in scope warrants an ADR, it says so and stops; it won't invent one.
+An ADR is warranted only for an architectural or cross-cutting decision that no existing ADR covers. Findings that point at one decision become one draft. When findings disagree, such as a stated rule the code breaks, the draft follows the direction they point and names the conflict. The agent ranks the decisions by how much of the code each one governs and what breaking it would cost, and proposes at most ten, or five with `sessions`, most significant first. Each draft keeps to one decision: when more qualify than the limit allows, the agent leaves the rest out and names them, one line each, instead of folding two into one draft. When nothing in scope warrants an ADR, it says so and stops; it won't invent one.
 
 Each draft follows the shape and rules on the [`adr-draft`](/plugin/skills/adr-draft#the-shape-of-an-adr) page and rests on the files the agent read.
 
@@ -68,6 +79,7 @@ Signed out, there's no status to pick: each pick becomes an accepted decision do
 ## Requirements
 
 - **Actual CLI 0.17.0 or later.** On an older CLI your agent offers the upgrade, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) lists what older versions do.
+- **Plugin 1.14.0 or later for the `sessions` scope.** Earlier versions don't have it. [Install the plugin](/install-plugin) covers updating it in Claude Code and Codex.
 - **The `adr-draft` skill**, which creates each pick. It comes with the plugin, and installing the skills on their own with `npx skills add actual-software/actual-skill` brings it too. When `adr-draft` is missing, your agent says so and stops before creating anything.
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).

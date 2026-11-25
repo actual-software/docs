@@ -60,6 +60,16 @@ Each `--policy` becomes one rule, and the checks judge a plan or a diff against 
 - Give a `--scope` when the decision covers part of the repository. The checks select rules by the paths they govern, so a narrow glob such as `services/**` keeps the decision out of unrelated changes, and `!services/legacy/**` carves out an exception.
 - Put the reasoning in `--context`. The context explains the decision to people; the policies are what the checks enforce.
 
+## Decisions from your recent sessions
+
+A decision often gets settled in a coding session before anyone writes it down. In Claude Code, `/actual-cli:adr-bootstrap sessions` has your agent propose ADRs for the decisions settled in this checkout's Claude Code and Codex sessions of the last seven days. In Codex, start the prompt with `$adr-bootstrap sessions`. It's a scope of the plugin's [adr-bootstrap skill](/plugin/skills/adr-bootstrap) and needs plugin 1.14.0 or later.
+
+- Your agent reads those sessions without asking, since you asked for them, and first tells you that their text reaches its model provider. No draft, question or report quotes them.
+- The code and the files under `docs/adr/` ground each decision. A decision an existing ADR already covers isn't proposed; the agent names it beside that ADR.
+- It proposes at most five ADRs, one decision each, and asks which to create. The [adr-draft skill](/plugin/skills/adr-draft) creates your picks with `actual adr create`: signed out, as accepted decisions with their rule files, and signed in, in Actual AI, accepted or as drafts as you choose.
+
+When the checkout has no session from the last seven days, your agent says so and stops. [Sessions of the last seven days](/plugin/skills/adr-bootstrap#sessions-of-the-last-seven-days) covers which session text it reads.
+
 ## Check decision files
 
 `actual adr check` runs Actual AI's save check on decision files and lists likely duplicates. It needs no sign-in.
