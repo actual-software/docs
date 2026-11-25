@@ -18,6 +18,7 @@ actual <COMMAND>
 | [`actual plan-check`](/cli/plan-check) | Check an implementation plan against the selected `.actual/rules/` |
 | [`actual impl-check`](/cli/impl-check) | Check a `git diff` against the same committed `.actual/rules/` corpus `plan-check` checks plan text against |
 | [`actual check-override`](/cli/check-override) | Explicitly override one or more rules the plan-check revision loop has denied, for a specific session — a human action, never the agent's |
+| [`actual stats`](/cli/stats) | How ADR enforcement went on this machine: gate rounds, blocks, breaches and overrides per ADR, read from local logs only |
 
 ## Rules and decisions
 
@@ -50,12 +51,6 @@ actual <COMMAND>
 | [`actual session`](/cli/session) | Report what Actual AI did in a coding session |
 | [`actual version`](/cli/version) | Print the version, how this copy was installed, and how to upgrade it |
 | [`actual self-update`](/cli/self-update) | Replace a hand-downloaded actual with the latest signed release |
-
-## Other commands
-
-| Command | What it does |
-| --- | --- |
-| [`actual stats`](/cli/stats) | How ADR enforcement went on this machine: gate rounds, blocks, breaches and overrides per ADR, read from local logs only |
 
 ## Help and version
 

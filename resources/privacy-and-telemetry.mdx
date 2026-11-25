@@ -1,15 +1,17 @@
 ---
 title: "Privacy and telemetry"
-description: "What the Actual CLI sends to Actual, what it sends to your AI provider, what stays on your machine, and how to turn telemetry off."
+description: "The Actual CLI v0.17.0 privacy notice: what it sends to Actual and your AI provider, what stays on your machine, and the telemetry and local-log switches."
 ---
 
-The Actual CLI sends usage telemetry to Actual, sends your plans, diffs and rules to your own AI provider when it checks them, and keeps the rest on your machine. One setting turns telemetry off; it doesn't stop the requests that do the work you asked for. This page summarizes the CLI's privacy notice for v0.16.0. The [full notice](https://github.com/actual-software/actual-cli/blob/v0.16.0/PRIVACY.md) lists every event and field.
+The Actual CLI sends usage telemetry to Actual, sends your plans, diffs and rules to your own AI provider when it checks them, and keeps the rest on your machine. One setting turns telemetry off; it doesn't stop the requests that do the work you asked for or the local enforcement log. This page summarizes the CLI's privacy notice for v0.17.0. The [full notice](https://github.com/actual-software/actual-cli/blob/v0.17.0/PRIVACY.md) lists every event and field.
 
 ## Telemetry Actual receives
 
 - **Counters from `actual adr-bot`.** Each successful run counts the decisions it fetched, tailored, filtered out, wrote and recommended, tagged with one-way hashes of the repository's URL.
 - **Check outcomes.** When `plan-check` or `impl-check` reaches a verdict, and when you record an override, the CLI sends which rule was involved (its internal id and slug), the outcome (`allow`, `warn` or `block`), timings, exit codes and round numbers. These go through Actual's API to PostHog, Actual's analytics provider. A check that fails open before judging anything sends none of them.
 - **Decision events.** OpenTelemetry events go to Actual's API when the plugin's briefing adds a decision to your agent's context, when a check judges, blocks or stops blocking on a decision, when you override one, when the agent reports which decisions it used, when you create, check or change a decision with `actual adr`, and when a Claude Code session ends. Each check also reports its start, its outcome and how its selection narrowed the repository's rules, as counts.
+
+Signed out, `actual adr publish`, `actual adr update` and `actual adr delete` work on local files and send a review event with no decision id. `accept`, `reject`, `restore` and `unpublish` stop before reading a decision and report `not_signed_in`.
 
 Telemetry never carries plan text, diff content, source code, file contents, rule text, decision titles or policies, usernames or email addresses. Three things go only in a signed-in request: the text you type as the reason for an override coded `other` (with anything that looks like a secret replaced by `[redacted]`, cut to 280 characters, and shown only to your organization's admins), the file path of a claim the agent made about a decision that checked out against the turn's diff, and the id of the decision an `actual adr` command saved or changed.
 
@@ -47,6 +49,8 @@ Turning telemetry off doesn't stop:
 - prompts to your AI provider (below);
 - `actual advisor` questions, sign-in and token requests;
 - `actual adr-bot`'s request to match decisions to your project, and its download of the `semgrep-core` scanner when the CLI has no copy;
+- when signed in, the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it;
+- the [local enforcement log](/cli/stats), which has its own switch: `ACTUAL_ENFORCEMENT_LOG=off`;
 - the daily update check, which has its own switch: `ACTUAL_NO_UPDATE_CHECK=1` or `update_check.enabled: false`.
 
 ## Seeing what telemetry sends
@@ -76,6 +80,7 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 
 - **`actual advisor`** sends your question as typed, your sign-in's access token, your organization's id and, when the question is scoped to a connected repository, that repository's id to Actual's API.
 - **`actual adr-bot`** sends Actual each detected project's path, name, languages and frameworks, and what the CLI's built-in analysis found (categories and matched rule ids, without the matched values or files), to match decisions to it. The request carries no source code or repository URLs.
+- **Signed-in `actual adr` commands** send decision requests to Actual's API. These include the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and the path in the repository of each file `actual adr create --all` saves.
 - **Sign-in** requests go to `app.actual.ai` and carry no repository data.
 - **The update check** asks the npm registry for the latest version at most once a day, from a background process, with no account or repository data. `actual version --check` and `actual self-update` make the same request, and `self-update` downloads a newer release, its checksums and its signature from GitHub.
 
@@ -86,6 +91,8 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 | `~/.actualai/actual/config.yaml` | Your configuration, `telemetry.enabled` included |
 | `~/.actualai/actual/plan-check-sessions/` | Each session's check state: the rounds, the rules blocked and overridden, and the agent's answers about which decisions it used. Pruned after 7 days. |
 | `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code |
+| `~/.actualai/actual/enforcement.jsonl` and `enforcement.lock` | The [local enforcement log](/cli/stats), one line per check round that reaches a verdict, and its lock file. Never uploaded. |
+| `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
 | `~/.actualai/actual/update-check.yaml` | The last update check's answer |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
 
