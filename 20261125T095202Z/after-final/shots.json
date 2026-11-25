@@ -1,0 +1,487 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-25T09:50:45+00:00",
+ "shots": [
+  {
+   "name": "stats",
+   "target": "http://localhost:3341/cli/stats",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "stats--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2435,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "report",
+   "target": "http://localhost:3341/cli/stats#reading-the-report",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "report--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2435,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "log",
+   "target": "http://localhost:3341/cli/stats#the-local-enforcement-log",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "log--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2435,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "overview",
+   "target": "http://localhost:3341/cli/overview",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "overview--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2380,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "privacy--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5545,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "telemetry-off",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#turning-telemetry-off",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "telemetry-off--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5545,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "other-requests",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#other-requests",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "other-requests--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5545,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local-files",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#what-stays-on-your-machine",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "local-files--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5545,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "stats",
+   "target": "http://localhost:3341/cli/stats",
+   "size": "phone",
+   "scheme": "light",
+   "file": "stats--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3205,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "report",
+   "target": "http://localhost:3341/cli/stats#reading-the-report",
+   "size": "phone",
+   "scheme": "light",
+   "file": "report--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3205,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "log",
+   "target": "http://localhost:3341/cli/stats#the-local-enforcement-log",
+   "size": "phone",
+   "scheme": "light",
+   "file": "log--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3205,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "overview",
+   "target": "http://localhost:3341/cli/overview",
+   "size": "phone",
+   "scheme": "light",
+   "file": "overview--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3326,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry",
+   "size": "phone",
+   "scheme": "light",
+   "file": "privacy--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8807,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "telemetry-off",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#turning-telemetry-off",
+   "size": "phone",
+   "scheme": "light",
+   "file": "telemetry-off--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8807,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "other-requests",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#other-requests",
+   "size": "phone",
+   "scheme": "light",
+   "file": "other-requests--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8807,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local-files",
+   "target": "http://localhost:3341/resources/privacy-and-telemetry#what-stays-on-your-machine",
+   "size": "phone",
+   "scheme": "light",
+   "file": "local-files--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8807,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "ci",
+   "target": "http://localhost:3341/guides/unattended-agents-and-ci#tokens-for-headless-callers",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "ci--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5796,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "environment",
+   "target": "http://localhost:3341/cli/environment-variables#checks",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "environment--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4407,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "ci",
+   "target": "http://localhost:3341/guides/unattended-agents-and-ci#tokens-for-headless-callers",
+   "size": "phone",
+   "scheme": "light",
+   "file": "ci--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8255,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "environment",
+   "target": "http://localhost:3341/cli/environment-variables#checks",
+   "size": "phone",
+   "scheme": "light",
+   "file": "environment--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6929,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in",
+   "target": "http://localhost:3341/sign-in#sign-in-for-ci-and-headless-agents",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "sign-in--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3035,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "checks",
+   "target": "http://localhost:3341/concepts/plan-and-change-checks#in-a-session",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "checks--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4717,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "overrides",
+   "target": "http://localhost:3341/guides/overrides#the-override-log",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "overrides--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4543,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "hooks",
+   "target": "http://localhost:3341/plugin/hooks#fail-open-behavior",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "hooks--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 6483,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "sign-in",
+   "target": "http://localhost:3341/sign-in#sign-in-for-ci-and-headless-agents",
+   "size": "phone",
+   "scheme": "light",
+   "file": "sign-in--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4369,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "checks",
+   "target": "http://localhost:3341/concepts/plan-and-change-checks#in-a-session",
+   "size": "phone",
+   "scheme": "light",
+   "file": "checks--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6873,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "overrides",
+   "target": "http://localhost:3341/guides/overrides#the-override-log",
+   "size": "phone",
+   "scheme": "light",
+   "file": "overrides--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6701,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "hooks",
+   "target": "http://localhost:3341/plugin/hooks#fail-open-behavior",
+   "size": "phone",
+   "scheme": "light",
+   "file": "hooks--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7895,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "slash",
+   "target": "http://localhost:3341/plugin/slash-command#the-reply",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "slash--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3765,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "slash",
+   "target": "http://localhost:3341/plugin/slash-command#the-reply",
+   "size": "phone",
+   "scheme": "light",
+   "file": "slash--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 5443,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ],
+ "problems": []
+}
