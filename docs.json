@@ -188,6 +188,16 @@
       "vscode"
     ]
   },
+  "integrations": {
+    "posthog": {
+      "apiKey": "phc_OHBwJ2QoRQGl7FDOiyMycgsl9uBff2TffrHruAyNYEB",
+      "sessionRecording": true
+    },
+    "cookies": {
+      "key": "actual_cookie_consent",
+      "value": "accepted"
+    }
+  },
   "footer": {
     "socials": {
       "github": "https://github.com/actual-software"

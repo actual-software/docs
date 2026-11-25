@@ -13,3 +13,202 @@
 #sidebar-content > [data-component-part="scroll-area-viewport"]:is(:hover, :focus-visible) ~ [data-component-part="scroll-area-scrollbar"] {
   opacity: 1;
 }
+
+/* The cookie banner from consent.js: a card in the bottom right, narrowed from 1280 px to stay clear of the text, and a sheet on phones. */
+.actual-consent {
+  position: fixed;
+  z-index: 40;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 12px;
+  background: rgb(var(--background-light) / 0.97);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.12);
+  color: rgb(var(--gray-900));
+}
+
+.actual-consent[hidden] {
+  display: none;
+}
+
+.actual-consent:focus {
+  outline: none;
+}
+
+.actual-consent-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.actual-consent-body {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgb(var(--gray-600));
+}
+
+.actual-consent-body a {
+  font-weight: 500;
+  color: rgb(var(--primary-dark));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actual-consent-body a:hover {
+  color: rgb(var(--gray-900));
+}
+
+.actual-consent-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.actual-consent-button {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.actual-consent-decline {
+  border-color: rgb(var(--gray-200));
+  background: rgb(var(--background-light));
+  color: rgb(var(--gray-900));
+}
+
+.actual-consent-decline:hover {
+  border-color: rgb(var(--gray-300));
+  background: rgb(var(--gray-50));
+}
+
+.actual-consent-decline:active {
+  background: rgb(var(--gray-100));
+}
+
+.actual-consent-accept {
+  background: rgb(var(--primary-dark));
+  color: #fff;
+}
+
+.actual-consent-accept:hover {
+  background: rgb(var(--primary-dark) / 0.9);
+}
+
+.actual-consent-button:focus-visible,
+.actual-consent-body a:focus-visible,
+.actual-consent-footer-link:focus-visible {
+  outline: 2px solid rgb(var(--primary-dark));
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .actual-consent {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    max-width: 420px;
+  }
+
+  .actual-consent-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .actual-consent-button {
+    height: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .actual-consent {
+    max-width: 344px;
+  }
+}
+
+.dark .actual-consent {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(var(--background-dark) / 0.97);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+  color: #fff;
+}
+
+.dark .actual-consent-body {
+  color: rgb(var(--gray-400));
+}
+
+.dark .actual-consent-body a {
+  color: rgb(var(--primary-light));
+}
+
+.dark .actual-consent-body a:hover {
+  color: #fff;
+}
+
+.dark .actual-consent-decline {
+  border-color: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+
+.dark .actual-consent-decline:hover {
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.12);
+}
+
+.dark .actual-consent-decline:active {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.dark .actual-consent-button:focus-visible,
+.dark .actual-consent-body a:focus-visible,
+.dark .actual-consent-footer-link:focus-visible {
+  outline-color: rgb(var(--primary-light));
+}
+
+/* "Privacy" and "Cookie preferences" beside the footer's GitHub icon, in greys that pass 4.5:1. On phones the padding makes a 44 px tap target and the negative margin keeps the row's height. */
+.actual-consent-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--gray-500));
+  cursor: pointer;
+}
+
+.actual-consent-footer-link:hover {
+  color: rgb(var(--gray-700));
+}
+
+.dark .actual-consent-footer-link {
+  color: rgb(var(--gray-400));
+}
+
+.dark .actual-consent-footer-link:hover {
+  color: rgb(var(--gray-300));
+}
+
+@media (max-width: 639px) {
+  .actual-consent-footer-link {
+    margin: -12px 0;
+    padding: 12px 0;
+  }
+
+  /* An inline link's vertical padding grows its tap target without moving the lines around it. */
+  .actual-consent-body a {
+    padding: 14px 0;
+  }
+}
