@@ -102,6 +102,12 @@
             ]
           },
           {
+            "group": "Other commands",
+            "pages": [
+              "cli/stats"
+            ]
+          },
+          {
             "group": "Configuration",
             "pages": [
               "cli/configuration-keys",
