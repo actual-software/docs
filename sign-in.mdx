@@ -9,10 +9,12 @@ Signing in is optional. The checks and the local decision commands run signed ou
 
 | Signed out | Needs a sign-in |
 |---|---|
-| `actual plan-check` and `actual impl-check` | `actual adr list`, `show`, `create`, `update`, `publish`, `unpublish`, `delete`, `restore`, `accept` and `reject`, which manage your organization's decisions in Actual AI |
-| `actual rules`, and the rule briefs the plugin gives your agent | `actual advisor` |
-| `actual adr new`, which writes a decision and its rule file into the repository | `actual auth create-token`, which mints a token from your sign-in |
-| `actual adr check`, comparing decision files with each other | `actual adr check` also compares with your decisions in Actual AI |
+| `actual plan-check` and `actual impl-check` | `actual advisor` |
+| `actual rules`, and the rule briefs the plugin gives your agent | `actual auth create-token`, which mints a token from your sign-in |
+| `actual adr create`, `list`, `show`, `update`, `publish` and `delete`, on the decision files under `docs/adr/` | The same `actual adr` commands on your organization's decisions in Actual AI, plus `unpublish`, `restore`, `accept`, `reject` and `create --all` |
+| `actual adr check`, `discover`, `normalize` and `refresh`, which read the decision files | `check` and `discover` also compare the files with your decisions in Actual AI, `refresh` writes the rule files from those decisions, and `normalize --push` saves to them |
+
+Your sign-in decides where `actual adr` acts (CLI 0.17.0 or later). Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/`. Once you sign in, they work on your decisions in Actual AI instead, while `check`, `discover`, `normalize` and `refresh` go on reading the files. A stored sign-in decides even when it has lapsed: those six commands then fail with the step that fixes it and never fall back to the files. Before 0.17.0, `actual adr new` and `actual adr check` are the only `actual adr` commands that run signed out. [Write and draft decisions](/guides/write-and-draft-decisions) covers both pathways.
 
 The checks judge your rules with a runner, such as the Claude Code CLI, and that runner has its own sign-in. `actual auth` checks the runner's sign-in; it has nothing to do with your Actual AI account.
 
@@ -51,7 +53,7 @@ actual whoami
 actual logout
 ```
 
-`actual logout` signs you out of Actual AI and deletes the local credentials.
+`actual logout` signs you out of Actual AI and deletes the local credentials. From then on, the `actual adr` commands work on the decision files under `docs/adr/` again.
 
 ## Where credentials live
 

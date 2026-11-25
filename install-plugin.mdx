@@ -60,7 +60,7 @@ Codex's public plugin directory doesn't list plugins that carry hooks, so you wo
 
 ## The skill on its own
 
-These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and on first use it offers to install the CLI when it isn't on your `PATH`.
+These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and on first use it offers to install the CLI when it isn't on your `PATH`. The [`adr-draft`](/plugin/skills/adr-draft) and [`adr-bootstrap`](/plugin/skills/adr-bootstrap) skills still write ADRs with you.
 
 With skills.sh:
 
@@ -68,7 +68,7 @@ With skills.sh:
 npx skills add actual-software/actual-skill
 ```
 
-This installs the plugin's skills, the `actual` skill among them, into the agents you pick.
+This installs the plugin's three skills, `actual`, `adr-draft` and `adr-bootstrap`, into the agents you pick.
 
 In Codex:
 
@@ -77,6 +77,13 @@ $skill-installer install the actual skill from actual-software/actual-skill
 ```
 
 Start a prompt with `$actual` to call the skill directly.
+
+The ADR skills install the same way, one prompt each, and run with `$adr-draft` and `$adr-bootstrap`. `adr-bootstrap` creates ADRs through `adr-draft`, so install both:
+
+```text
+$skill-installer install the adr-draft skill from actual-software/actual-skill
+$skill-installer install the adr-bootstrap skill from actual-software/actual-skill
+```
 
 By hand, clone the repository, then link the skill into your agent's global skills directory:
 
@@ -94,6 +101,13 @@ ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
 
 # Codex, in place of $skill-installer
 ln -s ~/.local/share/actual-skill/skills/actual ~/.agents/skills/actual
+```
+
+Link `skills/adr-draft` and `skills/adr-bootstrap` into the same directory for the ADR skills, for example in Claude Code:
+
+```bash
+ln -s ~/.local/share/actual-skill/skills/adr-draft ~/.claude/skills/adr-draft
+ln -s ~/.local/share/actual-skill/skills/adr-bootstrap ~/.claude/skills/adr-bootstrap
 ```
 
 ## Updates in Claude Code
@@ -129,16 +143,17 @@ Then restart Claude Code, or run `/reload-plugins` in a session that's already o
 ## Requirements
 
 - **Claude Code or Codex** for the checks, rule briefs and overrides. The skill on its own also runs in ChatGPT, Cursor and OpenCode.
-- **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file; [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
+- **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file, and in a session the `adr-draft` and `adr-bootstrap` skills write them with your agent while you're signed out. [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
 - **Actual CLI 0.8.0 or later.** In Claude Code, each session start in a repository with rules compares the installed CLI with the version the plugin needs, and offers the upgrade with the command for however you installed it. A declined offer doesn't come back as an interruption after a compaction or a resume.
 - **Claude Code 2.1.287 or later** for the override dialog, overrides typed in the session and briefing on shell reads. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
 
 Some features need a newer CLI:
 
-| Feature | Actual CLI | How to tell |
+| Feature | Actual CLI | Check |
 |---|---|---|
 | Rule files with a YAML header | 0.9.0 or later | `actual rules brief --help` names `adr-header-v2` |
 | The `actual adr` commands | 0.14.0 or later | `actual --version` |
 | Governance in Codex | 0.15.0 or later | `actual plan-check --help` names `codex-hook` |
+| The `adr-draft` and `adr-bootstrap` skills | 0.17.0 or later | `actual --version` |
 
 To upgrade, run `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`, matching how you installed it. [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
