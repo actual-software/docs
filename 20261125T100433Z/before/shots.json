@@ -1,0 +1,230 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-25T09:52:47+00:00",
+ "shots": [
+  {
+   "name": "bootstrap-top",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-top--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-scopes",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-scopes--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-past-sessions",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#past-sessions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-past-sessions--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-findings",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#findings",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-findings--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-requirements",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#requirements",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "bootstrap-requirements--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "draft-calling",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-draft#calling-the-skill",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "draft-calling--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5308,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-policies",
+   "target": "http://127.0.0.1:3462/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "guide-policies--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9984,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-top",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-top--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6759,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-scopes",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-scopes--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6759,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-past-sessions",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#past-sessions",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-past-sessions--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6759,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-findings",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#findings",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-findings--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6759,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "bootstrap-requirements",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-bootstrap#requirements",
+   "size": "phone",
+   "scheme": "light",
+   "file": "bootstrap-requirements--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6759,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "draft-calling",
+   "target": "http://127.0.0.1:3462/plugin/skills/adr-draft#calling-the-skill",
+   "size": "phone",
+   "scheme": "light",
+   "file": "draft-calling--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7902,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "guide-policies",
+   "target": "http://127.0.0.1:3462/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "phone",
+   "scheme": "light",
+   "file": "guide-policies--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 15598,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
