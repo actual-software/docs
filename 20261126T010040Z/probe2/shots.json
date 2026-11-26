@@ -1,0 +1,38 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-26T00:56:17+00:00",
+ "shots": [
+  {
+   "name": "adr-states-tall",
+   "target": "http://127.0.0.1:3311/cli/adr#discovery-states",
+   "size": "1440x1500",
+   "scheme": "light",
+   "file": "adr-states-tall--1440x1500--light.png",
+   "viewport": [
+    1440,
+    1500
+   ],
+   "page_height": 15213,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-states-tall",
+   "target": "http://127.0.0.1:3311/cli/adr#discovery-states",
+   "size": "390x1700",
+   "scheme": "light",
+   "file": "adr-states-tall--390x1700--light.png",
+   "viewport": [
+    390,
+    1700
+   ],
+   "page_height": 22243,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
