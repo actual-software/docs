@@ -1,0 +1,166 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-11-26T01:36:02+00:00",
+ "shots": [
+  {
+   "name": "adr",
+   "target": "http://127.0.0.1:3742/cli/adr",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 11544,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-normalize",
+   "target": "http://127.0.0.1:3742/cli/adr#actual-adr-normalize",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-normalize--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 11544,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-bot",
+   "target": "http://127.0.0.1:3742/cli/adr-bot",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-bot--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 1962,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "impl-check",
+   "target": "http://127.0.0.1:3742/cli/impl-check#exit-codes",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "impl-check--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3289,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plan-check",
+   "target": "http://127.0.0.1:3742/cli/plan-check#exit-codes",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "plan-check--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3105,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr",
+   "target": "http://127.0.0.1:3742/cli/adr",
+   "size": "phone",
+   "scheme": "light",
+   "file": "adr--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16158,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-normalize",
+   "target": "http://127.0.0.1:3742/cli/adr#actual-adr-normalize",
+   "size": "phone",
+   "scheme": "light",
+   "file": "adr-normalize--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16158,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-bot",
+   "target": "http://127.0.0.1:3742/cli/adr-bot",
+   "size": "phone",
+   "scheme": "light",
+   "file": "adr-bot--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 3304,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "impl-check",
+   "target": "http://127.0.0.1:3742/cli/impl-check#exit-codes",
+   "size": "phone",
+   "scheme": "light",
+   "file": "impl-check--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6943,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plan-check",
+   "target": "http://127.0.0.1:3742/cli/plan-check#exit-codes",
+   "size": "phone",
+   "scheme": "light",
+   "file": "plan-check--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6179,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
