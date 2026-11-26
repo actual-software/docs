@@ -37,6 +37,6 @@ actual plan-check [OPTIONS] [PLAN]...
 
 ## Exit codes
 
-0 for conforming, requires_decision, or not_checked (no runner available, no applicable rules, or the judge call itself failed) -- only a real conflict exits nonzero. A CI job that gates on exit code alone cannot distinguish "checked and clean" from "could not check"; read --json's `status` field for that distinction.
+0 for conforming, requires_decision, or not_checked (no runner available, no applicable rules, or the judge call itself failed) -- only a real conflict exits nonzero. A CI job that gates on exit code alone cannot distinguish "checked and clean" from "could not check"; read `--json`'s `status` field for that distinction.
 
 {/* Hand-written below this line. The release job keeps it. */}

@@ -247,6 +247,7 @@ def mdx_text(text: str, table: bool = False) -> str:
 
 def _escape_plain(text: str, table: bool) -> str:
     text = re.sub(r"([{}<>])", r"\\\1", text)
+    text = re.sub(r"(?<![\w/-])(?:--[A-Za-z][\w-]*|-[A-Za-z])(?![\w-])", lambda m: inline_code(m.group(0)), text)
     if table:
         text = text.replace("|", "\\|")
     return text
