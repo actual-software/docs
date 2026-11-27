@@ -79,7 +79,7 @@ Signed out, `list`, `show`, `update`, `publish` and `delete` work on the decisio
 ```bash
 actual adr list                    # files with an ADR header
 actual adr show <id>               # one file, with its rule ids
-actual adr update <id> --level R-0B6F-002=SHOULD
+actual adr update <id> --level R-0B6F2A1E-002=SHOULD
 actual adr publish <id>            # accept a file in another status
 actual adr delete <id>             # remove the file and its rule file
 ```
@@ -87,7 +87,7 @@ actual adr delete <id>             # remove the file and its rule file
 | Command | Signed out |
 | --- | --- |
 | `list` | Lists the files that carry an ADR header, with each one's id and state. `--state active` or `--state draft` narrows it, `--limit` and `--offset` page through it, and it says how many files it left out for having no ADR header |
-| `show <id>` | Shows the file, giving each policy the rule id its rule file prints, such as `R-0B6F-001` |
+| `show <id>` | Shows the file, giving each policy the rule id its rule file prints, such as `R-0B6F2A1E-001` |
 | `update <id>` | Changes an accepted file's title, context, policies, levels or scope, with the flags it takes signed in and those rule ids in place of policy ids |
 | `publish <id>` | Sets the file's status to accepted, once it passes the check an accepted decision has to pass |
 | `delete <id>` | Removes the file and its rule file. For a file git tracks, `git restore <file>` brings it back while the deletion is uncommitted |
