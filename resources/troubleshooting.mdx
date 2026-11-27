@@ -22,7 +22,7 @@ actual --version
 
 ## The plugin does nothing in a repository
 
-The plugin stays silent in a repository without rule files under `.actual/rules/`. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
+In a repository without rule files under `.actual/rules/`, the plugin runs no check, and only says once that no decision governs the repository yet. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
 
 - **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, accepted decisions arrive through the pull request Actual AI opens. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
