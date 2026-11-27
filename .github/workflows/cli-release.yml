@@ -104,7 +104,7 @@ jobs:
           {
             echo "Regenerates the CLI reference from the help text of Actual CLI $TAG and adds its changelog section to the Changelog page. Before this, the pages described ${DOCUMENTED:-no release}."
             echo
-            echo "The release job (\`.github/workflows/cli-release.yml\`) opened this. Main needs an approving review, so check the diff, approve and squash-merge. A command the release added sits under **Other commands** in \`docs.json\` until someone moves it into a group."
+            echo "The release job (\`.github/workflows/cli-release.yml\`) opened this. Main needs an approving review, so check the diff, approve and merge it with a merge commit. A command the release added sits under **Other commands** in \`docs.json\` until someone moves it into a group."
             echo
             echo "Release: https://github.com/actual-software/actual-cli/releases/tag/$TAG"
           } > "$RUNNER_TEMP/body.md"
