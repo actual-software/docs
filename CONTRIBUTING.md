@@ -29,7 +29,7 @@ CLI pull request: https://github.com/actual-software/actual-cli/pull/123
 Minimum CLI version: 0.17.0
 ```
 
-Every six hours the release job checks each open pull request with that label against the latest Actual CLI release. Once the release carries every CLI pull request named (its merge commit is in the release tag) and reaches the minimum version named, the job squash-merges the docs pull request. It needs the approval `main` requires, given to the latest commit; when the job can't merge, it comments once per commit saying why. A labelled pull request that names neither line waits until someone adds one.
+Every six hours the release job checks each open pull request with that label against the latest Actual CLI release. Once the release carries every CLI pull request named (its merge commit is in the release tag) and reaches the minimum version named, the job merges the docs pull request with a merge commit. It needs the approval `main` requires, given to the latest commit; when the job can't merge, it comments once per commit saying why. A labelled pull request that names neither line waits until someone adds one.
 
 A plugin change's docs pull request merges once the plugin pull request has, because the plugin installs from actual-skill `main`. When the change needs a newer Actual CLI than the latest release, give its docs pull request the label and a `Minimum CLI version:` line.
 

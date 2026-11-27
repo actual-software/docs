@@ -121,7 +121,7 @@ class MergeTests(unittest.TestCase):
         self.assertNotIn(3, results)
         self.assertEqual(results[4]["reasons"], ["is a draft"])
         self.assertEqual(results[5]["outcome"], "waiting")
-        self.assertEqual(gh.writes, [("PUT", f"/repos/{DOCS}/pulls/1/merge", {"merge_method": "squash", "sha": "s1"})])
+        self.assertEqual(gh.writes, [("PUT", f"/repos/{DOCS}/pulls/1/merge", {"merge_method": "merge", "sha": "s1"})])
 
     def test_failed_merge_comments_once_per_head(self):
         gh = FakeGitHub(merge_error="Repository rule violations found")
