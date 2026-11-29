@@ -58,6 +58,6 @@ git diff HEAD | actual impl-check       # check a diff from stdin
 ## Staying out of the way
 
 - In a repository with no rule files under `.actual/rules/`, the plugin does nothing.
-- If the CLI is missing, outdated or crashes, you get a message, not a block. The checks fail open.
+- If the CLI crashes or fails, you get a message, not a block. A missing CLI, or one too old for the plugin, stops your prompts with what to install or run ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 - A rule that stays unresolved stops blocking after three denied rounds in a session.
 - An override clears a rule at both checks for the rest of the session.

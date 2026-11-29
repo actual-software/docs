@@ -9,7 +9,7 @@ When `plan-check` or `impl-check` denies, the agent goes back to revise. When th
 
 In Claude Code, a plan that conflicts with a rule is denied before you see the approval dialog, and changes that conflict are denied at the end of the turn. The conflict goes back to the agent with the rule and the reason, and the turn continues until it's fixed.
 
-Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI is missing, outdated or fails, you get a message instead of a block. The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1.
+Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI fails, you get a message instead of a block; a missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)). The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1.
 
 ## The dialog in Claude Code
 

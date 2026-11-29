@@ -5,7 +5,7 @@ description: Run the plugin's checks and briefing in Codex, and see where govern
 
 The plugin runs in Codex with the same hook scripts and the same Actual CLI as in Claude Code, so the rules, verdicts, round limit and overrides are the same. What differs follows from what Codex offers a hook: there's no plan-approval step to hold a plan at, no Read tool, and no per-plugin settings.
 
-Governance in Codex needs Actual CLI 0.15.0 or later. `actual plan-check --help` names `codex-hook` on a CLI that has it. On an older CLI, the session start offers the upgrade and the checks stand down.
+Governance in Codex needs Actual CLI 0.15.0 or later. On an older CLI, the plugin stops your prompts with what to run, naming 0.15.0 ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 
 ## Install and trust the hooks
 
@@ -31,7 +31,7 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 
 | Codex event | What the plugin does |
 | --- | --- |
-| `SessionStart` | Checks the installed CLI and offers an upgrade when it's too old. After a compaction or a clear, lets decisions be briefed again |
+| `SessionStart` | Tells you what to install or run when the CLI is missing or too old, and with CLI 0.18.0 or later has the CLI check for a newer plugin. After a compaction or a clear, lets decisions be briefed again |
 | `UserPromptSubmit` | Records the commit the turn starts from, hands the agent the conflicts the last turn stopped on, and records an `actual override` you typed |
 | `PreToolUse` on a patch | Briefs the files the patch adds or updates |
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
