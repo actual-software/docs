@@ -18,12 +18,13 @@ codex plugin add actual-cli@actual-cli-skills
 
 Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
 
-To update, refresh the marketplace and install the plugin again:
+The plugin doesn't update itself in Codex, so an update never turns its hooks off behind your back. To update it, run `actual plugin update` (CLI 0.18.0 or later), or refresh the marketplace, which installs the new version:
 
 ```bash
 codex plugin marketplace upgrade actual-cli-skills
-codex plugin add actual-cli@actual-cli-skills
 ```
+
+The new version loads in your next Codex thread, which asks you to review its hooks: choose **Trust all and continue**, or review them in `/hooks`. Until you trust them, the hooks don't run.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 

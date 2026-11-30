@@ -49,12 +49,13 @@ Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the Codex
 
 Governance in Codex needs Actual CLI 0.15.0 or later. Codex checks a plan when the turn that proposes it ends, so you see the first draft of a plan that conflicts with your rules before the agent revises it. [Codex](/guides/codex) covers this and the other differences.
 
-With Actual CLI 0.18.0 or later, the CLI keeps the plugin up to date for you: when a session starts in a repository with rule files, it checks for a new plugin version in the background, at most once a day. The new version loads in your next Codex thread, and its hooks stay off until you trust them again in `/hooks`. To update by hand, run `actual plugin update` (CLI 0.18.0 or later), or refresh the marketplace and add the plugin again, which installs the new version. Then trust its hooks again in `/hooks`:
+The plugin doesn't update itself in Codex, so an update never turns its hooks off behind your back. To update it, run `actual plugin update` (CLI 0.18.0 or later), or refresh the marketplace, which installs the new version:
 
 ```bash
 codex plugin marketplace upgrade actual-cli-skills
-codex plugin add actual-cli@actual-cli-skills
 ```
+
+The new version loads in your next Codex thread, which asks you to review its hooks: choose **Trust all and continue**, or review them in `/hooks`. Until you trust them, the hooks don't run.
 
 Codex's public plugin directory doesn't list plugins that carry hooks, so you won't find the plugin there.
 
