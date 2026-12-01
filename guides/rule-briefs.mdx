@@ -28,6 +28,8 @@ Codex has no Read tool, so the plugin briefs the files a read-only shell command
 
 ## Brief contents and limits
 
+A brief carries the decisions that govern the file as the checks apply them. A decision that declares paths is briefed only for a file those paths cover, however many words the file's path shares with it; one that declares no paths can be found by those words. Before Actual CLI 0.18.1, a decision scoped to other paths could be briefed on such shared words, and could take the brief's place from one that applied.
+
 Run `actual rules brief` with a file to see the brief your agent gets for it:
 
 ```bash
