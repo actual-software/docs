@@ -339,3 +339,14 @@ actual adr refresh [OPTIONS]
 | `--json` |  | Print the result as JSON |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## Reviewing a normalize run from JSON
+
+`actual adr normalize --json` prints `dry_run`, `model` when a doc needed one (the runner it asked, or why none ran), and one entry under `files` for each doc it looked at. Each entry names the doc's `path`, its `state` as `actual adr discover` reports it, and an `outcome`: `written`, `would-write`, `reindexed`, `would-reindex`, `needs-input`, `skipped` or `unchanged`. A doc left with questions lists them under `questions`, and a skipped one gives its `reason`.
+
+A doc that is converted or re-indexed, or would be on a dry run, also carries its `adr_id`, `status`, `decision_file` and, when the decision governs, `rule_file`. From CLI versions newer than 0.19.0 it carries what its pair states too:
+
+- `policies`: each policy, as `level` (`MUST`, `MUST_NOT`, `SHOULD`, `SHOULD_NOT` or `MAY`) and `statement`.
+- `scope`: the `root` the decision applies under, and the `paths` under that root, where an empty list means all of it and a path starting with `!` is left out.
+
+On a dry run those sit beside the doc's `diff`, so a script can check the policies and scope of every doc before anything is written.
