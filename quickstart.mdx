@@ -36,7 +36,7 @@ You need Claude Code and a git repository you can commit to. For Codex, follow [
     npm install -g @actualai/actual
     ```
 
-    Check it with `actual --version`. If you run `/actual` before installing the CLI, the skill offers to install it with npm. On Linux, the prebuilt binary needs glibc 2.39 or newer; [Install the CLI](/install-cli) has the other options.
+    Check it with `actual --version`. If you ask your agent to install the plugin, it installs the CLI or offers to. On Linux, the prebuilt binary needs glibc 2.39 or newer; [Install the CLI](/install-cli) has the other options.
   </Step>
   <Step title="Check the runner">
     The checks ask an AI model whether a plan or a diff follows your rules. The default runner, `claude-cli`, uses your Claude Code sign-in, so it works as it is. To use an API key or another coding agent, set `runner` as [Configuration keys](/cli/configuration-keys) shows.
