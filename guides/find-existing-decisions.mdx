@@ -72,7 +72,7 @@ actual adr list --state draft   # only the drafts
 actual adr show <id>            # one file, with its rule ids
 ```
 
-`list` gives each file's title, id and state: `active` for a file whose status governs, or else the status itself. `--state active` or `--state draft` narrows the list, and `--limit` and `--offset` page through it. It ends by saying how many files under `docs/adr/` it left out for having no ADR header, and `actual adr check --json` names them. `show` gives each policy the rule id its rule file prints, such as `R-0B6F-001`, which `actual adr update` takes.
+`list` gives each file's title, id and state: `active` for a file whose status governs, or else the status itself. `--state active` or `--state draft` narrows the list, and `--limit` and `--offset` page through it. It ends by saying how many files under `docs/adr/` it left out for having no ADR header, and `actual adr check --json` names them. `show` gives each policy the rule id its rule file prints, such as `R-0B6F2A1E-001`, which `actual adr update` takes.
 
 An ADR with no ADR header, written by hand or by another tool, governs nothing yet. `actual adr discover` lists every ADR under `docs/adr/` by state, those included, and the actual skill can convert them with you; see [The actual skill](/plugin/skills/actual).
 
