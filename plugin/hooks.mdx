@@ -66,9 +66,9 @@ Before anything else, every hook except the session-end one runs `actual adr ref
 Beside its hooks, the plugin loads a mod in Claude Code (`hooks/register.js`, with the override dialog in `hooks/override-dialog.js`). It needs Claude Code 2.1.287 or later; on 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Where it loads, it:
 
 - **Briefs every read.** It briefs reads through the Read tool and through shell commands Claude Code marks read-only, and an edit or write of a file never read. Briefing shares one budget (48,000 characters per session by default) and one record of what the agent has already been told, so a file read twice is briefed once.
-- **Reports each brief.** Each read of a governed file adds one line to the transcript, such as `actual-cli: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts`. The model never reads these lines. `/rules-brief` opens a pane listing the session's reads.
+- **Reports each brief.** Each read of a governed file adds one line to the transcript, such as `actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts`. The model never reads these lines. `/rules-brief` opens a pane listing the session's reads.
 - **Shows the session summary.** A row above the prompt counts the decisions added to the agent's context and the folders it worked in that no decision covers.
-- **Asks you about a denial.** When a check denies, it asks whether to revise or override, and records the override you choose. It also records a typed `/actual-cli:override`. See [Overrides](/guides/overrides).
+- **Asks you about a denial.** When a check denies, it asks whether to revise or override, and records the override you choose. It also records a typed `/actual:override`. See [Overrides](/guides/overrides).
 
 Without the mod, the `Read` hook still briefs reads through the Read tool, with no cap and no transcript line, and you record an override with `actual check-override` from a terminal.
 

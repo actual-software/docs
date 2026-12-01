@@ -29,7 +29,7 @@ The dialog needs the plugin's mod, which loads on Claude Code 2.1.287 or later. 
 Type the command as a message at any time, which is also how to override some of the rules a gate is blocking and not others:
 
 ```text
-/actual-cli:override <rule-id|all> [code] [reason]
+/actual:override <rule-id|all> [code] [reason]
 ```
 
 - `all` covers the rules the checks are blocking now. A rule id is the one the deny message prints.
@@ -83,7 +83,7 @@ The agent can't record an override for itself. The dialog's answer goes to the p
 
 ## Overrides in Codex
 
-Codex has no plugin commands, so there's no `/actual-cli:override`. When a check stops a Codex turn, type `actual override <rule-id|all> [code] [reason]` as your message, or choose **Override** in the picker where the agent can show one. [Codex](/guides/codex) covers both.
+Codex has no plugin commands, so there's no `/actual:override`. When a check stops a Codex turn, type `actual override <rule-id|all> [code] [reason]` as your message, or choose **Override** in the picker where the agent can show one. [Codex](/guides/codex) covers both.
 
 ## Integrations
 
