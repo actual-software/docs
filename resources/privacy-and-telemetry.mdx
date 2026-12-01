@@ -94,6 +94,7 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 | `~/.actualai/actual/enforcement.jsonl` and `enforcement.lock` | The [local enforcement log](/cli/stats), one line per check round that reaches a verdict, and its lock file. Never uploaded. |
 | `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
 | `~/.actualai/actual/update-check.yaml` | The last update check's answer |
+| `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. That run deletes it (CLI newer than 0.18.0). |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
 
 An override's reason never goes into a prompt, but later hook rounds in that session repeat it to your agent, so it can reach the provider running the agent.
