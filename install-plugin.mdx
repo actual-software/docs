@@ -47,7 +47,7 @@ npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actua
 actual plugin update
 ```
 
-`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
+`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them: choose **Trust all and continue**. If you skipped that, trust them in `/hooks` (**Settings → Hooks** in the app); until you do, Codex asks again each time it starts, and the hooks don't run.
 
 Codex checks a plan when the turn that proposes it ends, so you see the first draft of a plan that conflicts with your rules before the agent revises it. [Codex](/guides/codex) covers this and the other differences.
 
@@ -140,6 +140,47 @@ claude plugin update actual@actual-ai
 ```
 
 Then restart Claude Code, or run `/reload-plugins` in a session that's already open. If `claude plugin update` reports that the plugin is already at the latest version, there's no newer version yet.
+
+## Upgrade from version 1
+
+Version 2.0.0 renamed the plugin and its marketplace: plugin `actual-cli` became `actual`, marketplace `actual-cli-skills` became `actual-ai`, and the repository `actual-software/actual-skill` became `actual-software/actual-plugin`. Claude Code and Codex can't carry an install across a rename, so a plugin installed before 2.0.0 stays on version 1 until you move it. `claude plugin marketplace list` or `codex plugin marketplace list` names `actual-cli-skills` when it's there.
+
+The install commands above don't move it on their own. Adding `actual-software/actual-skill` again answers "Marketplace 'actual-cli-skills' already on disk", and the install then fails with `Plugin "actual" not found in marketplace "actual-ai"`. Adding `actual-software/actual-plugin` installs the current version beside version 1, and both run their hooks.
+
+### Claude Code
+
+Run these in a terminal:
+
+```bash
+claude plugin uninstall actual-cli@actual-cli-skills
+claude plugin marketplace remove actual-cli-skills
+claude plugin marketplace add actual-software/actual-plugin
+claude plugin install actual@actual-ai
+```
+
+Then restart Claude Code, or run `/reload-plugins` in a session that's already open. Two settings don't come across:
+
+- **Auto-update.** Removing the old marketplace removes its settings entry, `autoUpdate` with it, so turn auto-update on again for `actual-ai` as [Updates in Claude Code](#updates-in-claude-code) describes.
+- **Plugin options.** Values you set with `/plugin configure` belong to the old plugin id. Set them again with `/plugin configure actual@actual-ai`.
+
+If your repository installs the plugin for the whole team in `.claude/settings.json`, add `--scope project` to the `uninstall`, `marketplace add` and `install` commands, then commit the updated `.claude/settings.json`. Without it, `claude plugin uninstall` refuses with "enabled at project scope".
+
+### Codex
+
+Remove the plugin before its marketplace. Removing the marketplace alone leaves version 1 installed and enabled.
+
+```bash
+codex plugin remove actual-cli@actual-cli-skills
+codex plugin marketplace remove actual-cli-skills
+codex plugin marketplace add actual-software/actual-plugin
+codex plugin add actual@actual-ai
+npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actual-software/actual/actual
+actual plugin update
+```
+
+From version 3.0.0 the plugin doesn't carry its Codex hooks. `actual plugin update`, in Actual CLI 0.19.0 or later, adds them to your own `~/.codex/hooks.json`, so the new plugin runs no checks until you've run it. Run it after the `codex plugin` commands: before them it finds no plugin to update and stops with "Neither Claude Code nor Codex has the Actual plugin installed." An older CLI answers `unrecognized subcommand 'plugin'`, which is what the upgrade line above fixes; `actual --version` shows which you have.
+
+Then start a new Codex thread and choose **Trust all and continue**, or trust the hooks in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
 
 ## Requirements
 
