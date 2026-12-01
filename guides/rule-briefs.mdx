@@ -16,8 +16,8 @@ Most reads go through the shell rather than the Read tool: measured across 212 s
 Where the mod loads, it caps briefing at 48,000 characters a session by default, and tells your agent once when the cap is reached. It also reports each read of a governed file as one transcript line:
 
 ```text
-actual-cli: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts
-actual-cli: ▌ NO CHANGE  briefed earlier  tokens.ts
+actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts
+actual: ▌ NO CHANGE  briefed earlier  tokens.ts
 ```
 
 A governed file that briefs nothing says why: nothing new for it, the budget spent, or the CLI couldn't answer. Reads of files nothing governs report nothing. Type `/rules-brief` to list the session's briefing records in order, quiet reads included, with the reason beside each (the last 40 of up to 200). These lines are for you: the model never reads them, and they don't count against the cap. They need a terminal or the desktop app; `claude -p`, the SDK, the VS Code chat panel and cloud sessions show no lines, though briefing still runs there.

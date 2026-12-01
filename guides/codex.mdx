@@ -12,8 +12,8 @@ Governance in Codex needs Actual CLI 0.19.0 or later, which turns the plugin's h
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
-codex plugin marketplace add actual-software/actual-skill
-codex plugin add actual-cli@actual-cli-skills
+codex plugin marketplace add actual-software/actual-plugin
+codex plugin add actual@actual-ai
 actual self-update
 actual plugin update
 ```
@@ -24,7 +24,7 @@ If you already use the plugin (1.15.0 or earlier), actual 0.19.0 moves you over 
 
 When a thread starts, the CLI checks for a new version of itself and the plugin, waiting at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1` to turn the update off.
 
-To remove the plugin, run `codex plugin remove actual-cli@actual-cli-skills`, then delete the entries in `~/.codex/hooks.json` whose command contains `.actualai/actual/codex-plugin/current`. Until you do, the hooks keep running.
+To remove the plugin, run `codex plugin remove actual@actual-ai`, then delete the entries in `~/.codex/hooks.json` whose command contains `.actualai/actual/codex-plugin/current`. Until you do, the hooks keep running.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 
@@ -77,7 +77,7 @@ For a run with nobody to ask, such as `codex exec`, set `ACTUAL_UNATTENDED=on` o
 
 ## Overrides
 
-Codex has no plugin commands, so there's no `/actual-cli:override`: type `actual override <rule-id|all> [code] [reason]` as a message. An override can't come from the agent's own shell, because the CLI refuses one from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
+Codex has no plugin commands, so there's no `/actual:override`: type `actual override <rule-id|all> [code] [reason]` as a message. An override can't come from the agent's own shell, because the CLI refuses one from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
 
 ## Briefing
 

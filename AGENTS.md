@@ -5,6 +5,6 @@ This repository is docs.actual.ai, the Mintlify site for the Actual.AI Plugin. R
 - Pages are MDX with YAML frontmatter (`title`, `description`); `docs.json` holds the navigation. A new page needs a `docs.json` entry.
 - MDX is strict: put any `<`, `>`, `{` or `}` in prose inside backticks, and use `{/* ... */}` for comments.
 - Don't edit the generated part of `cli/<command>.mdx`, `cli/overview.mdx`, `snippets/cli-version.mdx` or the `Actual CLI` changelog entries; regenerate them with `scripts/cli_reference.py`.
-- Check every command, flag, default and version against the released Actual CLI (`actual <command> --help`) and the plugin on actual-skill `main`.
+- Check every command, flag, default and version against the released Actual CLI (`actual <command> --help`) and the plugin on actual-plugin `main`.
 - Before finishing, run `mint validate`, `mint broken-links` and `mint a11y` (mint 4.3.88), and `python3 -m unittest discover -s scripts/tests` when you change `scripts/`.
 - If you can run shell commands, `mint instructions` prints Mintlify's current guidance for its CLI.
