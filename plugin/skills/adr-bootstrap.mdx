@@ -19,7 +19,7 @@ In Claude Code, add the scope you want to the command:
 
 In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits or "this session" to narrow it. In plain words, ask for something like "Propose the foundation ADRs for this repository". The two narrower scopes read no past sessions.
 
-When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
+When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When files under `docs/adr/` are ADRs in another format, Actual CLI newer than 0.18.0 recommends converting them with `actual adr normalize` instead, and your agent offers that, not this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
 
 ## Past sessions
 
@@ -50,9 +50,15 @@ Each draft follows the shape and rules on the [`adr-draft`](/plugin/skills/adr-d
 
 Your agent first reads the decisions the repository has with `actual adr list`: the decision files under `docs/adr/` when you're signed out, or the repository's decisions in Actual AI when you're signed in. It never proposes a decision that `list` shows.
 
-A file under `docs/adr/` with no ADR header records a decision in another format, which no check reads, so the agent drafts an ADR from it and names the file it came from. Files under `docs/adr/drafts/` get the same treatment. You decide whether the old file stays.
+A file under `docs/adr/` with no ADR header records a decision in another format. The agent converts it in place rather than drafting it again, as [ADRs in another format](#adrs-in-another-format) describes. A file under `docs/adr/drafts/` isn't converted, so the agent drafts an ADR from it and names the file it came from, and you decide whether the old file stays.
 
 Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
+
+## ADRs in another format
+
+Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`.
+
+If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 1.16.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
 
 ## Your picks
 
