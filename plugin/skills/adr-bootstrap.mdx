@@ -58,7 +58,9 @@ Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't
 
 Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`.
 
-If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 1.16.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
+If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 2.1.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
+
+Converting suits a handful of files. When there are more than about twenty, such as hundreds a tool generated from one template, the agent looks at a sample first and offers a second choice: a foundation set of at most ten ADRs drafted from those files, grouped by topic, each naming the files it came from. Once you've created your picks, it offers to move the originals out of `docs/adr/` with `git mv`, for example to `docs/adr-archive/`, where no check reads them. It moves them only if you say yes.
 
 ## Your picks
 
