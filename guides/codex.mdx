@@ -5,25 +5,24 @@ description: Run the plugin's checks and briefing in Codex, and see where govern
 
 The plugin runs in Codex with the same hook scripts and the same Actual CLI as in Claude Code, so the rules, verdicts, round limit and overrides are the same. What differs follows from what Codex offers a hook: there's no plan-approval step to hold a plan at, no Read tool, and no per-plugin settings.
 
-Governance in Codex needs Actual CLI 0.15.0 or later. `actual plan-check --help` names `codex-hook` on a CLI that has it. On an older CLI, the session start offers the upgrade and the checks stand down.
+Governance in Codex needs Actual CLI 0.19.0 or later, which turns the plugin's hooks on. With an older CLI the hooks aren't turned on, so nothing is checked.
 
-## Install and trust the hooks
+## Install and turn on the hooks
 
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
 codex plugin marketplace add actual-software/actual-plugin
 codex plugin add actual@actual-ai
+npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actual-software/actual/actual
+actual plugin update
 ```
 
-Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
+`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
 
-To update, refresh the marketplace and install the plugin again:
+When a thread starts, and once a day after a command you run at a terminal, the CLI checks for a new version of itself and the plugin. A thread waits for it at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn the update off ([Update preferences](/install-cli#update-preferences)).
 
-```bash
-codex plugin marketplace upgrade actual-ai
-codex plugin add actual@actual-ai
-```
+To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or turning off the plugin takes its hooks out of `~/.codex/hooks.json` when your next thread starts. To remove them straight away, delete the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 
@@ -31,7 +30,7 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 
 | Codex event | What the plugin does |
 | --- | --- |
-| `SessionStart` | Checks the installed CLI and offers an upgrade when it's too old. After a compaction or a clear, lets decisions be briefed again |
+| `SessionStart` | When a thread starts, has the CLI check for a new version of itself and the plugin, waiting at most 20 seconds. Tells you what to install or run when the CLI is missing or too old. After a compaction or a clear, lets decisions be briefed again |
 | `UserPromptSubmit` | Records the commit the turn starts from, hands the agent the conflicts the last turn stopped on, and records an `actual override` you typed |
 | `PreToolUse` on a patch | Briefs the files the patch adds or updates |
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
@@ -86,7 +85,7 @@ Codex shows what a hook adds to the agent's context to the agent only, so each b
 
 ## Session summary
 
-The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. `ACTUAL_RULES_BRIEF=off` turns it off along with briefing.
+The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. It goes away with briefing off for both reads and writes (`ACTUAL_RULES_BRIEF=off`, or `ACTUAL_RULES_BRIEF_READS=off` with `ACTUAL_RULES_BRIEF_WRITES=off`), or with `ACTUAL_HOOKS=off`.
 
 ## Settings and runners
 
