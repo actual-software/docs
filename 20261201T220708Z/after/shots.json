@@ -1,0 +1,166 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-01T21:55:53+00:00",
+ "shots": [
+  {
+   "name": "codex-guide",
+   "target": "http://127.0.0.1:3345/guides/codex#install-and-turn-on-the-hooks",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "codex-guide--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4652,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-plugin",
+   "target": "http://127.0.0.1:3345/install-plugin#codex",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "install-plugin--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 6049,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "hooks",
+   "target": "http://127.0.0.1:3345/plugin/hooks#codex",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "hooks--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 9227,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3345/resources/troubleshooting#codex-runs-no-checks",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "troubleshooting--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5489,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-cli",
+   "target": "http://127.0.0.1:3345/install-cli#automatic-updates",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "install-cli--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 8116,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "codex-guide",
+   "target": "http://127.0.0.1:3345/guides/codex#install-and-turn-on-the-hooks",
+   "size": "phone",
+   "scheme": "light",
+   "file": "codex-guide--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7042,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-plugin",
+   "target": "http://127.0.0.1:3345/install-plugin#codex",
+   "size": "phone",
+   "scheme": "light",
+   "file": "install-plugin--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8383,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "hooks",
+   "target": "http://127.0.0.1:3345/plugin/hooks#codex",
+   "size": "phone",
+   "scheme": "light",
+   "file": "hooks--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 12195,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3345/resources/troubleshooting#codex-runs-no-checks",
+   "size": "phone",
+   "scheme": "light",
+   "file": "troubleshooting--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 8603,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-cli",
+   "target": "http://127.0.0.1:3345/install-cli#automatic-updates",
+   "size": "phone",
+   "scheme": "light",
+   "file": "install-cli--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 12018,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
