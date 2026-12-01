@@ -36,7 +36,7 @@ In a repository without rule files under `.actual/rules/`, the plugin runs no ch
 
 ## A check couldn't run
 
-The plugin shows a notice such as "Actual plan governance did not run: no runner available (…)." or "Actual implementation governance did not run: …", and the turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
+The plugin shows a notice such as "Actual couldn't check this turn's changes against your ADRs: no AI runner is set up for checks. Nothing was blocked." followed by the step that gets the next check to run, or that the configured runner isn't available, the check took too long, or it didn't finish. The turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
 
 The checks judge your rules with a model, through a runner. This notice means no runner could be used, or the judge's call failed or timed out. The check fails open: the plan or change goes through unchecked, and `--json` reports `status` as `not_checked` with exit code 0, as it does when no rule applies.
 
