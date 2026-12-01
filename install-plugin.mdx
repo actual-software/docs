@@ -51,9 +51,9 @@ actual plugin update
 
 Codex checks a plan when the turn that proposes it ends, so you see the first draft of a plan that conflicts with your rules before the agent revises it. [Codex](/guides/codex) covers this and the other differences.
 
-When a thread starts, the CLI checks for a new version of itself and the plugin, waiting at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1` to turn the update off.
+When a thread starts, and once a day after a command you run at a terminal, the CLI checks for a new version of itself and the plugin. A thread waits for it at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn the update off ([Update preferences](/install-cli#update-preferences)).
 
-To remove the plugin, run `codex plugin remove actual@actual-ai`, then delete the entries in `~/.codex/hooks.json` whose command contains `.actualai/actual/codex-plugin/current`. Until you do, the hooks keep running.
+To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or turning off the plugin takes its hooks out of `~/.codex/hooks.json` when your next thread starts. To remove them straight away, delete the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
 Codex's public plugin directory doesn't list plugins that carry hooks, so you won't find the plugin there.
 
@@ -111,7 +111,7 @@ ln -s ~/.local/share/actual-plugin/skills/adr-bootstrap ~/.claude/skills/adr-boo
 
 ## Updates in Claude Code
 
-With Actual CLI 0.19.0 or later, the CLI keeps itself and the plugin up to date for you: it checks as each new session starts, waiting at most 20 seconds, and a new plugin version loads in your next session. `actual plugin update` does the same by hand. Set `ACTUAL_NO_UPDATE_CHECK=1` to turn this off.
+With Actual CLI 0.19.0 or later, the CLI keeps itself and the plugin up to date for you: it checks as each new session starts, waiting at most 20 seconds, and once a day after a command you run at a terminal. A new plugin version loads in your next session. `actual plugin update` does the same by hand. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn this off ([Update preferences](/install-cli#update-preferences)).
 
 Claude Code also updates the plugin for you once auto-update is on for the `actual-ai` marketplace, which works without the CLI. It's off by default for a third-party marketplace, so turn it on once: run `/plugin`, open the **Marketplaces** tab, select `actual-ai` and choose **Turn on auto-update** (**Enable auto-update** in older versions of Claude Code).
 
@@ -148,4 +148,4 @@ Then restart Claude Code, or run `/reload-plugins` in a session that's already o
 - **Actual CLI 0.19.0 or later.** In a repository with rule files, a missing CLI or one older than the plugin needs stops your prompts with what to install or run; see [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks).
 - **Claude Code 2.1.287 or later** for the override dialog, overrides typed in the session and briefing on shell reads. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
 
-To upgrade, run `npm install -g @actualai/actual@latest` or `brew update && brew upgrade actual-software/actual/actual`, matching how you installed it; from 0.19.0 on, `actual self-update` does it for you. Check with `actual --version`. [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
+To upgrade, run `npm install -g @actualai/actual@latest` or `brew update && brew upgrade actual-software/actual/actual`, matching how you installed it; from 0.19.0 on, `actual self-update` runs it for you after asking (`--yes` skips the question). Check with `actual --version`. [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
