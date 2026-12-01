@@ -68,10 +68,16 @@ The checks and `actual adr-bot` call a model through one of five runners. See [`
 | `ACTUAL_OTLP_FILE` | Overrides `telemetry.otlp_file`, a local file that gets each of those event requests appended. | An absolute path. |
 | `ACTUAL_TELEMETRY_DEBUG` | Logs every telemetry event a run queues, sends or holds back, telemetry off included, to `telemetry-debug/<id>.jsonl` in the config directory, and prints `telemetry debug: <id> -> <path>` on standard error. Inside an agent hook the id is the session id. | Any value but `0` or `false`. Unset: off. |
 | `TRACEPARENT` | A W3C trace context. The telemetry events a run sends join that trace. | A `traceparent` header value. Unset: no trace. |
-| `ACTUAL_NO_UPDATE_CHECK` | Turns off the daily update notice and `actual version --check`, as `update_check.enabled: false` does. `actual self-update` refuses to run while it's set. | Any non-empty value. Unset: update checks on. |
-| `CI` | Hides the update notice, and makes `actual self-update` refuse to run. Most CI services set it for you. | Any non-empty value. |
+| `ACTUAL_NO_UPDATE_CHECK` | Turns off the daily update notice, `actual version --check` and automatic updates (CLI 0.19.0 or later), as `update_check.enabled: false` does. The supported-version check stays on; `actual self-update` refuses unless this CLI is below the supported minimum. See [Updates](/install-cli#updates-by-install-method). | Any non-empty value. Unset: update checks on. |
+| `CI` | Hides the update notice, skips automatic updates and makes `actual self-update` refuse to run. Most CI services set it for you. | Any non-empty value. |
 
 The CLI never reads `OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`, which a shell or CI job may set for other tools. [Privacy and telemetry](/resources/privacy-and-telemetry) covers what each event holds.
+
+## Plugin compatibility
+
+| Variable | Purpose | Values and default |
+| --- | --- | --- |
+| `ACTUAL_PLUGIN_VERSION` | The plugin hooks pass their version for the CLI 0.19.0 supported-plugin check. An unsupported version gets status 78 with `actual plugin update` as the remedy. Direct commands need no value. See [Plugin compatibility](/install-cli#plugin-compatibility). | A plugin version. Unset: hooks from older plugins run as before. |
 
 ## Markers the agents set
 

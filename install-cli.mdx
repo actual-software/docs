@@ -106,50 +106,83 @@ actual version
 
 ## Updates by install method
 
-Nothing upgrades the CLI on its own. The copy you run tells you when a newer release is out and names the command for how it was installed, which it reads from its own path:
+From CLI 0.19.0, the CLI and plugin update in the background at session start and after terminal commands. Earlier releases only show the update notice. To upgrade yourself:
 
 | Installed with | Upgrade command |
 |---|---|
-| Homebrew | `brew upgrade actual-software/actual/actual` |
+| Homebrew | `brew update && brew upgrade actual-software/actual/actual` |
 | npm | `npm install -g @actualai/actual@latest` |
 | A release download | `actual self-update` |
 | A build from source | `cargo install -f --git https://github.com/actual-software/actual-cli actual-cli` |
 
-Homebrew and npm keep a record of the files they install, so a copy they own upgrades through them. A copy built from source gets the `cargo install` command wherever it's installed, because it may be built for a system the release builds don't run on.
+Homebrew and npm keep ownership of their files. From 0.19.0, `actual self-update` runs their upgrade for you after you confirm, or with `--yes`; earlier releases refuse their installs and print the package manager's command. A source build gets the `cargo install` command wherever it sits, because it may target a system the release builds don't support.
 
 ### The update notice
 
-From CLI 0.9.0, after a command succeeds at a terminal, `actual` may print a notice such as:
+From CLI 0.9.0, a successful command at a terminal may print that a newer release is available. From 0.19.0, the notice names `actual self-update` for Homebrew, npm and downloaded releases, and the `cargo install` command for a source build.
 
-```text
-actual 0.9.0 is available (you have 0.8.0).
-To upgrade, run: brew upgrade actual-software/actual/actual
-```
+No command waits for the notice's lookup. At most once a day, a background copy asks the npm registry for the latest version and saves the answer in `~/.actualai/actual/update-check.yaml`; a later run prints it. In 0.19.0, the lookup also starts [automatic updates](#automatic-updates).
 
-No command waits for it. At most once a day, a background copy of `actual` asks the npm registry for the latest version and saves the answer in `~/.actualai/actual/update-check.yaml`, and a later run prints the notice from there. The notice stays quiet when the command fails, when output goes to a pipe, a file or a pager, when `CI` is set, under `--json` and the hook modes the plugin uses, and inside agent sessions the CLI starts itself.
+The notice stays quiet when the command fails, output goes to a pipe, file or pager, `CI` is set, in `--json` and hook modes, and inside agent sessions the CLI starts itself. `actual version --check` makes its own lookup and records the answer without spending the day's notice.
 
-To turn off the notice and every registry request, including the one `actual version --check` makes, use either of these:
+### Supported versions
+
+From CLI 0.19.0, the npm registry's `minimum` dist-tag names the oldest supported CLI release. When the running release build is older, it refuses commands with exit status 78 and asks you to run `actual self-update`. A source build warns and carries on. A CLI older than 0.19.0 doesn't enforce a supported minimum.
+
+The check reads the notice's cache. Before a command, a release build asks the registry when the cached answer is more than a week old or says this copy is unsupported, at most once an hour across its processes. The request waits at most 1.5 seconds. If the registry doesn't answer and there's no cached minimum, you can run the command. A minimum newer than `latest` doesn't count, since no release could meet it. A source build doesn't make this pre-command request.
+
+These commands always run: `actual --version`, `actual version`, `actual help` and `--help`, `actual self-update`, `actual plugin update`, `actual update --auto`, `actual rules report-use`, `actual adr refresh`, and internal commands. Below the minimum, `self-update` works even with update checks off, but still refuses under `CI`; install a newer pinned release in your pipeline.
+
+The supported-version check isn't turned off by your update preferences.
+
+#### Plugin compatibility
+
+The plugin's hooks pass their version in `ACTUAL_PLUGIN_VERSION`. From CLI 0.19.0, a hook from a plugin older than the CLI supports gets exit status 78 and asks you to run `actual plugin update`. Then restart Claude Code, or start a new Codex thread and choose **Trust all and continue**. You don't need a plugin version for direct commands.
+
+An older plugin that doesn't set a version keeps running. If the CLI itself is unsupported, those older hooks don't run their command: the CLI gives them a refusal they can display, with exit 0.
+
+`actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, it can't update one and exits 2; a failed agent command keeps its own exit status.
+
+### Automatic updates
+
+From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code or Codex starts a session, and once a day after a successful terminal command's registry lookup. An older plugin that doesn't start it itself uses its session-start brief or ADR refresh, at most once a day.
+
+1. It upgrades the CLI as `actual self-update --yes` does: through Homebrew or npm for their installs, or a signed release for a downloaded binary. It won't try a release more than once a day. During npm's install, a hook in an open session may briefly find no `actual`.
+2. It updates the installed plugin in Claude Code and Codex at most once a day each, and straight away after a CLI upgrade. Restart Claude Code to load its new plugin.
+3. For Codex, it keeps a copy of the plugin in `~/.actualai/actual/codex-plugin/` and adds its hooks after your own entries in `~/.codex/hooks.json` (or under `CODEX_HOME`). In a new thread, choose **Trust all and continue**. Later versions reuse those entries, so Codex won't ask again unless the hooks themselves change.
+
+For a new Codex install, run `actual plugin update --agent codex` (once per install) to set up the plugin copy and its stable hook entries, then open a new thread. Trust the hooks. Turning the plugin off or removing it removes these hooks at the next Codex session start; to remove them by hand, delete only the entries whose command contains `.actualai/actual/codex-plugin/current`.
+
+The automatic command doesn't print to stdout, and it always exits 0. It skips `CI`, root, and processes the CLI started itself. `--budget <seconds>` returns after that time while the update carries on (the plugin gives it 20 seconds).
+
+### Update preferences
+
+Either setting below stops the notice, its registry lookup, `actual version --check` and automatic updates. The supported-version check still runs:
 
 ```bash
 export ACTUAL_NO_UPDATE_CHECK=1
 actual config set update_check.enabled false
 ```
 
+Any non-empty `ACTUAL_NO_UPDATE_CHECK` value disables them (even `0`). A config file that fails to load also counts as off; `actual config show` names its error. `actual self-update` refuses while updates are off unless the running CLI is below the supported minimum.
+
 ### Self-update
 
-`actual self-update` (CLI 0.12.0 or later) replaces a binary you downloaded with the latest signed release:
+`actual self-update` needs CLI 0.12.0 or later for a downloaded binary, and 0.19.0 or later for Homebrew or npm installs:
 
 ```bash
 actual self-update
+actual self-update --yes   # run a package manager without asking
 ```
 
-It asks the npm registry for the latest version, downloads that release's `SHA256SUMS` and `SHA256SUMS.minisig` from the [actual-releases](https://github.com/actual-software/actual-releases/releases) mirror, and checks the signature against the release keys built into `actual`, including the tag in the signed comment. It then checks the archive for your platform against `SHA256SUMS`. Nothing on disk changes until both checks pass, and the new binary is renamed over the old one in one step, so a hook starting `actual` at that moment runs the old binary or the new one, never a partial file. A release still waiting for its signature is refused until it's signed.
+For Homebrew or npm, it looks up the latest version, shows the commands and asks once; Enter alone declines (exit 4). Homebrew runs `brew update` then `brew upgrade actual-software/actual/actual` (using the Homebrew prefix that owns this copy). npm runs `npm install -g --prefix <prefix> @actualai/actual@latest` for this copy's prefix.
 
-It refuses, exiting with status 2 and naming another way to upgrade, when:
+Before an npm upgrade, close every Claude Code and Codex session that uses this CLI, since npm removes the old files before installing the new ones and a hook in an open session may briefly find no `actual`.
 
-- Homebrew or npm installed the copy you're running, or it was built from source;
-- you can't write the binary or its directory without `sudo`, another user owns the binary, or you run it as root;
-- `CI` is set, or update checks are turned off;
-- no release build exists for your platform.
+It never uses `sudo`. Homebrew and npm run directly with your terminal attached. With no terminal on stdin and stderr, it needs `--yes` or refuses with exit 2 and prints the package manager's command. `actual version --json` reports that command as `upgrade_command`, so scripts can use it without a confirmation prompt. For a downloaded release it reports `actual self-update`; for a source build it reports `null`.
 
-A failed download or check exits with status 1 and leaves the old binary as it was.
+Only a global Homebrew or npm install qualifies: `<prefix>/bin/actual` must link to this copy, so you can't use it for project-local npm, npx cache, pnpm or bun installs. A prefix owned by someone else is refused too; use the package manager as its owner or install your own copy in a directory you own.
+
+For a downloaded binary, it asks npm for the latest version and gets that release's `SHA256SUMS` and `SHA256SUMS.minisig` from the [actual-releases mirror](https://github.com/actual-software/actual-releases/releases). It verifies the signature with its built-in release keys and checks the signed tag and archive checksum before replacing anything. It renames the new binary over the old one in one step. You can't install a release awaiting its signature until signing finishes.
+
+It refuses source builds, root, `CI`, a process the CLI started, unsupported platforms, and update checks turned off (except below the supported minimum). A downloaded binary also needs a binary and directory you own and can write. These refusals exit 2. A failed download or verification doesn't replace the downloaded binary and exits 1. A package-manager failure returns its exit status; if the upgraded CLI still reports the old version, `self-update` exits 1.
