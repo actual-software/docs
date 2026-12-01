@@ -151,7 +151,7 @@ From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code 
 2. It updates the installed plugin in Claude Code and Codex at most once a day each, and straight away after a CLI upgrade. Restart Claude Code to load its new plugin.
 3. For Codex, it keeps a copy of the plugin in `~/.actualai/actual/codex-plugin/` and adds its hooks after your own entries in `~/.codex/hooks.json` (or under `CODEX_HOME`). In a new thread, choose **Trust all and continue**. Later versions reuse those entries, so Codex won't ask again unless the hooks themselves change.
 
-For a new Codex install, run `actual plugin update --agent codex` (once per install) to set up the plugin copy and its stable hook entries, then open a new thread. Trust the hooks. Turning the plugin off or removing it removes these hooks at the next Codex session start; to remove them by hand, delete only the entries whose command contains `.actualai/actual/codex-plugin/current`.
+For a new Codex install, run `actual plugin update --agent codex` (once per install) to set up the plugin copy and its stable hook entries, then open a new thread and trust the hooks when Codex asks (or later in `/hooks`). Turning the plugin off or removing it removes these hooks at the next Codex session start; to remove them by hand, delete only the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
 The automatic command doesn't print to stdout, and it always exits 0. It skips `CI`, root, and processes the CLI started itself. `--budget <seconds>` returns after that time while the update carries on (the plugin gives it 20 seconds).
 

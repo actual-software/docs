@@ -18,7 +18,7 @@ npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actua
 actual plugin update
 ```
 
-`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
+`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them: choose **Trust all and continue**. If you skipped that, trust them in `/hooks` (**Settings → Hooks** in the app); until you do, Codex asks again each time it starts, and the hooks don't run.
 
 When a thread starts, and once a day after a command you run at a terminal, the CLI checks for a new version of itself and the plugin. A thread waits for it at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn the update off ([Update preferences](/install-cli#update-preferences)).
 
