@@ -114,9 +114,9 @@ A rule file is rewritten only when its decision changed after the file was writt
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
-- The files under `docs/adr/` it can't give a rule file, with the reasons. From CLI newer than 0.18.0 it names the first ten and counts the rest, which `actual adr discover` lists; `--json` lists them all. A file needs a version 2 ADR header naming its id, and has to pass `actual adr check`, as `create` writes it. For an ADR written elsewhere, the actual skill runs `actual adr normalize` with you; see [The actual skill](/plugin/skills/actual).
+- The files under `docs/adr/` it can't give a rule file, with the reasons. Run in a terminal, it also gives their count every time, with `actual adr normalize --all --dry-run` to see how they'd convert (CLI newer than 0.18.0). A file needs a version 2 ADR header naming its id, and has to pass `actual adr check`, as `create` writes it. For an ADR written elsewhere, the actual skill runs `actual adr normalize` with you; see [The actual skill](/plugin/skills/actual).
 - Signed in, after a read of every decision, the files `actual adr create --all` would send, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
-- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap).
+- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap). When files under `docs/adr/` aren't normalized, Actual CLI newer than 0.18.0 points to `actual adr normalize --all` instead, so your existing ADRs are converted rather than drafted again, and `--json` reports `recommendation` as `normalize`.
 
 It always exits 0, and `--json` reports the rule files it wrote, rewrote and removed, with a `message` when a person should hear about something. `rules brief`, `plan-check` and `impl-check` never refresh by themselves, so a check you run judges the rule files as they are.
 

@@ -57,7 +57,7 @@ Before anything else, every hook except the session-end one runs `actual adr ref
 
 - **How long it waits.** Half a second for Actual AI on a tool call and a second elsewhere. When Actual AI is slower or can't be reached, the rule files stay as they are until the next refresh.
 - **How often it runs.** On tool calls (reads, edits, writes and shell commands) at most once every five minutes per checkout, so a long session pays for a handful of refreshes. A session start, each prompt, a plan check and the change check at the end of each turn refresh every time.
-- **What it tells you.** Rule files written or removed, files under `docs/adr/` it can't use, and the adr-bootstrap skill for a repository no decision governs yet reach your agent once, at the next session start or prompt. Problems you can act on, a lapsed sign-in or a repository that isn't connected, are passed on at session start only; a slow Actual AI isn't, since the rule files catch up on their own.
+- **What it tells you.** Rule files written or removed, files under `docs/adr/` it can't use, and the adr-bootstrap skill for a repository no decision governs yet (or, when its ADRs are in another format, an offer to convert them with `actual adr normalize`) reach your agent once, at the next session start or prompt. Problems you can act on, a lapsed sign-in or a repository that isn't connected, are passed on at session start only; a slow Actual AI isn't, since the rule files catch up on their own.
 
 `ACTUAL_ADR_REFRESH=off` turns the refresh off, and `ACTUAL_ADR_REFRESH_EVERY` sets how many seconds apart tool calls refresh; see [Settings](/plugin/settings).
 
