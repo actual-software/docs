@@ -82,7 +82,7 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 - **`actual adr-bot`** sends Actual each detected project's path, name, languages and frameworks, and what the CLI's built-in analysis found (categories and matched rule ids, without the matched values or files), to match decisions to it. The request carries no source code or repository URLs.
 - **Signed-in `actual adr` commands** send decision requests to Actual's API. These include the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and the path in the repository of each file `actual adr create --all` saves.
 - **Sign-in** requests go to `app.actual.ai` and carry no repository data.
-- **The update check** asks the npm registry for the latest version at most once a day, from a background process, with no account or repository data. `actual version --check` and `actual self-update` make the same request, and `self-update` downloads a newer release, its checksums and its signature from GitHub.
+- **Update checks** ask the npm registry for version tags, with no account or repository data. From CLI 0.19.0, the supported-version check can ask before a command, at most once an hour when its cache needs refreshing, even with update checks turned off. The daily notice, `actual version --check` and `actual self-update` also ask npm. Automatic updates use Homebrew or npm for their installs, or download a signed release from GitHub, and use the agents' own plugin commands to update the plugin. [Updates](/install-cli#updates-by-install-method) covers timing and preferences.
 
 ## What stays on your machine
 
@@ -93,7 +93,8 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 | `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code |
 | `~/.actualai/actual/enforcement.jsonl` and `enforcement.lock` | The [local enforcement log](/cli/stats), one line per check round that reaches a verdict, and its lock file. Never uploaded. |
 | `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
-| `~/.actualai/actual/update-check.yaml` | The last update check's answer |
+| `~/.actualai/actual/update-check.yaml` | The last update check's answer, including the supported minimum when the registry sets one |
+| `~/.actualai/actual/codex-plugin/` | The installed plugin copy whose hooks Codex runs, from CLI 0.19.0 |
 | `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. That run deletes it (CLI newer than 0.18.0). |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
 

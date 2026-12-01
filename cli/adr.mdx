@@ -339,3 +339,21 @@ actual adr refresh [OPTIONS]
 | `--json` |  | Print the result as JSON |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## Repository-wide scope with exclusions
+
+From CLI 0.19.0, a scope made only of exclusions governs the whole repository except those paths:
+
+```bash
+actual adr create "Use Postgres for storage" \
+  --policy "MUST: Services store relational data in Postgres." \
+  --scope '!services/legacy/**'
+```
+
+Leave `--scope` out to govern everything. If you add positive paths, the decision won't apply outside them; exclusions then remove paths from that set. Earlier releases could leave an exclusions-only scope matching nothing. These rules also apply when you edit a decision with `actual adr update`, as [Write and draft decisions](/guides/write-and-draft-decisions#policies-that-check-well) describes.
+
+## Publishing a grouped draft
+
+From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3. Through CLI 0.18.0, grouped drafts were refused.
+
+Use an id from `actual adr list`. Any policy row id in the group works too. This is the signed-in pathway. A grouped decision still can't be restored with `actual adr restore`.
