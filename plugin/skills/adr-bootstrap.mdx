@@ -87,7 +87,7 @@ Signed out, there's no status to pick: each pick becomes an accepted decision do
 ## Requirements
 
 - **Actual CLI 0.17.0 or later.** On an older CLI your agent offers the upgrade, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) lists what older versions do.
-- **Plugin 1.16.0 or later for the `sessions` scope.** Earlier versions don't have it. [Install the plugin](/install-plugin) covers updating it in Claude Code and Codex.
+- **Plugin 2.2.0 or later for the `sessions` scope.** Earlier versions don't have it. [Install the plugin](/install-plugin) covers updating it in Claude Code and Codex.
 - **The `adr-draft` skill**, which creates each pick. It comes with the plugin, and installing the skills on their own with `npx skills add actual-software/actual-plugin` brings it too. When `adr-draft` is missing, your agent says so and stops before creating anything.
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).
