@@ -93,7 +93,7 @@ Inside Claude Code or Codex, the plugin runs the checks in their hook modes, whi
 - **Overrides last the session.** An override clears a rule at both checks for the rest of the session. [Overrides](/guides/overrides) covers how to give one.
 - **Failures fail open.** A crashed CLI, a runner that can't be reached or an unreadable hook input lets the agent continue, with a message instead of a block. A missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 
-Every round and override is recorded in `~/.actualai/actual/plan-check-overrides.log`.
+Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`. [Actual stats](/cli/stats) reads both files to report how enforcement went.
 
 ## Run the checks yourself
 

@@ -34,6 +34,7 @@ The plugin's own switches, such as `ACTUAL_UNATTENDED` and `ACTUAL_RULES_DIR`, a
 | --- | --- | --- |
 | `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `actual plan-check --max-rounds`: how many times the plan check may deny one rule in an agent session before it stops blocking on that rule. Hook mode only. | A whole number of 1 or more. Default `3`. |
 | `ACTUAL_IMPL_CHECK_MAX_ROUNDS` | `actual impl-check --max-rounds`: the same limit for the change check, counted separately, so plan-stage denials don't spend it. | A whole number of 1 or more. Default `3`. |
+| `ACTUAL_ENFORCEMENT_LOG` | Stops new lines in the [local enforcement log](/cli/stats), independently of telemetry. Existing lines stay until you delete the file. | `off` in any case stops writing. Unset or any other value: logging on. |
 
 ## Runners
 

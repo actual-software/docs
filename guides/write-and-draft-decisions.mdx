@@ -79,7 +79,7 @@ Signed out, `list`, `show`, `update`, `publish` and `delete` work on the decisio
 ```bash
 actual adr list                    # files with an ADR header
 actual adr show <id>               # one file, with its rule ids
-actual adr update <id> --level R-0B6F-002=SHOULD
+actual adr update <id> --level R-0B6F2A1E-002=SHOULD
 actual adr publish <id>            # accept a file in another status
 actual adr delete <id>             # remove the file and its rule file
 ```
@@ -87,7 +87,7 @@ actual adr delete <id>             # remove the file and its rule file
 | Command | Signed out |
 | --- | --- |
 | `list` | Lists the files that carry an ADR header, with each one's id and state. `--state active` or `--state draft` narrows it, `--limit` and `--offset` page through it, and it says how many files it left out for having no ADR header |
-| `show <id>` | Shows the file, giving each policy the rule id its rule file prints, such as `R-0B6F-001` |
+| `show <id>` | Shows the file, giving each policy the rule id its rule file prints, such as `R-0B6F2A1E-001` |
 | `update <id>` | Changes an accepted file's title, context, policies, levels or scope, with the flags it takes signed in and those rule ids in place of policy ids |
 | `publish <id>` | Sets the file's status to accepted, once it passes the check an accepted decision has to pass |
 | `delete <id>` | Removes the file and its rule file. For a file git tracks, `git restore <file>` brings it back while the deletion is uncommitted |
@@ -108,15 +108,15 @@ actual adr refresh --json --timeout-ms 800
 Signed out, each `actual adr` command that changes a decision file already does this for that decision. The refresh catches up on the rest, such as a decision file you edited, added or deleted by hand, or a decision that changed in Actual AI.
 
 - **Signed out**, each accepted decision file under `docs/adr/` gets a rule file, and a file you delete, or whose status stops being accepted, takes its rule file with it. A file that can't be read, such as one with a merge conflict in its header, keeps its rule file until it reads again.
-- **Signed in**, each active decision of the connected repository your checkout's `origin` remote names gets a rule file, written from Actual AI. A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh.
+- **Signed in**, each active decision of the connected repository your checkout's `origin` remote names gets a rule file, written from Actual AI. A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the connected repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
 
 A rule file is rewritten only when its decision changed after the file was written, so a file from Actual AI's sync pull request stays as it is until its decision next changes. That pull request writes the same folder, so commit or delete the refresh's copies before you pull a sync merge.
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
 - The files under `docs/adr/` it can't give a rule file, with the reasons. A file needs a version 2 ADR header naming its id, and has to pass `actual adr check`, as `create` writes it. For an ADR written elsewhere, the actual skill runs `actual adr normalize` with you; see [The actual skill](/plugin/skills/actual).
-- Signed in, the files `actual adr create --all` would send, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
-- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap).
+- Signed in, after a read of every decision, the files `actual adr create --all` would send, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
+- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap). When files under `docs/adr/` aren't normalized, Actual CLI newer than 0.18.0 points to `actual adr normalize --all` instead, so your existing ADRs are converted rather than drafted again, and `--json` reports `recommendation` as `normalize`.
 
 It always exits 0, and `--json` reports the rule files it wrote, rewrote and removed, with a `message` when a person should hear about something. `rules brief`, `plan-check` and `impl-check` never refresh by themselves, so a check you run judges the rule files as they are.
 

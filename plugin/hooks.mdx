@@ -57,7 +57,7 @@ Before anything else, every hook except the session-end one runs `actual adr ref
 
 - **How long it waits.** Half a second for Actual AI on a tool call and a second elsewhere. When Actual AI is slower or can't be reached, the rule files stay as they are until the next refresh.
 - **How often it runs.** On tool calls (reads, edits, writes and shell commands) at most once every five minutes per checkout, so a long session pays for a handful of refreshes. A session start, each prompt, a plan check and the change check at the end of each turn refresh every time.
-- **What it tells you.** Rule files written or removed, files under `docs/adr/` it can't use, and the adr-bootstrap skill for a repository no decision governs yet reach your agent once, at the next session start or prompt. Problems you can act on, a lapsed sign-in or a repository that isn't connected, are passed on at session start only; a slow Actual AI isn't, since the rule files catch up on their own.
+- **What it tells you.** Rule files written or removed, files under `docs/adr/` it can't use, and the adr-bootstrap skill for a repository no decision governs yet (or, when its ADRs are in another format, an offer to convert them with `actual adr normalize`) reach your agent once, at the next session start or prompt. Problems you can act on, a lapsed sign-in or a repository that isn't connected, are passed on at session start only; a slow Actual AI isn't, since the rule files catch up on their own.
 
 `ACTUAL_ADR_REFRESH=off` turns the refresh off, and `ACTUAL_ADR_REFRESH_EVERY` sets how many seconds apart tool calls refresh; see [Settings](/plugin/settings).
 
@@ -91,11 +91,14 @@ Apart from the cases above, only an explicit deny from `plan-check` or `impl-che
 - **No rule files.** Every hook exits silently.
 - **The CLI crashes, times out or fails.** You get a message, never a block.
 - **No runner, a failed judge call, or no plan or diff to read.** A notice says the work wasn't checked.
+- **A change too large to check.** Past 96 KiB of diff, the check leaves out whole files, the largest first, judges the rest, and names the files it left out so you can review them yourself. When every changed file is left out, nothing is judged and the notice names them all.
 - **Too many rules for one check.** Past about 60 selected rules, a prioritized part of them is judged, and the notice says how many of how many were checked.
 - **A rule that stays unresolved.** It stops blocking after 3 denied rounds per session. `ACTUAL_PLAN_CHECK_MAX_ROUNDS` and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` change the limit; see [Environment variables](/cli/environment-variables).
 - **Briefing.** It never blocks anything.
 - **The CLI's own judge.** Every hook and the mod stay silent inside the `claude` subprocess the CLI runs as its judge, which it marks with `ACTUAL_CLI_SUBPROCESS=1`.
 
 Round-limit passes and overrides are logged in `~/.actualai/actual/plan-check-overrides.log`. Treat a denial as a strong nudge with a record behind it, not a security control.
+
+[Actual stats](/cli/stats) reports check rounds and overrides from the local logs.
 
 To turn every hook off, set `ACTUAL_PLAN_GATE=off`. [Settings](/plugin/settings) lists that switch and the others.
