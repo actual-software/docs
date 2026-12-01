@@ -31,4 +31,4 @@ Also runs as `actual plan-check-override`.
 {/* Hand-written below this line. The release job keeps it. */}
 ## The override command in Claude Code
 
-The plugin's command is `/actual:override`. Whether you type it or choose an override in the denial dialog, the plugin's mod passes the override to `--claude-hook` as `/override <rule-id|all> [code] [reason]`, the bare form every Actual CLI from 0.13.0 accepts. `--claude-hook` records only that bare form, so a plugin before 2.0.0, which sends the command under its old name, records no typed or dialog override until you update the plugin. [Slash command](/plugin/slash-command) covers the command.
+The plugin's command is `/actual:override`. Whether you type it or choose an override in the denial dialog, the plugin's mod passes the override to `--claude-hook` as `/override <rule-id|all> [code] [reason]`, the only form `--claude-hook` records. [Slash command](/plugin/slash-command) covers the command.

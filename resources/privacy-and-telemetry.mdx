@@ -97,7 +97,7 @@ With the plugin installed, the first prompt of a session that says what the task
 | `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
 | `~/.actualai/actual/update-check.yaml` | The last update check's answer, including the supported minimum when the registry sets one |
 | `~/.actualai/actual/codex-plugin/` | The installed plugin copy whose hooks Codex runs, from CLI 0.19.0 |
-| `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. That run deletes it (CLI newer than 0.18.0). |
+| `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
 
 An override's reason never goes into a prompt, but later hook rounds in that session repeat it to your agent, so it can reach the provider running the agent.

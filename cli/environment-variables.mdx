@@ -77,7 +77,7 @@ The CLI never reads `OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_LOGS_EN
 
 | Variable | Purpose | Values and default |
 | --- | --- | --- |
-| `ACTUAL_PLUGIN_VERSION` | The plugin hooks pass their version for the CLI 0.19.0 supported-plugin check. An unsupported version gets status 78 with `actual plugin update` as the remedy. Direct commands need no value. See [Plugin compatibility](/install-cli#plugin-compatibility). | A plugin version. Unset: hooks from older plugins run as before. |
+| `ACTUAL_PLUGIN_VERSION` | The plugin hooks pass their version for the CLI 0.19.0 supported-plugin check. An unsupported version gets status 78 with `actual plugin update` as the remedy. Direct commands need no value. See [Plugin compatibility](/install-cli#plugin-compatibility). | A plugin version. Unset: no plugin check. |
 
 ## Markers the agents set
 
