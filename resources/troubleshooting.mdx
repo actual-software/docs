@@ -22,7 +22,7 @@ actual --version
 
 ## The plugin does nothing in a repository
 
-The plugin stays silent in a repository without rule files under `.actual/rules/`. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
+In a repository without rule files under `.actual/rules/`, the plugin runs no check, and only says once that no decision governs the repository yet. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
 
 - **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, accepted decisions arrive through the pull request Actual AI opens. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
@@ -76,7 +76,7 @@ Governance in Codex also needs CLI 0.15.0 or later. `actual plan-check --help` n
 
 By default a check denies a rule at most three times in a session, then stops blocking on it, so a rule the agent can't satisfy never traps a session. `ACTUAL_PLAN_CHECK_MAX_ROUNDS` and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` change that limit for each check.
 
-When the check is wrong for this change, override the rule instead of waiting it out: choose **Override** in the dialog, type `/actual-cli:override <rule-id|all> [code] [reason]` in Claude Code, or type `actual override <rule-id|all> [code] [reason]` as a message in Codex. See [Overrides](/guides/overrides).
+When the check is wrong for this change, override the rule instead of waiting it out: choose **Override** in the dialog, type `/actual:override <rule-id|all> [code] [reason]` in Claude Code, or type `actual override <rule-id|all> [code] [reason]` as a message in Codex. See [Overrides](/guides/overrides).
 
 `actual check-override` in a terminal refuses to run inside an agent's shell, or in a terminal Claude Code itself launched: "check-override must be run interactively, from an ordinary terminal — not through a script, an agent's tool call, or a terminal Claude Code itself launched." Run it from a separate, plain terminal window. Every round and override is recorded in `~/.actualai/actual/plan-check-overrides.log`.
 

@@ -12,8 +12,8 @@ Governance in Codex needs Actual CLI 0.15.0 or later. `actual plan-check --help`
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
-codex plugin marketplace add actual-software/actual-skill
-codex plugin add actual-cli@actual-cli-skills
+codex plugin marketplace add actual-software/actual-plugin
+codex plugin add actual@actual-ai
 ```
 
 Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
@@ -21,8 +21,8 @@ Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, 
 To update, refresh the marketplace and install the plugin again:
 
 ```bash
-codex plugin marketplace upgrade actual-cli-skills
-codex plugin add actual-cli@actual-cli-skills
+codex plugin marketplace upgrade actual-ai
+codex plugin add actual@actual-ai
 ```
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
@@ -77,7 +77,7 @@ For a run with nobody to ask, such as `codex exec`, set `ACTUAL_UNATTENDED=on` o
 
 ## Overrides
 
-Codex has no plugin commands, so there's no `/actual-cli:override`: type `actual override <rule-id|all> [code] [reason]` as a message. An override can't come from the agent's own shell, because the CLI refuses one from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
+Codex has no plugin commands, so there's no `/actual:override`: type `actual override <rule-id|all> [code] [reason]` as a message. An override can't come from the agent's own shell, because the CLI refuses one from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
 
 ## Briefing
 

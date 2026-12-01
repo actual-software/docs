@@ -13,7 +13,7 @@ The skill is separate from the checks. The plugin's hooks check every plan and e
 - **Checks the CLI it has.** Before using a command or flag, it confirms the installed CLI has it with `actual <command> --help`, and helps you upgrade an older CLI rather than run a flag the CLI lacks.
 - **Runs the checks on request.** `actual plan-check` checks a plan and `actual impl-check` checks a diff against the rules in `.actual/rules/`, the same checks the hooks run.
 - **Finds the rules for a file or a plan.** `actual rules ls` lists the rule files, `actual rules select` picks the ones that govern a plan or a path, and `actual rules brief` shows the rules for one file as briefing delivers them.
-- **Explains a denial.** It says which rule blocked and why, and how you can override it. It never overrides a rule itself: `actual check-override` and `/actual-cli:override` are yours to run.
+- **Explains a denial.** It says which rule blocked and why, and how you can override it. It never overrides a rule itself: `actual check-override` and `/actual:override` are yours to run.
 - **Handles sign-in.** It checks `actual whoami` first, and hands `actual login` to you, since signing in needs a person at a browser.
 - **Works with your decisions.** Signed out, `actual adr create` writes a decision into `docs/adr/` with its rule file, `list`, `show`, `update`, `publish` and `delete` work on those files, and `actual adr check` checks them. Signed in, all of them but `check` work on your organization's decisions in Actual AI instead, and the agent runs `actual adr create --all`, which sends your decision files there, only after you say yes. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Brings ADRs written elsewhere under governance.** An ADR written into `docs/adr/` by hand or by another tool governs nothing until it has a rule file. Ask the agent to adopt those ADRs, or why one isn't enforced, and it runs `actual adr discover`, shows you what `actual adr normalize --all --dry-run` would change, and converts the files in place only after you agree. It writes the policies of a decision stated as prose itself and asks you to review them. It puts every question `normalize` leaves open to you, never answers one for you, and uses `--yes`, which writes undecided decisions as drafts, only when you ask for an unattended run. It asks before `--push` saves the decisions to Actual AI, leaves the files Actual AI's sync wrote alone, and converts adr-bot's ADRs only on request. None of this needs an Actual AI account, though the two commands need Actual CLI 0.17.0 or later.
@@ -56,7 +56,7 @@ The skill comes with the plugin in Claude Code and Codex; see [Install the plugi
 With skills.sh:
 
 ```bash
-npx skills add actual-software/actual-skill
+npx skills add actual-software/actual-plugin
 ```
 
 This installs the plugin's skills into the agents you pick.
@@ -64,14 +64,14 @@ This installs the plugin's skills into the agents you pick.
 In Codex:
 
 ```text
-$skill-installer install the actual skill from actual-software/actual-skill
+$skill-installer install the actual skill from actual-software/actual-plugin
 ```
 
 By hand:
 
 ```bash
-git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
-ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
+git clone https://github.com/actual-software/actual-plugin.git ~/.local/share/actual-plugin
+ln -s ~/.local/share/actual-plugin/skills/actual ~/.claude/skills/actual
 ```
 
 Link the same folder into `~/.cursor/skills/actual` for Cursor, `~/.config/opencode/skills/actual` for OpenCode, or `~/.agents/skills/actual` for Codex.

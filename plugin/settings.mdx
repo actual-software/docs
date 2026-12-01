@@ -17,7 +17,7 @@ Change these under `/plugin` in Claude Code, where each appears as a row with th
 | `rulesPerDecision` | Rule brief: rules per decision | number | CLI default (8) | Passed to `actual rules brief --rules-per-decision`. |
 | `minScore` | Rule brief: minimum rule score | number | the repository's `rules_min_score` | Passed to `actual rules brief --min-score`. A score measures how narrowly a rule's `verify` glob is written, so the useful floor differs per repository. |
 | `debug` | Rule brief: log the budget each call | boolean | `false` | Writes a dim transcript line with the characters briefed so far and the session's context use, and adds the same line to the agent's context. |
-| `overrideDialog` | Governance: ask how to handle a denial | boolean | `true` | When a check denies, asks you in a dialog whether to revise or override. Off, the agent revises on its own, and `/actual-cli:override` still works. |
+| `overrideDialog` | Governance: ask how to handle a denial | boolean | `true` | When a check denies, asks you in a dialog whether to revise or override. Off, the agent revises on its own, and `/actual:override` still works. |
 | `unattended` | Governance: approve plans for an unattended agent | boolean | `false` | Answers Claude Code's plan dialog for an agent nobody is watching. See [Unattended mode](#unattended-mode). |
 
 An environment variable wins over its row in both directions: the row is your lasting preference, and the variable overrides it for one session. `debug` is the exception, since it combines with `ACTUAL_HOOK_DEBUG` instead: either one turns the line on.
@@ -52,9 +52,11 @@ The hooks and the mod read these variables. Set them in the environment Claude C
 
 | Variable | Values | Default | What it does |
 |---|---|---|---|
-| `ACTUAL_PLAN_GATE` | `off` | on | Turns off every hook: both checks, briefing, the denial dialog and the version checks. In Claude Code, the session summary row stays. |
+| `ACTUAL_PLAN_GATE` | `off` | on | Turns off every hook: both checks, briefing, the rule file refresh, the denial dialog and the version checks. In Claude Code, the session summary row stays. |
 | `ACTUAL_RULES_BRIEF` | `off` | on | Turns off briefing alone, and in Codex the session summary line, while both checks keep running. |
-| `ACTUAL_RULES_DIR` | a path | `<repo>/.actual/rules` | Governs against another rules directory, such as a monorepo subproject's. The hooks pass it to the CLI as `--rules-dir`. |
+| `ACTUAL_ADR_REFRESH` | `off` | on | Turns off the [rule file refresh](/plugin/hooks#the-rule-file-refresh) alone, so the checks and briefing read `.actual/rules/` as it stands. |
+| `ACTUAL_ADR_REFRESH_EVERY` | a number of seconds | `300` | How far apart tool calls refresh the rule files, per checkout. `0` refreshes on every call. A session start, prompt, plan check and change check refresh every time. |
+| `ACTUAL_RULES_DIR` | a path | `<repo>/.actual/rules` | Governs against another rules directory, such as a monorepo subproject's. The hooks pass it to the CLI as `--rules-dir`. The [rule file refresh](/plugin/hooks#the-rule-file-refresh) runs only when this path ends in `.actual/rules`, and treats the folder holding it as the repository root. |
 | `ACTUAL_UNATTENDED` | `on`, `off` | off, or the `unattended` row | Unattended mode, described above. `off` forces it off over the row. |
 | `ACTUAL_OVERRIDE_DIALOG` | `on`, `off` | on, or the `overrideDialog` row | `off` stops the dialog a denial opens, so the agent revises on its own; a typed override still works. In Codex, a conflict then sends the agent back instead of ending the turn. Unattended mode turns the dialog off whatever this says. |
 | `ACTUAL_CODEX_PICKER` | `off` | on | Codex only: a conflict always ends the turn with typed choices, even where the agent could show a picker. |
@@ -64,9 +66,9 @@ The hooks and the mod read these variables. Set them in the environment Claude C
 | `ACTUAL_RULES_BRIEF_RULES_PER_DECISION` | a number | CLI default (8) | Rules per decision, passed as `--rules-per-decision`. |
 | `ACTUAL_RULES_BRIEF_MAX_CHARS` | a number | CLI default (4000) | Characters per brief, passed as `--max-chars`. |
 | `ACTUAL_RULES_BRIEF_MIN_SCORE` | a number | the repository's `rules_min_score` | Minimum rule score, passed as `--min-score`. |
-| `ACTUAL_HOOK_DEBUG` | `1` | unset | Reports what briefing did and why it stayed quiet: the rules directory, the CLI's exit status, why a reply was dropped and the characters briefed so far. Run `claude --debug` to see the hook's lines. Diagnostic only. |
+| `ACTUAL_HOOK_DEBUG` | `1` | unset | Reports how the rule file refresh went and what briefing did and why it stayed quiet: the rules directory, the CLI's exit status, why a reply was dropped and the characters briefed so far. Run `claude --debug` to see the hook's lines. Diagnostic only. |
 | `ACTUAL_TURN_START_LOG` | a file path | unset | Appends the turn-start hook's CLI output and exit status to that file, for diagnosing a turn whose start commit never gets recorded. |
-| `ACTUAL_HOOK_CACHE_DIR` | a directory | `$XDG_CACHE_HOME/actual-skill`, else `~/.cache/actual-skill` | Where the hooks cache what the installed CLI can do. |
+| `ACTUAL_HOOK_CACHE_DIR` | a directory | `$XDG_CACHE_HOME/actual-skill`, else `~/.cache/actual-skill` | Where the hooks cache what the installed CLI can do, when the rule files were last refreshed, and refresh news waiting for the next prompt. |
 
 The four `ACTUAL_RULES_BRIEF_` limits reach the CLI only when you set them, so the CLI keeps its own defaults. In Codex they're passed only when each is a plain number.
 

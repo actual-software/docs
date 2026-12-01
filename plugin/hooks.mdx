@@ -3,7 +3,7 @@ title: "Hooks"
 description: "The hook events the plugin registers in Claude Code and Codex, the Actual CLI command each one runs, and how every one of them fails open."
 ---
 
-The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in Claude Code and 6 in Codex, and adds a mod in Claude Code. Every hook does nothing in a repository without rule files in `.actual/rules/` (or the directory `ACTUAL_RULES_DIR` names), so installing the plugin changes nothing in a repository Actual doesn't govern. The one exception is the plan-approval hook once you turn on unattended mode.
+The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in Claude Code and 5 in Codex, and adds a mod in Claude Code. Past the [rule file refresh](#the-rule-file-refresh), every hook does nothing in a repository without rule files in `.actual/rules/` (or the directory `ACTUAL_RULES_DIR` names). The refresh writes the first rule files for decisions in `docs/adr/` or in Actual AI, and in a repository no decision governs it tells your agent so once and offers the adr-bootstrap skill. The plan-approval hook also acts once you turn on unattended mode.
 
 ```mermaid
 flowchart LR
@@ -22,12 +22,12 @@ flowchart LR
 
 | Event | Matcher | Script | What it does for you | Actual CLI command |
 |---|---|---|---|---|
-| `SessionStart` | `startup`, `resume`, `clear`, `compact`, `fork` | `preflight.sh` | Tells the agent governance is active and how many rule files it found. Offers to install a missing CLI, to upgrade one older than 0.8.0 with the command for however it was installed, and to upgrade one older than 0.9.0 when your rule files carry a YAML header. Never installs anything itself. | `actual --version`, `actual version --json` |
-| `UserPromptSubmit` | every prompt | `turn-start.sh` | Records the commit each turn starts from, so the change check at the end of the turn also sees work the agent committed during it. Silent; needs CLI 0.7.0 or later. | `actual impl-check --claude-hook` |
+| `SessionStart` | `startup`, `resume`, `clear`, `compact`, `fork` | `preflight.sh` | Tells the agent governance is active and how many rule files it found. Offers to install a missing CLI, to upgrade one older than 0.8.0 with the command for however it was installed, and to upgrade one older than 0.9.0 when your rule files carry a YAML header. Never installs anything itself. Hands the agent the rule file refresh's news and any problems you can act on. | `actual --version`, `actual version --json` |
+| `UserPromptSubmit` | every prompt | `turn-start.sh` | Records the commit each turn starts from, so the change check at the end of the turn also sees work the agent committed during it. Adds nothing to your prompt but the rule file refresh's news; needs CLI 0.7.0 or later. | `actual impl-check --claude-hook` |
 | `PreToolUse` | `ExitPlanMode` | `plan-gate.sh` | Checks the plan when the agent leaves plan mode, before your approval dialog. A conflict denies the call and sends the agent back to revise; where the mod loads, you're asked first whether to revise or override. | `actual plan-check --claude-hook` |
 | `PreToolUse` | `Edit`, `Write` | `rules-brief.sh` | Briefs the rules for a file written without being read first, usually a new one. The brief arrives with the result, after the write, as a reminder. | `actual rules brief --claude-hook` |
-| `PreToolUse` | `Bash` | `report-use-allow.sh` | Lets the agent run `actual rules report-use` with only its own flags, for this session and repository, without a permission prompt. Any other command goes through Claude Code's usual permission flow. | none |
-| `PermissionRequest` | `ExitPlanMode` | `plan-approval.sh` | With unattended mode on, approves a plan the check passed or couldn't check, so nobody has to answer the plan dialog. Silent otherwise. | none |
+| `PreToolUse` | `Bash` | `report-use-allow.sh` | Lets the agent run `actual rules report-use` with only its own flags, for this session and repository, without a permission prompt. Any other command goes through Claude Code's usual permission flow. | `actual adr refresh` only |
+| `PermissionRequest` | `ExitPlanMode` | `plan-approval.sh` | With unattended mode on, approves a plan the check passed or couldn't check, so nobody has to answer the plan dialog. Silent otherwise. | `actual adr refresh` only |
 | `PostToolUse` | `Read` | `rules-brief.sh` | Briefs the rules governing a file the agent read, before its first edit. Stands down where the mod loads, since the mod briefs reads itself. | `actual rules brief --claude-hook` |
 | `Stop` | every turn | `impl-gate.sh` | Checks the turn's changes: tracked edits plus new files git doesn't ignore, against the commit the turn started from. A conflict sends the agent back to fix it; where the mod loads, you're asked first. After a turn that changed files, and only while telemetry is on, it also asks the agent which decisions it used. | `actual impl-check --claude-hook` |
 | `SessionEnd` | every end | `session-end.sh` | Hands the session's end to the CLI, which queues the session-end telemetry event and starts its uploader. No install, version check or network wait. Signed in, an Actual CLI newer than 0.17.0 also sends the session's token totals per model, read from its transcript. | an internal CLI command |
@@ -40,7 +40,7 @@ Codex runs a plugin's hooks only after you trust them: open `/hooks` in the CLI,
 
 | Event | Matcher | Script | What it does for you | Actual CLI command |
 |---|---|---|---|---|
-| `SessionStart` | `startup`, `resume`, `clear`, `compact`, `fork` | `preflight.sh` | Tells the agent governance is active, or offers the install or upgrade a missing or too-old CLI needs. After a compact or clear, resets what the session was briefed, so the next read briefs again. | `actual rules brief --codex-session-start` |
+| `SessionStart` | `startup`, `resume`, `clear`, `compact`, `fork` | `preflight.sh` | Tells the agent governance is active, or offers the install or upgrade a missing or too-old CLI needs. After a compact or clear, resets what the session was briefed, so the next read briefs again. Hands the agent the rule file refresh's news and any problems you can act on. | `actual rules brief --codex-session-start` |
 | `UserPromptSubmit` | every prompt | `turn-start.sh` | Records the commit the turn starts from. After a conflict ended the last turn, hands the conflicts to the agent with your reply, or records a typed `actual override` and keeps that message from the agent. | `actual impl-check --codex-hook` |
 | `PreToolUse` | `Edit`, `Write` (the names Codex matches `apply_patch` by) | `rules-brief.sh` | Briefs the files a patch adds or updates, before it applies, and shows you one line naming what the brief carried. | `actual rules brief --codex-hook` |
 | `PostToolUse` | `Bash` | `rules-brief.sh` | Briefs the files a read-only shell command reads, such as `cat`, `head`, `sed -n`, `grep` or `rg`. | `actual rules brief --codex-hook` |
@@ -52,14 +52,24 @@ Codex runs a plugin's hooks only after you trust them: open `/hooks` in the CLI,
 
 Codex runs `SessionEnd` from version 0.166, so an older Codex sends no session-end event. [Codex](/guides/codex) covers what governance looks like there.
 
+## The rule file refresh
+
+Before anything else, every hook except the session-end one runs `actual adr refresh`, which keeps `.actual/rules/` in step with your decisions: signed out with the accepted ADRs in `docs/adr/`, and signed in with the repository's decisions in Actual AI. So a decision published in Actual AI reaches the checks and briefing within minutes, without anyone running a command. It needs Actual CLI 0.17.0 or later; with an older CLI the hooks skip it and work as before. On 0.17.0, signed in, that holds when Actual AI reads all the repository's decisions within the time box below; a larger repository keeps its rule files until Actual AI's sync pull request merges or you run `actual adr refresh`.
+
+- **How long it waits.** Half a second for Actual AI on a tool call and a second elsewhere. When Actual AI is slower or can't be reached, the rule files stay as they are until the next refresh.
+- **How often it runs.** On tool calls (reads, edits, writes and shell commands) at most once every five minutes per checkout, so a long session pays for a handful of refreshes. A session start, each prompt, a plan check and the change check at the end of each turn refresh every time.
+- **What it tells you.** Rule files written or removed, files under `docs/adr/` it can't use, and the adr-bootstrap skill for a repository no decision governs yet reach your agent once, at the next session start or prompt. Problems you can act on, a lapsed sign-in or a repository that isn't connected, are passed on at session start only; a slow Actual AI isn't, since the rule files catch up on their own.
+
+`ACTUAL_ADR_REFRESH=off` turns the refresh off, and `ACTUAL_ADR_REFRESH_EVERY` sets how many seconds apart tool calls refresh; see [Settings](/plugin/settings).
+
 ## The Claude Code mod
 
 Beside its hooks, the plugin loads a mod in Claude Code (`hooks/register.js`, with the override dialog in `hooks/override-dialog.js`). It needs Claude Code 2.1.287 or later; on 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Where it loads, it:
 
 - **Briefs every read.** It briefs reads through the Read tool and through shell commands Claude Code marks read-only, and an edit or write of a file never read. Briefing shares one budget (48,000 characters per session by default) and one record of what the agent has already been told, so a file read twice is briefed once.
-- **Reports each brief.** Each read of a governed file adds one line to the transcript, such as `actual-cli: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts`. The model never reads these lines. `/rules-brief` opens a pane listing the session's reads.
+- **Reports each brief.** Each read of a governed file adds one line to the transcript, such as `actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts`. The model never reads these lines. `/rules-brief` opens a pane listing the session's reads.
 - **Shows the session summary.** A row above the prompt counts the decisions added to the agent's context and the folders it worked in that no decision covers.
-- **Asks you about a denial.** When a check denies, it asks whether to revise or override, and records the override you choose. It also records a typed `/actual-cli:override`. See [Overrides](/guides/overrides).
+- **Asks you about a denial.** When a check denies, it asks whether to revise or override, and records the override you choose. It also records a typed `/actual:override`. See [Overrides](/guides/overrides).
 
 Without the mod, the `Read` hook still briefs reads through the Read tool, with no cap and no transcript line, and you record an override with `actual check-override` from a terminal.
 
@@ -76,5 +86,7 @@ Only an explicit deny from `plan-check` or `impl-check` can block. Everything el
 - **The CLI's own judge.** Every hook and the mod stay silent inside the `claude` subprocess the CLI runs as its judge, which it marks with `ACTUAL_CLI_SUBPROCESS=1`.
 
 Round-limit passes and overrides are logged in `~/.actualai/actual/plan-check-overrides.log`. Treat a denial as a strong nudge with a record behind it, not a security control.
+
+[Actual stats](/cli/stats) reports check rounds and overrides from the local logs.
 
 To turn every hook off, set `ACTUAL_PLAN_GATE=off`. [Settings](/plugin/settings) lists that switch and the others.

@@ -172,7 +172,7 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
             row["outcome"] = "would merge"
             continue
         try:
-            gh.request("PUT", f"/repos/{repo}/pulls/{number}/merge", {"merge_method": "squash", "sha": sha})
+            gh.request("PUT", f"/repos/{repo}/pulls/{number}/merge", {"merge_method": "merge", "sha": sha})
             row["outcome"] = "merged"
         except GitHubError as err:
             row["outcome"] = "not merged"

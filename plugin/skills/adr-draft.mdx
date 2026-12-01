@@ -3,7 +3,7 @@ title: "The adr-draft skill"
 description: "The plugin's adr-draft skill drafts one ADR with you, or a change to one, and creates, updates or deletes it with the Actual CLI once you agree."
 ---
 
-The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual-cli:adr-draft` in Claude Code or `$adr-draft` in Codex. It comes with the plugin, though it needs Actual CLI 0.17.0 or later.
+The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual:adr-draft` in Claude Code or `$adr-draft` in Codex. It comes with the plugin, though it needs Actual CLI 0.17.0 or later.
 
 ## Calling the skill
 
@@ -16,7 +16,7 @@ Change the database ADR so it also covers services/billing.
 Remove the ADR about SQLite in tests.
 ```
 
-To call it directly, type the decision after `/actual-cli:adr-draft` in Claude Code, or after `$adr-draft` in Codex.
+To call it directly, type the decision after `/actual:adr-draft` in Claude Code, or after `$adr-draft` in Codex.
 
 It's one ADR at a time. When a request holds several decisions, it drafts the one the request centres on and names the others for you to draft next. For several decisions across a repository, its recent commits or a session, there's [adr-bootstrap](/plugin/skills/adr-bootstrap).
 

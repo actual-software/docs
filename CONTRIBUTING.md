@@ -4,8 +4,8 @@ This repository is the source of docs.actual.ai, the Mintlify site for the Actua
 
 ## Rules for every page
 
-- **Released only.** A page describes the latest Actual CLI release and the plugin as it installs from actual-skill `main`. Nothing unreleased goes on the site, and no page carries a roadmap.
-- **Names.** The Actual.AI Plugin is the whole product; the Actual CLI is the `actual` command; the plugin is what installs in Claude Code and Codex; the skill is the `/actual` skill. Install commands, the plugin id `actual-cli` and the marketplace id `actual-cli-skills` stay as written.
+- **Released only.** A page describes the latest Actual CLI release and the plugin as it installs from actual-plugin `main`. Nothing unreleased goes on the site, and no page carries a roadmap.
+- **Names.** The Actual.AI Plugin is the whole product; the Actual CLI is the `actual` command; the plugin is what installs in Claude Code and Codex; the skill is the `/actual` skill. Install commands, the plugin id `actual`, the marketplace id `actual-ai` and the repository `actual-software/actual-plugin` stay as written. In Claude Code the plugin's command and skills take the plugin id as a prefix, as in `/actual:override` and `/actual:adr-draft`.
 - **Voice.** Second person, active voice, sentence-case headings, one paragraph per line, code identifiers in backticks.
 - **Maintainer material** (distribution, release signing, local development) stays on GitHub in the product repositories.
 
@@ -29,9 +29,9 @@ CLI pull request: https://github.com/actual-software/actual-cli/pull/123
 Minimum CLI version: 0.17.0
 ```
 
-Every six hours the release job checks each open pull request with that label against the latest Actual CLI release. Once the release carries every CLI pull request named (its merge commit is in the release tag) and reaches the minimum version named, the job squash-merges the docs pull request. It needs the approval `main` requires, given to the latest commit; when the job can't merge, it comments once per commit saying why. A labelled pull request that names neither line waits until someone adds one.
+Every six hours the release job checks each open pull request with that label against the latest Actual CLI release. Once the release carries every CLI pull request named (its merge commit is in the release tag) and reaches the minimum version named, the job merges the docs pull request with a merge commit. It needs the approval `main` requires, given to the latest commit; when the job can't merge, it comments once per commit saying why. A labelled pull request that names neither line waits until someone adds one.
 
-A plugin change's docs pull request merges once the plugin pull request has, because the plugin installs from actual-skill `main`. When the change needs a newer Actual CLI than the latest release, give its docs pull request the label and a `Minimum CLI version:` line.
+A plugin change's docs pull request merges once the plugin pull request has, because the plugin installs from actual-plugin `main`. When the change needs a newer Actual CLI than the latest release, give its docs pull request the label and a `Minimum CLI version:` line.
 
 ## Checks
 
