@@ -34,3 +34,13 @@ actual impl-check [OPTIONS]
 0 for conforming, requires_decision, or not_checked (no runner available, no applicable rules, or the judge call itself failed) -- only a real conflict exits nonzero. A CI job that gates on exit code alone cannot distinguish "checked and clean" from "could not check"; read --json's `status` field for that distinction.
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## Large diffs
+
+`impl-check` judges at most 96 KiB of diff. When a diff is larger, it leaves out whole files, the largest first, until the rest fits, and judges what is left. It names the files it left out:
+
+- after the panel, and inside it when every changed file was left out;
+- in the hook's notice, beside a conflict too;
+- as `skipped_files` in `--json`.
+
+`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review. When every changed file is left out, `status` is `not_checked`.
