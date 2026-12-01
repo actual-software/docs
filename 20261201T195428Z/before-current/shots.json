@@ -1,0 +1,198 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-01T19:49:09+00:00",
+ "shots": [
+  {
+   "name": "install-cli",
+   "target": "http://127.0.0.1:3653/install-cli#updates-by-install-method",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "install-cli--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5701,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "configuration",
+   "target": "http://127.0.0.1:3653/cli/configuration-keys#the-config-file",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "configuration--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4854,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "environment",
+   "target": "http://127.0.0.1:3653/cli/environment-variables#markers-the-agents-set",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "environment--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4407,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr",
+   "target": "http://127.0.0.1:3653/cli/adr#actual-adr-refresh",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 11584,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions",
+   "target": "http://127.0.0.1:3653/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "write-decisions--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 10348,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3653/resources/privacy-and-telemetry#other-requests",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "privacy--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5792,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-cli",
+   "target": "http://127.0.0.1:3653/install-cli#updates-by-install-method",
+   "size": "phone",
+   "scheme": "light",
+   "file": "install-cli--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7707,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "configuration",
+   "target": "http://127.0.0.1:3653/cli/configuration-keys#the-config-file",
+   "size": "phone",
+   "scheme": "light",
+   "file": "configuration--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7072,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "environment",
+   "target": "http://127.0.0.1:3653/cli/environment-variables#markers-the-agents-set",
+   "size": "phone",
+   "scheme": "light",
+   "file": "environment--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6973,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr",
+   "target": "http://127.0.0.1:3653/cli/adr#actual-adr-refresh",
+   "size": "phone",
+   "scheme": "light",
+   "file": "adr--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16218,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "write-decisions",
+   "target": "http://127.0.0.1:3653/guides/write-and-draft-decisions#policies-that-check-well",
+   "size": "phone",
+   "scheme": "light",
+   "file": "write-decisions--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 16502,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3653/resources/privacy-and-telemetry#other-requests",
+   "size": "phone",
+   "scheme": "light",
+   "file": "privacy--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 9310,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
