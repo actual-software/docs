@@ -5,26 +5,24 @@ description: Run the plugin's checks and briefing in Codex, and see where govern
 
 The plugin runs in Codex with the same hook scripts and the same Actual CLI as in Claude Code, so the rules, verdicts, round limit and overrides are the same. What differs follows from what Codex offers a hook: there's no plan-approval step to hold a plan at, no Read tool, and no per-plugin settings.
 
-Governance in Codex needs Actual CLI 0.15.0 or later. On an older CLI, the plugin stops your prompts with what to run, naming 0.15.0 ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
+Governance in Codex needs Actual CLI 0.19.0 or later, which turns the plugin's hooks on. With an older CLI the hooks aren't turned on, so nothing is checked.
 
-## Install and trust the hooks
+## Install and turn on the hooks
 
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
 codex plugin marketplace add actual-software/actual-skill
 codex plugin add actual-cli@actual-cli-skills
+actual self-update
+actual plugin update
 ```
 
-Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
+`actual plugin update` (Actual CLI 0.19.0 or later) turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
 
-The plugin doesn't update itself in Codex, so an update never turns its hooks off behind your back. To update it, run `actual plugin update` (CLI 0.18.0 or later), or refresh the marketplace, which installs the new version:
+When a thread starts, the CLI checks for a new version of itself and the plugin, waiting at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1` to turn the update off.
 
-```bash
-codex plugin marketplace upgrade actual-cli-skills
-```
-
-The new version loads in your next Codex thread, which asks you to review its hooks: choose **Trust all and continue**, or review them in `/hooks`. Until you trust them, the hooks don't run.
+To remove the plugin, run `codex plugin remove actual-cli@actual-cli-skills`, then delete the entries in `~/.codex/hooks.json` whose command contains `.actualai/actual/codex-plugin/current`. Until you do, the hooks keep running.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 
@@ -32,7 +30,7 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 
 | Codex event | What the plugin does |
 | --- | --- |
-| `SessionStart` | Tells you what to install or run when the CLI is missing or too old, and with CLI 0.18.0 or later has the CLI check for a newer plugin. After a compaction or a clear, lets decisions be briefed again |
+| `SessionStart` | When a thread starts, has the CLI check for a new version of itself and the plugin, waiting at most 20 seconds. Tells you what to install or run when the CLI is missing or too old. After a compaction or a clear, lets decisions be briefed again |
 | `UserPromptSubmit` | Records the commit the turn starts from, hands the agent the conflicts the last turn stopped on, and records an `actual override` you typed |
 | `PreToolUse` on a patch | Briefs the files the patch adds or updates |
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
