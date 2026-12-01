@@ -52,7 +52,9 @@ Your agent first reads the decisions the repository has with `actual adr list`: 
 
 A file under `docs/adr/` with no ADR header records a decision in another format. The agent converts it in place rather than drafting it again, as [ADRs in another format](#adrs-in-another-format) describes. A file under `docs/adr/drafts/` isn't converted, so the agent drafts an ADR from it and names the file it came from, and you decide whether the old file stays.
 
-Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
+Signed in, the agent also checks that your checkout has a connected repository in Actual AI. With none, such as a repository with no `origin` remote, it reads the files under `docs/adr/` and creates your picks there, as it does signed out, which needs Actual CLI 0.19.0 or later. When your remote matches more than one connected repository, it asks which one to use before drafting.
+
+Signed in with a connected repository, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
 
 ## ADRs in another format
 
@@ -67,7 +69,7 @@ Converting suits a handful of files. When there are more than about twenty, such
 The agent shows every draft in full, numbered in ranked order, each with a line naming what it rests on. Then it asks two things:
 
 1. **Which drafts to create**, as multi-select questions with one option per draft.
-2. **Their status, when you're signed in.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead.
+2. **Their status, when you're signed in and the checkout has a connected repository.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead.
 
 Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
 
