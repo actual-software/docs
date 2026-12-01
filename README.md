@@ -1,4 +1,30 @@
-# docs.actual.ai
+<p align="center">
+  <a href="https://docs.actual.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="logo/dark.png">
+      <img src="logo/light.png" alt="Actual AI" width="240">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Actual.AI Plugin documentation</h1>
+
+<p align="center"><strong>Align coding agents with your architecture decisions</strong></p>
+
+<p align="center">
+  <a href="https://docs.actual.ai"><img src="https://img.shields.io/badge/docs-docs.actual.ai-047857?style=flat" alt="Docs"></a>
+  <a href="https://github.com/actual-software/docs/actions/workflows/ci.yml"><img src="https://github.com/actual-software/docs/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/actual-software/docs?style=flat" alt="License"></a>
+  <a href="https://github.com/actual-software/docs/stargazers"><img src="https://img.shields.io/github/stars/actual-software/docs?style=flat" alt="Stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://docs.actual.ai/quickstart">Quickstart</a> ·
+  <a href="https://docs.actual.ai/cli/overview">CLI reference</a> ·
+  <a href="https://docs.actual.ai/plugin/skills/actual">Plugin reference</a> ·
+  <a href="https://docs.actual.ai/resources/changelog">Changelog</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
 This repository is the source of [docs.actual.ai](https://docs.actual.ai), the documentation for the Actual.AI Plugin, which checks a coding agent's plans and changes against a team's architecture decisions. The Actual.AI Plugin is the [Actual CLI](https://github.com/actual-software/actual-cli) (the `actual` command) and the [plugin](https://github.com/actual-software/actual-plugin) that installs in Claude Code and Codex. The site is built with [Mintlify](https://mintlify.com), which publishes `main` after every merge.
 
