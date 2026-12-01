@@ -14,7 +14,7 @@ Claude Code holds a plan that passes the check at its approval dialog until some
 - The denial dialog is off too, so the agent revises on its own.
 - While it's on, it approves plans in every repository, with rules or without.
 
-It's off by default. Leave it off wherever a person reviews plans, because it approves on their behalf. `ACTUAL_UNATTENDED=on` or `=off` wins over the `/plugin` row, and `ACTUAL_PLAN_GATE=off` turns it off along with the rest of governance.
+It's off by default. Leave it off wherever a person reviews plans, because it approves on their behalf. `ACTUAL_UNATTENDED=on` or `=off` wins over the `/plugin` row, and `ACTUAL_HOOKS=off` turns it off along with every other hook. With only the plan check switched off, it approves every plan unchecked.
 
 In Codex, a run nobody is watching, such as `codex exec`, takes `ACTUAL_UNATTENDED=on` or `ACTUAL_OVERRIDE_DIALOG=off`. A conflict then sends the agent straight back to revise, instead of ending the turn to ask you. See [Codex](/guides/codex).
 
