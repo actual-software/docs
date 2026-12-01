@@ -81,7 +81,7 @@ In a repository with rule files, governance either runs or stops you, so work no
 - **The CLI is older than the plugin needs**: 0.8.0, or 0.9.0 when your rule files carry a YAML header, or 0.15.0 in Codex. `This Actual plugin needs actual 0.15.0 or newer (you have 0.14.0). Run "actual self-update", then try again.` A CLI older than 0.12.0, which has no `self-update`, is told to upgrade with Homebrew or npm instead.
 - **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin 1.0.0 is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
 
-`ACTUAL_PLAN_GATE=off` turns all of this off. A repository without rule files is never blocked.
+The plugin's own messages end with `To work here without Actual for now, start your agent with ACTUAL_PLAN_GATE=off.` `ACTUAL_PLAN_GATE=off` turns all of this off. A repository without rule files is never blocked.
 
 ## Fail-open behavior
 
