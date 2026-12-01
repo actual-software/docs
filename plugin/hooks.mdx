@@ -36,7 +36,7 @@ The plan check and the change check each have 180 seconds, and show a status lin
 
 ## Codex
 
-In Codex the hooks aren't part of the plugin: `actual plugin update` (CLI 0.19.0 or later) adds them to your own `~/.codex/hooks.json`, after any hooks of yours. Codex runs them once you trust them, in the review your next thread shows or in `/hooks` (**Settings → Hooks** in the app), and a plugin update asks again only when it changes the hooks themselves. With an older CLI the hooks aren't turned on.
+In Codex the hooks aren't part of the plugin: `actual plugin update` (CLI 0.19.0 or later) adds them to your own `~/.codex/hooks.json`, after any hooks of yours. Codex runs them once you trust them, in the review your next thread shows or in `/hooks` (**Settings → Hooks** in the app), and a plugin update asks again only when it changes the hooks themselves.
 
 | Event | Matcher | Script | What it does for you | Actual CLI command |
 |---|---|---|---|---|
@@ -79,8 +79,8 @@ In a repository with rule files, governance either runs or stops you, so work no
 - **The CLI isn't installed.** `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.`
 - **The CLI is updating itself.** While npm or Homebrew replaces it, you're told `The actual CLI is updating right now. Try again in a minute.`
 - **The CLI is installed but doesn't run.** You're told to reinstall it with `brew reinstall actual-software/actual/actual` or `npm install -g @actualai/actual`.
-- **The CLI is older than the plugin needs** (0.19.0). `This Actual plugin needs actual 0.19.0 or newer (you have 0.18.0). Upgrade it the way you installed it, with "brew update && brew upgrade actual-software/actual/actual" or "npm install -g @actualai/actual@latest", then try again.`
-- **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin 1.0.0 is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
+- **The CLI is older than the plugin needs** (0.19.0). `This Actual plugin needs actual 0.19.0 or newer (you have <version>). Upgrade it the way you installed it, with "brew update && brew upgrade actual-software/actual/actual" or "npm install -g @actualai/actual@latest", then try again.`
+- **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin <version> is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
 
 The messages for a missing, broken or outdated CLI end with `To work here without Actual for now, start your agent with ACTUAL_HOOKS=off.` `ACTUAL_HOOKS=off`, or its old name `ACTUAL_PLAN_GATE=off`, turns all of this off. Turning off briefing on writes leaves the edit block on, and turning off the plan check or the change check turns off that check's block too. A repository without rule files is never blocked.
 

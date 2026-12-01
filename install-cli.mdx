@@ -81,7 +81,7 @@ This is the way to run `actual` on a Linux with a glibc older than 2.39.
 
 ## Check a download
 
-Each release from v0.12.0 publishes `SHA256SUMS`, which lists the four archives, on the [actual-cli releases](https://github.com/actual-software/actual-cli/releases) page and the [actual-releases](https://github.com/actual-software/actual-releases/releases) mirror. A member of the signing group then adds `SHA256SUMS.minisig`, a [minisign](https://jedisct1.github.io/minisign/) signature over that list, by hand. A new release can stay unsigned until that step finishes, so if the signature is missing, try again later. Releases through v0.11.0 carry neither file.
+Each release publishes `SHA256SUMS`, which lists the four archives, on the [actual-cli releases](https://github.com/actual-software/actual-cli/releases) page and the [actual-releases](https://github.com/actual-software/actual-releases/releases) mirror. A member of the signing group then adds `SHA256SUMS.minisig`, a [minisign](https://jedisct1.github.io/minisign/) signature over that list, by hand. A new release can stay unsigned until that step finishes, so if the signature is missing, try again later.
 
 Check the signature first, then the checksum:
 
@@ -102,11 +102,11 @@ actual --version
 actual version
 ```
 
-`actual version` (CLI 0.9.0 or later) prints the running version, how this copy was installed and the command that upgrades it, with no network request. Add `--check` to ask the npm registry for the latest version (one HTTPS request, at most 3 seconds), or `--json` for one object with `current_version`, `latest_version`, `update_available`, `channel`, `upgrade_command` and `release_url`. `channel` is `homebrew`, `npm` or `other`. A CLI older than 0.9.0 rejects `version` as an unknown subcommand and exits with status 2; use `actual --version` there.
+`actual version` prints the running version, how this copy was installed and the command that upgrades it, with no network request. Add `--check` to ask the npm registry for the latest version (one HTTPS request, at most 3 seconds), or `--json` for one object with `current_version`, `latest_version`, `update_available`, `channel`, `upgrade_command` and `release_url`. `channel` is `homebrew`, `npm` or `other`.
 
 ## Updates by install method
 
-From CLI 0.19.0, the CLI and plugin update in the background at session start and after terminal commands. Earlier releases only show the update notice. To upgrade yourself:
+From CLI 0.19.0, the CLI and plugin update in the background at session start and after terminal commands. To upgrade yourself:
 
 | Installed with | Upgrade command |
 |---|---|
@@ -115,11 +115,11 @@ From CLI 0.19.0, the CLI and plugin update in the background at session start an
 | A release download | `actual self-update` |
 | A build from source | `cargo install -f --git https://github.com/actual-software/actual-cli actual-cli` |
 
-Homebrew and npm keep ownership of their files. From 0.19.0, `actual self-update` runs their upgrade for you after you confirm, or with `--yes`; earlier releases refuse their installs and print the package manager's command. A source build gets the `cargo install` command wherever it sits, because it may target a system the release builds don't support.
+Homebrew and npm keep ownership of their files. From 0.19.0, `actual self-update` runs their upgrade for you after you confirm, or with `--yes`. A source build gets the `cargo install` command wherever it sits, because it may target a system the release builds don't support.
 
 ### The update notice
 
-From CLI 0.9.0, a successful command at a terminal may print that a newer release is available. From 0.19.0, the notice names `actual self-update` for Homebrew, npm and downloaded releases, and the `cargo install` command for a source build.
+A successful command at a terminal may print that a newer release is available. From 0.19.0, the notice names `actual self-update` for Homebrew, npm and downloaded releases, and the `cargo install` command for a source build.
 
 No command waits for the notice's lookup. At most once a day, a background copy asks the npm registry for the latest version and saves the answer in `~/.actualai/actual/update-check.yaml`; a later run prints it. In 0.19.0, the lookup also starts [automatic updates](#automatic-updates).
 
@@ -127,7 +127,7 @@ The notice stays quiet when the command fails, output goes to a pipe, file or pa
 
 ### Supported versions
 
-From CLI 0.19.0, the npm registry's `minimum` dist-tag names the oldest supported CLI release. When the running release build is older, it refuses commands with exit status 78 and asks you to run `actual self-update`. A source build warns and carries on. A CLI older than 0.19.0 doesn't enforce a supported minimum.
+From CLI 0.19.0, the npm registry's `minimum` dist-tag names the oldest supported CLI release. When the running release build is older, it refuses commands with exit status 78 and asks you to run `actual self-update`. A source build warns and carries on.
 
 The check reads the notice's cache. Before a command, a release build asks the registry when the cached answer is more than a week old or says this copy is unsupported, at most once an hour across its processes. The request waits at most 1.5 seconds. If the registry doesn't answer and there's no cached minimum, you can run the command. A minimum newer than `latest` doesn't count, since no release could meet it. A source build doesn't make this pre-command request.
 
@@ -139,13 +139,11 @@ The supported-version check isn't turned off by your update preferences.
 
 The plugin's hooks pass their version in `ACTUAL_PLUGIN_VERSION`. From CLI 0.19.0, a hook from a plugin older than the CLI supports gets exit status 78 and asks you to run `actual plugin update`. Then restart Claude Code, or start a new Codex thread and choose **Trust all and continue**. You don't need a plugin version for direct commands.
 
-An older plugin that doesn't set a version keeps running. If the CLI itself is unsupported, those older hooks don't run their command: the CLI gives them a refusal they can display, with exit 0.
-
 `actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, it can't update one and exits 2; a failed agent command keeps its own exit status.
 
 ### Automatic updates
 
-From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code or Codex starts a session, and once a day after a successful terminal command's registry lookup. An older plugin that doesn't start it itself uses its session-start brief or ADR refresh, at most once a day.
+From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code or Codex starts a session, and once a day after a successful terminal command's registry lookup.
 
 1. It upgrades the CLI as `actual self-update --yes` does: through Homebrew or npm for their installs, or a signed release for a downloaded binary. It won't try a release more than once a day. During npm's install, a hook in an open session may briefly find no `actual`.
 2. It updates the installed plugin in Claude Code and Codex at most once a day each, and straight away after a CLI upgrade. Restart Claude Code to load its new plugin.
@@ -168,7 +166,7 @@ Any non-empty `ACTUAL_NO_UPDATE_CHECK` value disables them (even `0`). A config 
 
 ### Self-update
 
-`actual self-update` needs CLI 0.12.0 or later for a downloaded binary, and 0.19.0 or later for Homebrew or npm installs:
+`actual self-update` upgrades a downloaded binary, and from CLI 0.19.0 a Homebrew or npm install:
 
 ```bash
 actual self-update

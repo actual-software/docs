@@ -42,7 +42,7 @@ A brief carries the best-ranked decisions for the file and the rules from each, 
 | `--rules-per-decision <RULES_PER_DECISION>` | 8 | Rules carried per decision |
 | `--max-chars <MAX_CHARS>` | 4000 | Characters in the whole brief. Rules are dropped whole, lowest-ranked first, and the brief says how many decisions it left out |
 | `--min-score <SCORE>` | none | The score a rule document must reach to be briefed at all |
-| `--max-session-chars <CHARS>` | none | Characters of briefs one session receives, in the hook modes. Actual CLI 0.15.0 or later |
+| `--max-session-chars <CHARS>` | none | Characters of briefs one session receives, in the hook modes |
 
 `--min-score` falls back to the repository's own floor, then the user-wide `rules_min_score` config key. A rule's score reflects how narrowly its paths are written, so the useful floor differs from one repository to the next. Set one repository's floor with:
 
@@ -50,7 +50,7 @@ A brief carries the best-ranked decisions for the file and the rules from each, 
 actual config set --repo rules_min_score <score>
 ```
 
-`rules brief` reads rule files with a YAML header from Actual CLI 0.9.0 on, as well as the original format.
+`rules brief` reads rule files with a YAML header as well as the original format.
 
 ## Briefing for your task
 

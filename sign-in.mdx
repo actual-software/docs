@@ -14,7 +14,7 @@ Signing in is optional. The checks and the local decision commands run signed ou
 | `actual adr create`, `list`, `show`, `update`, `publish` and `delete`, on the decision files under `docs/adr/` | The same `actual adr` commands on your organization's decisions in Actual AI, plus `unpublish`, `restore`, `accept`, `reject` and `create --all` |
 | `actual adr check`, `discover`, `normalize` and `refresh`, which read the decision files | `check` and `discover` also compare the files with your decisions in Actual AI, `refresh` writes the rule files from those decisions, and `normalize --push` saves to them |
 
-Your sign-in decides where `actual adr` acts (CLI 0.17.0 or later). Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/`. Once you sign in, they work on your decisions in Actual AI instead, while `check`, `discover`, `normalize` and `refresh` go on reading the files. A stored sign-in decides even when it has lapsed: those six commands then fail with the step that fixes it and never fall back to the files. Before 0.17.0, `actual adr new` and `actual adr check` are the only `actual adr` commands that run signed out. [Write and draft decisions](/guides/write-and-draft-decisions) covers both pathways.
+Your sign-in decides where `actual adr` acts. Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/`. Once you sign in, they work on your decisions in Actual AI instead, while `check`, `discover`, `normalize` and `refresh` go on reading the files. A stored sign-in decides even when it has lapsed: those six commands then fail with the step that fixes it and never fall back to the files. [Write and draft decisions](/guides/write-and-draft-decisions) covers both pathways.
 
 The checks judge your rules with a runner, such as the Claude Code CLI, and that runner has its own sign-in. `actual auth` checks the runner's sign-in; it has nothing to do with your Actual AI account.
 
@@ -39,7 +39,7 @@ actual whoami
 
 `actual whoami` prints the signed-in organization, account and scopes from your local credentials, with no network request. It exits with status 2 when you aren't signed in, which makes it a quick check before a command that needs a sign-in.
 
-`actual whoami --check` (CLI 0.15.0 or later) asks the auth server whether your sign-in still works, renewing the access token first when it expires within a minute. Its exit status tells a lapsed sign-in from an outage:
+`actual whoami --check` asks the auth server whether your sign-in still works, renewing the access token first when it expires within a minute. Its exit status tells a lapsed sign-in from an outage:
 
 | Exit status | Meaning |
 |---|---|
