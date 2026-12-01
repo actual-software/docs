@@ -14,11 +14,11 @@ Add the repository as a plugin marketplace, then install the plugin:
 ```bash
 codex plugin marketplace add actual-software/actual-plugin
 codex plugin add actual@actual-ai
-actual self-update
+npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actual-software/actual/actual
 actual plugin update
 ```
 
-`actual plugin update` (Actual CLI 0.19.0 or later) turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
+`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them once: choose **Trust all and continue**, or trust them in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
 
 When a thread starts, the CLI checks for a new version of itself and the plugin, waiting at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1` to turn the update off.
 

@@ -9,7 +9,7 @@ The quickest fix is often to ask your agent: "Diagnose why Actual is failing." T
 
 In a repository with `.actual/rules/`, your prompts are stopped with a message saying what to install or run, such as `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.` The session start shows the same message first. [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks) lists every case.
 
-The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.8.0 or later, rule files with a YAML header need 0.9.0, and governance in Codex needs 0.19.0. On a CLI too old to read your rule files' headers, the plugin blocks and names 0.9.0.
+The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.19.0 or later.
 
 Install or upgrade with the package manager you used, then confirm the version:
 
