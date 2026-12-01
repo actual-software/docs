@@ -3,7 +3,7 @@ title: "The adr-bootstrap skill"
 description: "The plugin's adr-bootstrap skill proposes ADRs for the decisions a repository's code already follows, and creates the ones you pick."
 ---
 
-The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks which to create, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
+The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks whether to create them all, review them or choose some, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
 
 Call it with `/actual:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words. It comes with the plugin and needs Actual CLI 0.17.0 or later, with `adr-draft` beside it.
 
@@ -64,10 +64,15 @@ Converting suits a handful of files. When there are more than about twenty, such
 
 ## Your picks
 
-The agent shows every draft in full, numbered in ranked order, each with a line naming what it rests on. Then it asks two things:
+The agent lists every draft in one line, numbered in ranked order: its title, how many MUST and SHOULD policies it has, its scope and what it rests on. Then it asks one question:
 
-1. **Which drafts to create**, as multi-select questions with one option per draft.
-2. **Their status, when you're signed in.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead.
+- **Accept all**, the recommended answer, creates every draft as listed.
+- **Review one by one** shows each draft in full and asks you to accept, edit or skip it.
+- **Choose some** asks which to create, as multi-select questions with one option per draft.
+
+Signed in, the same question call asks for their status. Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead. For a large set, accepting all as drafts lets you review and publish them on the decisions page in Actual AI instead of in the terminal.
+
+A survey proposes at most ten drafts. Larger sets, such as the questions converting many files with `actual adr normalize` raises, are asked in groups: past about 15, the agent groups them by area or topic and asks per group (accept, skip or review it), with Accept all still first. A question many files share, such as a status none of them states, is asked once for all of them. For 100 or more, or whenever you'd rather choose in your editor, it writes each draft under `docs/adr/drafts/` with a `docs/adr/drafts/REVIEW.md` table you mark with a `keep` column, creates the ones you keep when you say you're done, and then removes the files it wrote. Plugin 2.2.0 added these choices; before it, the agent showed every draft in full and asked through multi-select questions alone.
 
 Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
 
