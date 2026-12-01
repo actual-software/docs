@@ -70,7 +70,7 @@ actual adr check docs/adr/<file>.md    # only these files
 actual adr check --no-cloud            # compare only with the files in this repository
 ```
 
-Signed in, it also compares the files with your decisions in Actual AI: the connected repository's decisions, or the whole organization's when your checkout names no connected repository. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
+Signed in, it also compares the files with the connected repository's decisions in Actual AI, the one `--repo` names or else the one your checkout's `origin` remote names. With no such repository (no `origin` remote, a remote Actual AI doesn't know, or one that matches several connected repositories), it compares the files with each other only and says why. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
 
 ## Change decision files in the repository
 
