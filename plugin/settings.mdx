@@ -54,6 +54,7 @@ The hooks and the mod read these variables. Set them in the environment Claude C
 |---|---|---|---|
 | `ACTUAL_PLAN_GATE` | `off` | on | Turns off every hook: both checks, briefing, the rule file refresh, the denial dialog and the version checks. In Claude Code, the session summary row stays. |
 | `ACTUAL_RULES_BRIEF` | `off` | on | Turns off briefing alone, and in Codex the session summary line, while both checks keep running. |
+| `ACTUAL_PROMPT_RANK` | `off` | on | Skips the background rank of your first prompt that orders [rule briefs](/guides/rule-briefs#briefing-for-your-task) by your task: one model call per session. The checks' own scores are still kept. The CLI reads it, so no hook passes a flag. Needs Actual CLI 0.19.0 or later. |
 | `ACTUAL_ADR_REFRESH` | `off` | on | Turns off the [rule file refresh](/plugin/hooks#the-rule-file-refresh) alone, so the checks and briefing read `.actual/rules/` as it stands. |
 | `ACTUAL_ADR_REFRESH_EVERY` | a number of seconds | `300` | How far apart tool calls refresh the rule files, per checkout. `0` refreshes on every call. A session start, prompt, plan check and change check refresh every time. |
 | `ACTUAL_RULES_DIR` | a path | `<repo>/.actual/rules` | Governs against another rules directory, such as a monorepo subproject's. The hooks pass it to the CLI as `--rules-dir`. The [rule file refresh](/plugin/hooks#the-rule-file-refresh) runs only when this path ends in `.actual/rules`, and treats the folder holding it as the repository root. |

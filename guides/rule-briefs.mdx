@@ -52,6 +52,16 @@ actual config set --repo rules_min_score <score>
 
 `rules brief` reads rule files with a YAML header from Actual CLI 0.9.0 on, as well as the original format.
 
+## Briefing for your task
+
+When more decisions govern a file than a brief carries, the brief has to choose, and the file's path alone can't say which ones your task is about. The plugin ranks your task once, in the background, so a brief can.
+
+On the first prompt of a session that says what the task is (20 characters or more), the CLI starts a background process that has your configured model score the rules the prompt matches, from 0 to 9. Your prompt isn't held up, and the process runs once per session. The plan and change checks add the scores their own rank gives against the plan and the diff, which cost nothing extra and outrank the prompt's.
+
+A brief then names first the decisions the task is about, and last those scored unrelated. It only reorders what the path search found: no rule is dropped and none is added. With no runner, a rank that fails or runs late, or a prompt too short to rank, briefs are ordered by path as before. `/clear` starts the task afresh and the next prompt is ranked again; a compaction keeps it.
+
+The ranking keeps rule ids and scores on your machine, never your prompt. The prompt goes to your AI provider, as a check's plan does. Set `ACTUAL_PROMPT_RANK=off` to skip the call. This needs Actual CLI 0.19.0 or later.
+
 ## Tune briefing
 
 Each limit has a row under `/plugin` in Claude Code and an environment variable. A variable wins over its row. In Codex, which has no per-plugin settings, the variables are the only way to set them.
@@ -65,7 +75,7 @@ Each limit has a row under `/plugin` in Claude Code and an environment variable.
 | Rule brief: minimum rule score | `ACTUAL_RULES_BRIEF_MIN_SCORE` | Passed as `--min-score`. Raise it if briefing feels noisy |
 | Rule brief: log the budget each call | `ACTUAL_HOOK_DEBUG` | Writes a dim transcript line with the characters briefed so far and the session's context use. The variable also adds a note for each read that wasn't briefed |
 
-Two switches turn briefing off. `ACTUAL_RULES_BRIEF=off` stops briefing alone and leaves the checks running. `ACTUAL_PLAN_GATE=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
+`ACTUAL_PROMPT_RANK=off` keeps the background rank of your first prompt from running, and leaves briefs ordered by path. Two switches turn briefing off. `ACTUAL_RULES_BRIEF=off` stops briefing alone and leaves the checks running. `ACTUAL_PLAN_GATE=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
 
 ## A brief that doesn't appear
 
