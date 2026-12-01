@@ -75,7 +75,7 @@ An override applies to both gates for the rest of the session, in the governed c
 
 ## The override log
 
-Every round and every override is recorded in `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog`), its code and reason, and which gate was blocking the rule. The CLI keeps the file readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too.
+Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog`), its code and reason, and which gate was blocking the rule. The CLI keeps both files readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too. [Actual stats](/cli/stats) reads the two logs to report how enforcement went.
 
 ## Overrides stay with a person
 

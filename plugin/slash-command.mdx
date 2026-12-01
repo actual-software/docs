@@ -53,6 +53,8 @@ Your agent relays a failure and shows you the syntax. It never types the command
 
 Each override is recorded with its code, how it was issued (`session_prompt` for this command) and which check was blocking the rule, and logged in `~/.actualai/actual/plan-check-overrides.log`.
 
+[Actual stats](/cli/stats) reports check rounds and overrides from the local logs.
+
 ## When it can't record
 
 - **The mod didn't load.** The plugin records in-session overrides through its Claude Code mod, which needs Claude Code 2.1.287 or later. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Without the mod, the command adds no line at all; use `actual check-override` from a terminal.

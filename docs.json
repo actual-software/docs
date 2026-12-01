@@ -66,7 +66,8 @@
             "pages": [
               "cli/plan-check",
               "cli/impl-check",
-              "cli/check-override"
+              "cli/check-override",
+              "cli/stats"
             ]
           },
           {
@@ -99,12 +100,6 @@
               "cli/session",
               "cli/version",
               "cli/self-update"
-            ]
-          },
-          {
-            "group": "Other commands",
-            "pages": [
-              "cli/stats"
             ]
           },
           {
