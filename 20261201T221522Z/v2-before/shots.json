@@ -1,10 +1,10 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-12-01T21:55:53+00:00",
+ "made_at": "2026-12-01T22:10:30+00:00",
  "shots": [
   {
    "name": "codex-guide",
-   "target": "http://127.0.0.1:3345/guides/codex#install-and-turn-on-the-hooks",
+   "target": "http://127.0.0.1:3341/guides/codex#install-and-turn-on-the-hooks",
    "size": "desktop",
    "scheme": "light",
    "file": "codex-guide--desktop--light.png",
@@ -12,7 +12,7 @@
     1440,
     900
    ],
-   "page_height": 4652,
+   "page_height": 4624,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -20,7 +20,7 @@
   },
   {
    "name": "install-plugin",
-   "target": "http://127.0.0.1:3345/install-plugin#codex",
+   "target": "http://127.0.0.1:3341/install-plugin#codex",
    "size": "desktop",
    "scheme": "light",
    "file": "install-plugin--desktop--light.png",
@@ -28,23 +28,7 @@
     1440,
     900
    ],
-   "page_height": 6049,
-   "sideways_px": 0,
-   "ok": true,
-   "console_errors": [],
-   "page_errors": []
-  },
-  {
-   "name": "hooks",
-   "target": "http://127.0.0.1:3345/plugin/hooks#codex",
-   "size": "desktop",
-   "scheme": "light",
-   "file": "hooks--desktop--light.png",
-   "viewport": [
-    1440,
-    900
-   ],
-   "page_height": 9227,
+   "page_height": 6021,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -52,7 +36,7 @@
   },
   {
    "name": "troubleshooting",
-   "target": "http://127.0.0.1:3345/resources/troubleshooting#codex-runs-no-checks",
+   "target": "http://127.0.0.1:3341/resources/troubleshooting#codex-runs-no-checks",
    "size": "desktop",
    "scheme": "light",
    "file": "troubleshooting--desktop--light.png",
@@ -60,7 +44,7 @@
     1440,
     900
    ],
-   "page_height": 5489,
+   "page_height": 5433,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -68,7 +52,7 @@
   },
   {
    "name": "install-cli",
-   "target": "http://127.0.0.1:3345/install-cli#automatic-updates",
+   "target": "http://127.0.0.1:3341/install-cli#automatic-updates",
    "size": "desktop",
    "scheme": "light",
    "file": "install-cli--desktop--light.png",
@@ -84,7 +68,7 @@
   },
   {
    "name": "codex-guide",
-   "target": "http://127.0.0.1:3345/guides/codex#install-and-turn-on-the-hooks",
+   "target": "http://127.0.0.1:3341/guides/codex#install-and-turn-on-the-hooks",
    "size": "phone",
    "scheme": "light",
    "file": "codex-guide--phone--light.png",
@@ -92,7 +76,7 @@
     390,
     844
    ],
-   "page_height": 7042,
+   "page_height": 6986,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -100,7 +84,7 @@
   },
   {
    "name": "install-plugin",
-   "target": "http://127.0.0.1:3345/install-plugin#codex",
+   "target": "http://127.0.0.1:3341/install-plugin#codex",
    "size": "phone",
    "scheme": "light",
    "file": "install-plugin--phone--light.png",
@@ -108,23 +92,7 @@
     390,
     844
    ],
-   "page_height": 8383,
-   "sideways_px": 0,
-   "ok": true,
-   "console_errors": [],
-   "page_errors": []
-  },
-  {
-   "name": "hooks",
-   "target": "http://127.0.0.1:3345/plugin/hooks#codex",
-   "size": "phone",
-   "scheme": "light",
-   "file": "hooks--phone--light.png",
-   "viewport": [
-    390,
-    844
-   ],
-   "page_height": 12195,
+   "page_height": 8327,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -132,7 +100,7 @@
   },
   {
    "name": "troubleshooting",
-   "target": "http://127.0.0.1:3345/resources/troubleshooting#codex-runs-no-checks",
+   "target": "http://127.0.0.1:3341/resources/troubleshooting#codex-runs-no-checks",
    "size": "phone",
    "scheme": "light",
    "file": "troubleshooting--phone--light.png",
@@ -140,7 +108,7 @@
     390,
     844
    ],
-   "page_height": 8603,
+   "page_height": 8491,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -148,7 +116,7 @@
   },
   {
    "name": "install-cli",
-   "target": "http://127.0.0.1:3345/install-cli#automatic-updates",
+   "target": "http://127.0.0.1:3341/install-cli#automatic-updates",
    "size": "phone",
    "scheme": "light",
    "file": "install-cli--phone--light.png",
@@ -156,7 +124,7 @@
     390,
     844
    ],
-   "page_height": 12018,
+   "page_height": 11990,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],

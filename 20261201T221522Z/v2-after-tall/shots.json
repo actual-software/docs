@@ -1,10 +1,10 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-12-01T21:56:30+00:00",
+ "made_at": "2026-12-01T22:11:42+00:00",
  "shots": [
   {
    "name": "codex-guide",
-   "target": "http://127.0.0.1:3341/guides/codex#install-and-turn-on-the-hooks",
+   "target": "http://127.0.0.1:3345/guides/codex#install-and-turn-on-the-hooks",
    "size": "390x1400",
    "scheme": "light",
    "file": "codex-guide--390x1400--light.png",
@@ -12,7 +12,7 @@
     390,
     1400
    ],
-   "page_height": 6986,
+   "page_height": 7042,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -20,7 +20,7 @@
   },
   {
    "name": "install-plugin",
-   "target": "http://127.0.0.1:3341/install-plugin#codex",
+   "target": "http://127.0.0.1:3345/install-plugin#codex",
    "size": "390x1400",
    "scheme": "light",
    "file": "install-plugin--390x1400--light.png",
@@ -28,23 +28,7 @@
     390,
     1400
    ],
-   "page_height": 8327,
-   "sideways_px": 0,
-   "ok": true,
-   "console_errors": [],
-   "page_errors": []
-  },
-  {
-   "name": "hooks",
-   "target": "http://127.0.0.1:3341/plugin/hooks#codex",
-   "size": "390x1400",
-   "scheme": "light",
-   "file": "hooks--390x1400--light.png",
-   "viewport": [
-    390,
-    1400
-   ],
-   "page_height": 12167,
+   "page_height": 8383,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -52,7 +36,7 @@
   },
   {
    "name": "troubleshooting",
-   "target": "http://127.0.0.1:3341/resources/troubleshooting#codex-runs-no-checks",
+   "target": "http://127.0.0.1:3345/resources/troubleshooting#codex-runs-no-checks",
    "size": "390x1400",
    "scheme": "light",
    "file": "troubleshooting--390x1400--light.png",
@@ -60,7 +44,7 @@
     390,
     1400
    ],
-   "page_height": 8491,
+   "page_height": 8603,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -68,7 +52,7 @@
   },
   {
    "name": "install-cli",
-   "target": "http://127.0.0.1:3341/install-cli#automatic-updates",
+   "target": "http://127.0.0.1:3345/install-cli#automatic-updates",
    "size": "390x1400",
    "scheme": "light",
    "file": "install-cli--390x1400--light.png",
@@ -76,7 +60,7 @@
     390,
     1400
    ],
-   "page_height": 11990,
+   "page_height": 12018,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
