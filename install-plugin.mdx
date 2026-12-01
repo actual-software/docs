@@ -5,7 +5,7 @@ description: Add the Actual.AI Plugin to Claude Code or Codex so its checks, rul
 
 The plugin runs the checks inside your coding agent. It checks a plan before you approve it and the agent's changes at the end of each turn, briefs the agent on the rules for each file it reads, and lets you override a denied rule from the session. The [Actual CLI](/install-cli) does the checking, so you install both. In a repository with no rule files under `.actual/rules/`, the plugin runs no check; it only tells your agent once that no decision governs the repository yet, and offers the adr-bootstrap skill.
 
-The plugin lives in [actual-software/actual-skill](https://github.com/actual-software/actual-skill) and installs from its `main` branch. Its plugin id is `actual-cli` and its marketplace id is `actual-cli-skills`.
+The plugin lives in [actual-software/actual-plugin](https://github.com/actual-software/actual-plugin) and installs from its `main` branch. Its plugin id is `actual` and its marketplace id is `actual-ai`.
 
 ## Claude Code
 
@@ -14,12 +14,12 @@ Run each command on its own, as a message in a Claude Code session.
 <Steps>
   <Step title="Add the marketplace">
     ```text
-    /plugin marketplace add actual-software/actual-skill
+    /plugin marketplace add actual-software/actual-plugin
     ```
   </Step>
   <Step title="Install the plugin">
     ```text
-    /plugin install actual-cli@actual-cli-skills
+    /plugin install actual@actual-ai
     ```
   </Step>
   <Step title="Reload plugins">
@@ -41,8 +41,8 @@ Run each command on its own, as a message in a Claude Code session.
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
-codex plugin marketplace add actual-software/actual-skill
-codex plugin add actual-cli@actual-cli-skills
+codex plugin marketplace add actual-software/actual-plugin
+codex plugin add actual@actual-ai
 ```
 
 Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the Codex CLI (or **Settings → Hooks** in the app), review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
@@ -52,8 +52,8 @@ Governance in Codex needs Actual CLI 0.15.0 or later. Codex checks a plan when t
 To update, refresh the marketplace and add the plugin again, which installs the new version. Then trust its hooks again in `/hooks`:
 
 ```bash
-codex plugin marketplace upgrade actual-cli-skills
-codex plugin add actual-cli@actual-cli-skills
+codex plugin marketplace upgrade actual-ai
+codex plugin add actual@actual-ai
 ```
 
 Codex's public plugin directory doesn't list plugins that carry hooks, so you won't find the plugin there.
@@ -65,7 +65,7 @@ These installs add the plugin's skills without the checks, rule briefs or overri
 With skills.sh:
 
 ```bash
-npx skills add actual-software/actual-skill
+npx skills add actual-software/actual-plugin
 ```
 
 This installs the plugin's three skills, `actual`, `adr-draft` and `adr-bootstrap`, into the agents you pick.
@@ -73,7 +73,7 @@ This installs the plugin's three skills, `actual`, `adr-draft` and `adr-bootstra
 In Codex:
 
 ```text
-$skill-installer install the actual skill from actual-software/actual-skill
+$skill-installer install the actual skill from actual-software/actual-plugin
 ```
 
 Start a prompt with `$actual` to call the skill directly.
@@ -81,46 +81,46 @@ Start a prompt with `$actual` to call the skill directly.
 The ADR skills install the same way, one prompt each, and run with `$adr-draft` and `$adr-bootstrap`. `adr-bootstrap` creates ADRs through `adr-draft`, so install both:
 
 ```text
-$skill-installer install the adr-draft skill from actual-software/actual-skill
-$skill-installer install the adr-bootstrap skill from actual-software/actual-skill
+$skill-installer install the adr-draft skill from actual-software/actual-plugin
+$skill-installer install the adr-bootstrap skill from actual-software/actual-plugin
 ```
 
 By hand, clone the repository, then link the skill into your agent's global skills directory:
 
 ```bash
-git clone https://github.com/actual-software/actual-skill.git ~/.local/share/actual-skill
+git clone https://github.com/actual-software/actual-plugin.git ~/.local/share/actual-plugin
 
 # OpenCode
-ln -s ~/.local/share/actual-skill/skills/actual ~/.config/opencode/skills/actual
+ln -s ~/.local/share/actual-plugin/skills/actual ~/.config/opencode/skills/actual
 
 # Cursor
-ln -s ~/.local/share/actual-skill/skills/actual ~/.cursor/skills/actual
+ln -s ~/.local/share/actual-plugin/skills/actual ~/.cursor/skills/actual
 
 # Claude Code, in place of the marketplace
-ln -s ~/.local/share/actual-skill/skills/actual ~/.claude/skills/actual
+ln -s ~/.local/share/actual-plugin/skills/actual ~/.claude/skills/actual
 
 # Codex, in place of $skill-installer
-ln -s ~/.local/share/actual-skill/skills/actual ~/.agents/skills/actual
+ln -s ~/.local/share/actual-plugin/skills/actual ~/.agents/skills/actual
 ```
 
 Link `skills/adr-draft` and `skills/adr-bootstrap` into the same directory for the ADR skills, for example in Claude Code:
 
 ```bash
-ln -s ~/.local/share/actual-skill/skills/adr-draft ~/.claude/skills/adr-draft
-ln -s ~/.local/share/actual-skill/skills/adr-bootstrap ~/.claude/skills/adr-bootstrap
+ln -s ~/.local/share/actual-plugin/skills/adr-draft ~/.claude/skills/adr-draft
+ln -s ~/.local/share/actual-plugin/skills/adr-bootstrap ~/.claude/skills/adr-bootstrap
 ```
 
 ## Updates in Claude Code
 
-Claude Code updates the plugin for you once auto-update is on for the `actual-cli-skills` marketplace. It's off by default for a third-party marketplace, so turn it on once: run `/plugin`, open the **Marketplaces** tab, select `actual-cli-skills` and choose **Enable auto-update**.
+Claude Code updates the plugin for you once auto-update is on for the `actual-ai` marketplace. It's off by default for a third-party marketplace, so turn it on once: run `/plugin`, open the **Marketplaces** tab, select `actual-ai` and choose **Enable auto-update**.
 
-The same switch in a settings file is `"autoUpdate": true` on the marketplace's `extraKnownMarketplaces` entry. In `~/.claude/settings.json`, add that line to the `actual-cli-skills` entry if one is there, or add the whole entry:
+The same switch in a settings file is `"autoUpdate": true` on the marketplace's `extraKnownMarketplaces` entry. In `~/.claude/settings.json`, add that line to the `actual-ai` entry if one is there, or add the whole entry:
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "actual-cli-skills": {
-      "source": { "source": "github", "repo": "actual-software/actual-skill" },
+    "actual-ai": {
+      "source": { "source": "github", "repo": "actual-software/actual-plugin" },
       "autoUpdate": true
     }
   }
@@ -134,8 +134,8 @@ With auto-update on, Claude Code checks for a new version in the background, up 
 To update by hand, refresh the marketplace, then update the plugin:
 
 ```bash
-claude plugin marketplace update actual-cli-skills
-claude plugin update actual-cli@actual-cli-skills
+claude plugin marketplace update actual-ai
+claude plugin update actual@actual-ai
 ```
 
 Then restart Claude Code, or run `/reload-plugins` in a session that's already open. If `claude plugin update` reports that the plugin is already at the latest version, there's no newer version yet.
