@@ -76,7 +76,7 @@ Without the mod, the `Read` hook still briefs reads through the Read tool, with 
 
 In a repository with rule files, governance either runs or stops you, so work nobody checked never looks like work that passed. While the CLI can't govern the repository, each prompt, plan, edit and turn end is stopped with the same message until you fix it. When the CLI is missing, doesn't run or is too old, the session start tells you first:
 
-- **The CLI isn't installed.** `Actual needs the actual CLI. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual".`
+- **The CLI isn't installed.** `Actual needs the actual CLI, and none is on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.`
 - **The CLI is installed but doesn't run.** You're told to reinstall it with `brew reinstall actual-software/actual/actual` or `npm install -g @actualai/actual`.
 - **The CLI is older than the plugin needs**: 0.8.0, or 0.9.0 when your rule files carry a YAML header, or 0.15.0 in Codex. `This Actual plugin needs actual 0.15.0 or newer (you have 0.14.0). Run "actual self-update", then try again.` A CLI older than 0.12.0, which has no `self-update`, is told to upgrade with Homebrew or npm instead.
 - **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin 1.0.0 is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
