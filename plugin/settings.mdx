@@ -17,7 +17,7 @@ Change these under `/plugin` in Claude Code, where each appears as a row with th
 | `rulesPerDecision` | Rule brief: rules per decision | number | CLI default (8) | Passed to `actual rules brief --rules-per-decision`. |
 | `minScore` | Rule brief: minimum rule score | number | the repository's `rules_min_score` | Passed to `actual rules brief --min-score`. A score measures how narrowly a rule's `verify` glob is written, so the useful floor differs per repository. |
 | `debug` | Rule brief: log the budget each call | boolean | `false` | Writes a dim transcript line with the characters briefed so far and the session's context use, and adds the same line to the agent's context. |
-| `overrideDialog` | Governance: ask how to handle a denial | boolean | `true` | When a check denies, asks you in a dialog whether to revise or override. Off, the agent revises on its own, and `/actual-cli:override` still works. |
+| `overrideDialog` | Governance: ask how to handle a denial | boolean | `true` | When a check denies, asks you in a dialog whether to revise or override. Off, the agent revises on its own, and `/actual:override` still works. |
 | `unattended` | Governance: approve plans for an unattended agent | boolean | `false` | Answers Claude Code's plan dialog for an agent nobody is watching. See [Unattended mode](#unattended-mode). |
 
 An environment variable wins over its row in both directions: the row is your lasting preference, and the variable overrides it for one session. `debug` is the exception, since it combines with `ACTUAL_HOOK_DEBUG` instead: either one turns the line on.

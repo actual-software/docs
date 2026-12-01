@@ -1,12 +1,12 @@
 ---
 title: "Slash command"
-description: "Override a rule the plan check or the change check denied, for the rest of the session, by typing /actual-cli:override in Claude Code."
+description: "Override a rule the plan check or the change check denied, for the rest of the session, by typing /actual:override in Claude Code."
 ---
 
-The plugin adds one command to Claude Code, `/actual-cli:override`. You type it as a message when a check denies your agent's plan or changes and you want the work to go ahead anyway. The override lasts for the rest of the session and covers the rules you name.
+The plugin adds one command to Claude Code, `/actual:override`. You type it as a message when a check denies your agent's plan or changes and you want the work to go ahead anyway. The override lasts for the rest of the session and covers the rules you name.
 
 ```text
-/actual-cli:override <rule-id|all> [code] [reason]
+/actual:override <rule-id|all> [code] [reason]
 ```
 
 Type the full name. Claude Code registers a plugin's commands under the plugin's prefix, so a bare `/override` comes back as an unknown command and the plugin never sees it.
@@ -34,8 +34,8 @@ A rule id is matched against the rules the checks are blocking first, then again
 For example:
 
 ```text
-/actual-cli:override all misread
-/actual-cli:override R-API-001 not-here the client under src/gen is generated code
+/actual:override all misread
+/actual:override R-API-001 not-here the client under src/gen is generated code
 ```
 
 The code needs Actual CLI 0.14.0 or later, which stores it with the override. An older CLI keeps the code as part of the reason.
@@ -52,6 +52,8 @@ The plugin records the override before your agent reads the message, then adds o
 Your agent relays a failure and shows you the syntax. It never types the command or runs `actual check-override` for you.
 
 Each override is recorded with its code, how it was issued (`session_prompt` for this command) and which check was blocking the rule, and logged in `~/.actualai/actual/plan-check-overrides.log`.
+
+[Actual stats](/cli/stats) reports check rounds and overrides from the local logs.
 
 ## When it can't record
 

@@ -149,6 +149,24 @@ class ParseHelpTests(unittest.TestCase):
 
 
 class MdxTests(unittest.TestCase):
+    def test_preserves_plain_flags_from_smart_typography(self):
+        self.assertEqual(
+            ref.mdx_text("create --file and --all; -x; --repo for --push. `--json`"),
+            "create `--file` and `--all`; `-x`; `--repo` for `--push`. `--json`",
+        )
+
+    def test_preserves_flags_in_tables_and_existing_code_spans(self):
+        self.assertEqual(
+            ref.mdx_text("--push | `--repo` | ``--file `name` ``", table=True),
+            r"`--push` \| `--repo` \| ``--file `name` ``",
+        )
+
+    def test_flag_boundaries_and_punctuation(self):
+        self.assertEqual(
+            ref.mdx_text("('--dry-run'), --key=value; -V. non-flag path/--file -- separator -1"),
+            "('`--dry-run`'), `--key`=value; `-V`. non-flag path/--file -- separator -1",
+        )
+
     def test_escapes_plain_text_and_keeps_code(self):
         self.assertEqual(ref.mdx_text("a {b} <c> `{d} <e>`"), "a \\{b\\} \\<c\\> `{d} <e>`")
 

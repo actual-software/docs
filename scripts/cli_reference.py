@@ -40,7 +40,7 @@ CHANGELOG_TAG = "Actual CLI"
 # Sidebar groups of the CLI reference tab, in order. A command a release adds
 # that isn't listed here goes in "Other commands" until someone files it.
 NAV_GROUPS = [
-    ("Checks", ["plan-check", "impl-check", "check-override"]),
+    ("Checks", ["plan-check", "impl-check", "check-override", "stats"]),
     ("Rules and decisions", ["rules", "adr", "adr-bot", "advisor"]),
     ("Account", ["login", "logout", "whoami", "auth", "mint-token"]),
     ("Setup and upkeep", ["config", "runners", "models", "cache", "status", "session", "version", "self-update"]),
@@ -247,6 +247,7 @@ def mdx_text(text: str, table: bool = False) -> str:
 
 def _escape_plain(text: str, table: bool) -> str:
     text = re.sub(r"([{}<>])", r"\\\1", text)
+    text = re.sub(r"(?<![\w/-])(?:--[A-Za-z][\w-]*|-[A-Za-z])(?![\w-])", lambda m: inline_code(m.group(0)), text)
     if table:
         text = text.replace("|", "\\|")
     return text
