@@ -9,7 +9,7 @@ description: "Write and check ADRs in this repository, and manage your decisions
 actual adr <COMMAND>
 ```
 
-Signed out, the commands work on the decision files in docs/adr/. After `actual login` they work on your organization's decisions in Actual AI; unpublish, restore, accept, reject, create --file and create --all need it. check, discover, normalize and refresh read the files either way. See docs/ADR_COMMANDS.md.
+Signed out, the commands work on the decision files in docs/adr/. After `actual login` they work on your organization's decisions in Actual AI; unpublish, restore, accept, reject, create `--file` and create `--all` need it. check, discover, normalize and refresh read the files either way. See docs/ADR_COMMANDS.md.
 
 ## Subcommands
 
@@ -133,7 +133,7 @@ actual adr normalize [OPTIONS] <FILE|--all>
 | `--runner <RUNNER>` |  | Runner for extracting decisions written as prose. Probed automatically when omitted. One of `claude-cli`, `anthropic-api`, `openai-api`, `codex-cli`, `cursor-cli`. |
 | `--model <MODEL>` |  | Model for that runner, overriding the configured one |
 | `--push` |  | Save each decision written to Actual AI too, as `actual adr create --file` does. Needs `actual login` |
-| `--repo <REPO>` |  | Connected repository for --push: its name, owner/name or id |
+| `--repo <REPO>` |  | Connected repository for `--push`: its name, owner/name or id |
 | `--root <PATH>` |  | Repository root to read. Defaults to the current directory |
 | `--json` |  | Print the result as JSON |
 
