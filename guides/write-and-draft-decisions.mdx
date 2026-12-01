@@ -62,7 +62,7 @@ Each `--policy` becomes one rule, and the checks judge a plan or a diff against 
 
 ## Decisions from your recent sessions
 
-A decision often gets settled in a coding session before anyone writes it down. In Claude Code, `/actual-cli:adr-bootstrap sessions` has your agent propose ADRs for the decisions settled in this checkout's Claude Code and Codex sessions of the last seven days. In Codex, start the prompt with `$adr-bootstrap sessions`. It's a scope of the plugin's [adr-bootstrap skill](/plugin/skills/adr-bootstrap) and needs plugin 1.16.0 or later.
+A decision often gets settled in a coding session before anyone writes it down. In Claude Code, `/actual:adr-bootstrap sessions` has your agent propose ADRs for the decisions settled in this checkout's Claude Code and Codex sessions of the last seven days. In Codex, start the prompt with `$adr-bootstrap sessions`. It's a scope of the plugin's [adr-bootstrap skill](/plugin/skills/adr-bootstrap) and needs plugin 1.16.0 or later.
 
 - Your agent reads those sessions without asking, since you asked for them, and first tells you that their text reaches its model provider. No draft, question or report quotes them.
 - The code and the files under `docs/adr/` ground each decision. A decision an existing ADR already covers isn't proposed; the agent names it beside that ADR.

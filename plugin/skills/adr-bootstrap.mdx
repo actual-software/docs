@@ -16,7 +16,7 @@ In Claude Code, add the scope you want to the command:
 | `/actual:adr-bootstrap` | The whole repository: the code, the files under `docs/adr/` and, once you agree, this checkout's Claude Code or Codex sessions |
 | `/actual:adr-bootstrap 5` | Only what the last five commits changed |
 | `/actual:adr-bootstrap this session` | Only what changed in the current session |
-| `/actual-cli:adr-bootstrap sessions` | The decisions settled in this checkout's Claude Code and Codex sessions of the last seven days |
+| `/actual:adr-bootstrap sessions` | The decisions settled in this checkout's Claude Code and Codex sessions of the last seven days |
 
 In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits, "this session" or "sessions" to pick a scope. In plain words, ask for something like "Propose the foundation ADRs for this repository" or "Propose ADRs from my recent sessions". The last-commits and this-session scopes read no past sessions.
 
@@ -35,13 +35,13 @@ Your agent uses the sessions to find decisions, and that's all. No draft, questi
 
 ## Sessions of the last seven days
 
-`/actual-cli:adr-bootstrap sessions`, or `$adr-bootstrap sessions` in Codex, proposes ADRs from your recent sessions alone. You asked for the read, so your agent doesn't ask before it. It tells you first that reading the sessions puts their text in its context, which reaches its model provider, and that no ADR will quote them.
+`/actual:adr-bootstrap sessions`, or `$adr-bootstrap sessions` in Codex, proposes ADRs from your recent sessions alone. You asked for the read, so your agent doesn't ask before it. It tells you first that reading the sessions puts their text in its context, which reaches its model provider, and that no ADR will quote them.
 
 It reads the session files written in the last seven days, from the folders above, and only their messages from those days, so a session that began earlier adds just its recent part. It reads every one of them except the session it's running in. When they hold more text than it can take in, it reads your messages first, and the agent's replies only around the decisions those messages point to.
 
 The code and the files under `docs/adr/` ground each decision and rule out any that an ADR already covers, but add no findings of their own. Your agent proposes at most five ADRs. Each decision an ADR already covers gets one line beside that ADR, in the agent's words, never the session's. The report adds how many sessions it read from each tool, not counting the current one, and lists those covered decisions again.
 
-When the checkout has no session from the last seven days, your agent says so and stops. For a survey of the code, call `/actual-cli:adr-bootstrap` with no scope.
+When the checkout has no session from the last seven days, your agent says so and stops. For a survey of the code, call `/actual:adr-bootstrap` with no scope.
 
 ## Findings
 
