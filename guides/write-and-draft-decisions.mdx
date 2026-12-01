@@ -49,6 +49,8 @@ Signed out, every decision `create` writes is accepted, whether you run it at a 
 
 Signed in, `create` saves an accepted decision when you run it at a terminal and a draft when standard input isn't a terminal, so an agent never publishes a governing decision in Actual AI on its own. `--status accepted` or `--status draft` sets either one yourself.
 
+`actual adr normalize --push` follows the same rule for an ADR it converts as accepted, and takes the same `--status` (CLI newer than 0.19.0). From an agent's shell, the decision goes to Actual AI as a draft, the files normalize wrote stay as they are, and the report gives the `actual adr publish <id>` that publishes it. A converted draft is saved as a draft either way. Before that release, `--push` saved an accepted ADR as accepted from any shell.
+
 A file already in another status still lists and shows: one written by hand, by another tool, or by an older CLI, whose `adr new` wrote a draft from a coding agent's shell. `actual adr publish <id>` accepts it once it passes the check an accepted decision has to pass, and writes its rule file.
 
 ## Policies that check well

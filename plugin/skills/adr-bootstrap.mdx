@@ -56,7 +56,7 @@ Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't
 
 ## ADRs in another format
 
-Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`.
+Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`, which from its shell saves the accepted ones as drafts unless you choose to have them govern at once (CLI newer than 0.19.0).
 
 If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 2.1.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
 
@@ -67,7 +67,7 @@ Converting suits a handful of files. When there are more than about twenty, such
 The agent shows every draft in full, numbered in ranked order, each with a line naming what it rests on. Then it asks two things:
 
 1. **Which drafts to create**, as multi-select questions with one option per draft.
-2. **Their status, when you're signed in.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead.
+2. **Their status, when you're signed in.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead. The recommendation is for you to take or leave: when nobody is there to answer, such as a headless run told to take the recommended options, the agent creates drafts, so a person reviews each decision before it governs (plugin 2.2.2 or later).
 
 Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
 
