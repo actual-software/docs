@@ -70,6 +70,8 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 | `rules select` | The plan, the paths it names, and each candidate rule's slug, title, scope and up to four path patterns, sent only when more rules match than the limit keeps |
 | `adr-bot` | The decisions being tailored, the detected project, your existing `CLAUDE.md`, `AGENTS.md` or Cursor rules file, a file tree of up to 200 names, and key files such as manifests and entry points, each cut at 200 lines and 32 KB in all |
 
+With the plugin installed, the first prompt of a session that says what the task is (20 characters or more) is also sent to your provider once, in a background process, to rank the session's rules against it: the first 4,000 characters of the prompt, and each candidate rule's slug, title, scope and up to four path patterns. The prompt reaches the process on its stdin and is never written to a file; the CLI keeps only rule slugs and their 0 to 9 scores in `~/.actualai/actual/task-ranks/`. `ACTUAL_PROMPT_RANK=off` stops the call. It needs Actual CLI 0.19.0 or later.
+
 `claude-cli` runs the checks with no tools, and the API runners have none. For `adr-bot`, `claude-cli` gives the model Read, Glob and Grep for up to 10 turns. `codex-cli` and `cursor-cli` run as agents in your repository and can read files the prompt left out, and whatever they read goes to their provider. `adr-bot` leaves files such as `.env`, `.npmrc` and private keys out of its prompt, judging by file name only, so a secret inside a file it does send goes with it; `actual adr-bot --no-tailor` sends no prompt at all. Your provider's own policy covers what it does with the prompts.
 
 ## Other requests
