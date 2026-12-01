@@ -1,0 +1,230 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-01T11:09:04+00:00",
+ "shots": [
+  {
+   "name": "install",
+   "target": "http://localhost:3417/install-plugin",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "install--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5988,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-updates",
+   "target": "http://localhost:3417/install-plugin#updates-in-claude-code",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "install-updates--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5988,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://localhost:3417/quickstart",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "quickstart--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 2925,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "codex",
+   "target": "http://localhost:3417/guides/codex#install-and-trust-the-hooks",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "codex--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4318,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "slash-command",
+   "target": "http://localhost:3417/plugin/slash-command",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "slash-command--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3717,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-bootstrap",
+   "target": "http://localhost:3417/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-bootstrap--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 4313,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "rule-briefs",
+   "target": "http://localhost:3417/guides/rule-briefs#briefing-in-claude-code",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "rule-briefs--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3864,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install",
+   "target": "http://localhost:3417/install-plugin",
+   "size": "phone",
+   "scheme": "light",
+   "file": "install--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7962,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "install-updates",
+   "target": "http://localhost:3417/install-plugin#updates-in-claude-code",
+   "size": "phone",
+   "scheme": "light",
+   "file": "install-updates--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 7962,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "quickstart",
+   "target": "http://localhost:3417/quickstart",
+   "size": "phone",
+   "scheme": "light",
+   "file": "quickstart--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4039,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "codex",
+   "target": "http://localhost:3417/guides/codex#install-and-trust-the-hooks",
+   "size": "phone",
+   "scheme": "light",
+   "file": "codex--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6332,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "slash-command",
+   "target": "http://localhost:3417/plugin/slash-command",
+   "size": "phone",
+   "scheme": "light",
+   "file": "slash-command--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 5411,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-bootstrap",
+   "target": "http://localhost:3417/plugin/skills/adr-bootstrap#calling-the-skill",
+   "size": "phone",
+   "scheme": "light",
+   "file": "adr-bootstrap--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 6803,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "rule-briefs",
+   "target": "http://localhost:3417/guides/rule-briefs#briefing-in-claude-code",
+   "size": "phone",
+   "scheme": "light",
+   "file": "rule-briefs--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 5738,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

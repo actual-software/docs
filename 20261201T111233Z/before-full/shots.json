@@ -1,0 +1,38 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-01T11:09:26+00:00",
+ "shots": [
+  {
+   "name": "check-override",
+   "target": "http://localhost:3418/cli/check-override",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "check-override--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 3074,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "check-override",
+   "target": "http://localhost:3418/cli/check-override",
+   "size": "phone",
+   "scheme": "light",
+   "file": "check-override--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 4576,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
