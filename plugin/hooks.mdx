@@ -82,7 +82,7 @@ In a repository with rule files, governance either runs or stops you, so work no
 - **The CLI is older than the plugin needs** (0.19.0). `This Actual plugin needs actual 0.19.0 or newer (you have 0.18.0). Upgrade it the way you installed it, with "brew update && brew upgrade actual-software/actual/actual" or "npm install -g @actualai/actual@latest", then try again.`
 - **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin 1.0.0 is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
 
-The messages for a missing, broken or outdated CLI end with `To work here without Actual for now, start your agent with ACTUAL_PLAN_GATE=off.` `ACTUAL_PLAN_GATE=off` turns all of this off. A repository without rule files is never blocked.
+The messages for a missing, broken or outdated CLI end with `To work here without Actual for now, start your agent with ACTUAL_HOOKS=off.` `ACTUAL_HOOKS=off`, or its old name `ACTUAL_PLAN_GATE=off`, turns all of this off. Turning off briefing on writes leaves the edit block on, and turning off the plan check or the change check turns off that check's block too. A repository without rule files is never blocked.
 
 ## Fail-open behavior
 
@@ -101,4 +101,4 @@ Round-limit passes and overrides are logged in `~/.actualai/actual/plan-check-ov
 
 [Actual stats](/cli/stats) reports check rounds and overrides from the local logs.
 
-To turn every hook off, set `ACTUAL_PLAN_GATE=off`. [Settings](/plugin/settings) lists that switch and the others.
+To turn every hook off, turn off the "Hooks: run Actual's hooks" row under `/plugin` or set `ACTUAL_HOOKS=off`. Each check and each kind of briefing also has its own row and switch. [Settings](/plugin/settings) lists them all.

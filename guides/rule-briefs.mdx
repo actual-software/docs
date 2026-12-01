@@ -75,7 +75,7 @@ Each limit has a row under `/plugin` in Claude Code and an environment variable.
 | Rule brief: minimum rule score | `ACTUAL_RULES_BRIEF_MIN_SCORE` | Passed as `--min-score`. Raise it if briefing feels noisy |
 | Rule brief: log the budget each call | `ACTUAL_HOOK_DEBUG` | Writes a dim transcript line with the characters briefed so far and the session's context use. The variable also adds a note for each read that wasn't briefed |
 
-`ACTUAL_PROMPT_RANK=off` keeps the background rank of your first prompt from running, and leaves briefs ordered by path. Two switches turn briefing off. `ACTUAL_RULES_BRIEF=off` stops briefing alone and leaves the checks running. `ACTUAL_PLAN_GATE=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
+`ACTUAL_PROMPT_RANK=off` keeps the background rank of your first prompt from running, and leaves briefs ordered by path. To stop briefing on reads or on writes, turn off the "Hooks: brief rules on file reads" or "Hooks: brief rules on file writes" row under `/plugin`, or set `ACTUAL_RULES_BRIEF_READS=off` or `ACTUAL_RULES_BRIEF_WRITES=off`. `ACTUAL_RULES_BRIEF=off` stops both and leaves the checks running. `ACTUAL_HOOKS=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
 
 ## A brief that doesn't appear
 
