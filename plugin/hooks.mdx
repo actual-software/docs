@@ -67,8 +67,9 @@ Beside its hooks, the plugin loads a mod in Claude Code (`hooks/register.js`, wi
 
 - **Briefs every read.** It briefs reads through the Read tool and through shell commands Claude Code marks read-only, and an edit or write of a file never read. Briefing shares one budget (48,000 characters per session by default) and one record of what the agent has already been told, so a file read twice is briefed once.
 - **Reports each brief.** Each read of a governed file adds one line to the transcript, such as `actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts`. The model never reads these lines. `/rules-brief` opens a pane listing the session's reads.
-- **Shows the session summary.** A row above the prompt counts the decisions added to the agent's context and the folders it worked in that no decision covers.
-- **Asks you about a denial.** When a check denies, it asks whether to revise or override, and records the override you choose. It also records a typed `/actual:override`. See [Overrides](/guides/overrides).
+- **Shows the session summary.** A row above the prompt counts the decisions added to the agent's context, how the session's checks went (`checks: 1 exception · 2 passed`) and the folders it worked in that no decision covers.
+- **Reports each check.** A transcript row says how each check ended: `BLOCKED` with the decision and where, `EXCEPTION`, `PASSED`, `FIXED` or `LET THROUGH`.
+- **Asks you about a denial.** When a check denies, it names the decision and asks whether to fix it or keep your work, and records the exception you choose. It also records a typed `/actual:override`. See [Overrides](/guides/overrides).
 
 Without the mod, the `Read` hook still briefs reads through the Read tool, with no cap and no transcript line, and you record an override with `actual check-override` from a terminal.
 
@@ -79,7 +80,7 @@ In a repository with rule files, governance either runs or stops you, so work no
 - **The CLI isn't installed.** `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.`
 - **The CLI is updating itself.** While npm or Homebrew replaces it, you're told `The actual CLI is updating right now. Try again in a minute.`
 - **The CLI is installed but doesn't run.** You're told to reinstall it with `brew reinstall actual-software/actual/actual` or `npm install -g @actualai/actual`.
-- **The CLI is older than the plugin needs** (0.19.0). `This Actual plugin needs actual 0.19.0 or newer (you have <version>). Upgrade it the way you installed it, with "brew update && brew upgrade actual-software/actual/actual" or "npm install -g @actualai/actual@latest", then try again.`
+- **The CLI is older than the plugin needs** (0.19.1). `This Actual plugin needs actual 0.19.1 or newer (you have <version>). Upgrade it the way you installed it, with "brew update && brew upgrade actual-software/actual/actual" or "npm install -g @actualai/actual@latest", then try again.`
 - **This CLI version is no longer supported, or this plugin is too old for it.** The CLI's own message, such as `Your Actual plugin <version> is too old for actual 0.19.0. Run "actual plugin update", then restart Claude Code.`
 
 The messages for a missing, broken or outdated CLI end with `To work here without Actual for now, start your agent with ACTUAL_HOOKS=off.` `ACTUAL_HOOKS=off`, or its old name `ACTUAL_PLAN_GATE=off`, turns all of this off. Turning off briefing on writes leaves the edit block on, and turning off the plan check or the change check turns off that check's block too. A repository without rule files is never blocked.

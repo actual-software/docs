@@ -13,12 +13,27 @@ Two limits keep governance out of the way of unrelated work. A rule stops blocki
 
 ## The dialog in Claude Code
 
-When a gate denies, Claude Code asks what should happen in its own select dialog:
+When a gate denies, a transcript row names the decision the work breaks and where, and Claude Code asks what should happen in its own select dialog:
 
-- **Revise the plan to conform**, the recommended choice, sends the agent back to fix it.
-- **Override all** overrides every rule that gate is blocking now, never a rule only the other gate is denying.
+```text
+▌ BLOCKED      "API calls go through the shared http client" · src/api/invoices.ts:2
 
-After **Override all**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. If the block is right and you're going ahead anyway, choose **Other** and type `accepted`; anything else you type there is kept as your reason. The override is then recorded, and the plan goes on to its approval, or for a denied change, the turn ends.
+ADR conflict
+Your changes break an architecture decision: "API calls go through the shared http client".
+  ✗ MUST NOT: Code under src/ calls fetch() directly. (R-961C2B52-001)  src/api/invoices.ts:2
+What should happen?
+1. Fix it: Claude changes the code to follow your ADRs (Recommended)
+2. Keep my changes: record an exception for this session
+```
+
+The question names each decision by its title, each rule with its level and where the check found it, and, when your checkout is connected to Actual AI, a link to the decision. For a plan the choices read **Fix it: Claude revises the plan to follow your ADRs** and **Keep my plan**.
+
+- **Fix it**, the recommended choice, sends the agent back to follow the decision.
+- **Keep my changes** (or **Keep my plan**) records an exception for every rule that gate is blocking now, never a rule only the other gate is denying.
+
+After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something.** and type `accepted`; anything else you type there is kept as your reason. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
+
+A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn the round limit let through adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
 
 Anything you type under **Other** in the first question goes to the agent as your answer. If you dismiss either question, nothing is overridden and the agent relays the denial.
 
@@ -49,7 +64,7 @@ Like the dialog, the command needs the plugin's mod. [Slash command](/plugin/sla
 | `adr-outdated` | The decision is out of date |
 | `accepted` | The block is right, and you're going ahead anyway |
 
-A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. For an `other` override from a signed-in run, it also sends the typed reason, with anything that looks like a secret replaced by `[redacted]` and cut to 280 characters, and Actual AI shows it only to your organization's admins. Words you type after one of the five codes stay on your machine. Your reason does come back to the agent, though: later checks in the session repeat it in what they return, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
+A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. For an `other` override from a signed-in run, it also sends the typed reason, with anything that looks like a secret replaced by `[redacted]` and cut to 280 characters, and Actual AI shows it only to your organization's admins. Words you type after one of the five codes stay on your machine. Your reason does come back to the agent, though: an exception recorded from a terminal is repeated once, with its reason, in the next turn's check, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
 
 ## Override from a terminal
 
