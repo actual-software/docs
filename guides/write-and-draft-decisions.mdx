@@ -74,6 +74,13 @@ actual adr check --no-cloud            # compare only with the files in this rep
 
 Signed in, it also compares the files with your decisions in Actual AI: the connected repository's decisions, or the whole organization's when your checkout names no connected repository. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
 
+It also warns of two kinds of policy that Actual AI saves but no check can enforce, and the file still passes:
+
+- A policy that repeats another policy of the same decision, at the same level or another one. Case, spacing and a closing full stop don't count.
+- A policy that states no requirement, such as a scope or exception item read as a policy: `MUST: All Python modules under backend/activities/`. A statement counts as one when it is a scope or exception label (`In scope:`, `Out of scope:`, `Exceptions:`), ends in a colon, or, once code spans and paths are set aside, has no verb or modal among its words. Say what the code must do, or move the item to the context or the decision's scope.
+
+With `--json`, the warnings are in each file's `warnings`.
+
 ## Change decision files in the repository
 
 Signed out, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/`, leaving `docs/adr/drafts/` out. A command that takes an id finds the file whose ADR header names it, which is the id `list` prints.
