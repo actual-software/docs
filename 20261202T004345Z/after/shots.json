@@ -1,0 +1,102 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-02T00:42:49+00:00",
+ "shots": [
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "privacy--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 7252,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "provider",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry#prompts-to-your-ai-provider",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "provider--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 7252,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry#local-files",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "local--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 7252,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry",
+   "size": "phone",
+   "scheme": "light",
+   "file": "privacy--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 12154,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "provider",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry#prompts-to-your-ai-provider",
+   "size": "phone",
+   "scheme": "light",
+   "file": "provider--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 12154,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local",
+   "target": "http://127.0.0.1:3137/resources/privacy-and-telemetry#local-files",
+   "size": "phone",
+   "scheme": "light",
+   "file": "local--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 12154,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

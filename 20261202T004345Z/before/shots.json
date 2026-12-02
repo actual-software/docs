@@ -1,0 +1,102 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-02T00:41:18+00:00",
+ "shots": [
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "privacy--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 6129,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "provider",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry#what-reaches-your-ai-provider",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "provider--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 6129,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry#what-stays-on-your-machine",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "local--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 6129,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "privacy",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry",
+   "size": "phone",
+   "scheme": "light",
+   "file": "privacy--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 9939,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "provider",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry#what-reaches-your-ai-provider",
+   "size": "phone",
+   "scheme": "light",
+   "file": "provider--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 9939,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "local",
+   "target": "http://127.0.0.1:3138/resources/privacy-and-telemetry#what-stays-on-your-machine",
+   "size": "phone",
+   "scheme": "light",
+   "file": "local--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 9939,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
