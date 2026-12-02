@@ -44,7 +44,7 @@ What each command does depends on whether you're signed in to Actual AI with `ac
     It searches the code for where the decision shows, such as imports, module boundaries, configuration and tests, so each policy states what the code does or what you asked for. When the request holds no architectural or cross-cutting decision, or an ADR already covers it, the agent says so and stops. For a change, you'll see each line that changes, before and after.
   </Step>
   <Step title="Ask you">
-    It shows the draft in full and asks one question. Signed out, that's whether to create it. Signed in, it's whether to create it as accepted (the recommended answer), as a draft, or not at all. For a change it asks whether to apply it, and for a removal whether to delete or keep the ADR. It doesn't write anything before you answer, or when you decline.
+    It shows the draft in full and asks one question. Signed out, that's whether to create it. Signed in, it's whether to create it as accepted (the recommended answer), as a draft, or not at all. For a change it asks whether to apply it, and for a removal whether to delete or keep the ADR, and whether to remove any copy of it under `.claude/rules/` too ([Copies of a removed ADR](#copies-of-a-removed-adr)). It doesn't write anything before you answer, or when you decline.
   </Step>
   <Step title="Create, change or remove">
     It runs `actual adr create`, `update` or `delete` from the repository root with the content you saw. Signed out, it then checks the new or changed file with `actual adr check`. When the check names a likely duplicate among your ADRs, it shows you both and asks whether to keep the new ADR, fold it into the existing one or remove it. Signed in, Actual AI refuses a decision that looks like one the repository already has, and the agent sends it anyway only when you say to keep it after seeing the match.
@@ -53,6 +53,10 @@ What each command does depends on whether you're signed in to Actual AI with `ac
     Signed out, it names the decision document and the rule file it wrote, rewrote or removed; both are yours to commit with your change. Signed in, it gives the decision's id and status in Actual AI, and for a draft, how to publish it.
   </Step>
 </Steps>
+
+## Copies of a removed ADR
+
+Claude Code reads every file under `.claude/rules/` into each session, and `actual adr delete` doesn't touch that folder. A copy of the decision can live there: the file `actual adr-bot` wrote for it, named for its id, or a rule written by hand that states the same thing. So when the agent shows you an ADR before removing it, it looks there, names any copy, and asks in the same question whether to remove that too. The question also says when the copy has uncommitted edits, which removing it would lose, or when git doesn't track it, which leaves no way to bring it back. The agent removes a copy only on a yes, with `git rm` when git tracks it, and does the same when you ask it to remove or replace old ADR files by hand.
 
 ## The shape of an ADR
 
