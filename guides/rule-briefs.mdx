@@ -13,14 +13,13 @@ A rule brief is the short list of rules that govern one file. The plugin deliver
 
 Most reads go through the shell rather than the Read tool: measured across 212 sessions, four in five file reads used `cat`, `head`, `sed -n` or `grep`. The plugin's mod briefs those reads too, and where it loads it takes over the Read tool as well, so every read goes through one path with one budget. The mod needs Claude Code 2.1.287 or later; on 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Without the mod, reads through the Read tool are still briefed, with no session cap and no transcript lines.
 
-Where the mod loads, it caps briefing at 48,000 characters a session by default, and tells your agent once when the cap is reached. It also reports each read of a governed file as one transcript line:
+Where the mod loads, it caps briefing at 48,000 characters a session by default, and tells your agent once when the cap is reached. It also reports each brief it delivers as one transcript line:
 
 ```text
 actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts
-actual: ▌ NO CHANGE  briefed earlier  tokens.ts
 ```
 
-A governed file that briefs nothing says why: nothing new for it, the budget spent, or the CLI couldn't answer. Reads of files nothing governs report nothing. Type `/rules-brief` to list the session's briefing records in order, quiet reads included, with the reason beside each (the last 40 of up to 200). These lines are for you: the model never reads them, and they don't count against the cap. They need a terminal or the desktop app; `claude -p`, the SDK, the VS Code chat panel and cloud sessions show no lines, though briefing still runs there.
+A read that briefs nothing new, or of a file nothing governs, reports nothing. A spent budget or a CLI that couldn't answer still gets a line. Type `/rules-brief` to list the session's briefing records in order, quiet reads included, with the reason beside each (the last 40 of up to 200). These lines are for you: the model never reads them, and they don't count against the cap. They need a terminal or the desktop app; `claude -p`, the SDK, the VS Code chat panel and cloud sessions show no lines, though briefing still runs there.
 
 ## Briefing in Codex
 
