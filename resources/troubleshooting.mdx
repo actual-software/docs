@@ -83,7 +83,7 @@ By default a check denies a rule at most three times in a session, then stops bl
 
 When the check is wrong for this change, override the rule instead of waiting it out: choose **Override** in the dialog, type `/actual:override <rule-id|all> [code] [reason]` in Claude Code, or type `actual override <rule-id|all> [code] [reason]` as a message in Codex. See [Overrides](/guides/overrides).
 
-`actual check-override` in a terminal refuses to run inside an agent's shell, or in a terminal Claude Code itself launched: "check-override must be run interactively, from an ordinary terminal — not through a script, an agent's tool call, or a terminal Claude Code itself launched." Run it from a separate, plain terminal window. Every round and override is recorded in `~/.actualai/actual/plan-check-overrides.log`.
+`actual check-override` in a terminal refuses to run inside an agent's shell, or in a terminal Claude Code itself launched: "check-override must be run interactively, from an ordinary terminal — not through a script, an agent's tool call, or a terminal Claude Code itself launched." Run it from a separate, plain terminal window. Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`. [`actual stats`](/cli/stats) reads both files to report how enforcement went.
 
 ## Rule changes don't show up
 
