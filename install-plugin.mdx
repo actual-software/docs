@@ -186,7 +186,7 @@ Then start a new Codex thread and choose **Trust all and continue**, or trust th
 
 - **Claude Code or Codex** for the checks, rule briefs and overrides. The skill on its own also runs in ChatGPT, Cursor and OpenCode.
 - **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file, and in a session the `adr-draft` and `adr-bootstrap` skills write them with your agent while you're signed out. [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
-- **Actual CLI 0.19.1 or later.** In a repository with rule files, a missing CLI or one older than the plugin needs stops your prompts with what to install or run; see [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks).
+- **Actual CLI 0.19.2 or later**, the first that updates a bun or pnpm install itself. In a repository with rule files, a missing CLI or one older than the plugin needs stops your prompts with what to install or run; see [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks).
 - **Claude Code 2.1.287 or later** for the override dialog, overrides typed in the session and briefing on shell reads. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
 
 To upgrade, run `npm install -g @actualai/actual@latest` or `brew update && brew upgrade actual-software/actual/actual`, matching how you installed it; from 0.19.0 on, `actual self-update` runs it for you after asking (`--yes` skips the question). Check with `actual --version`. [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
