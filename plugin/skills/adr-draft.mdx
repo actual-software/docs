@@ -3,7 +3,7 @@ title: "The adr-draft skill"
 description: "The plugin's adr-draft skill drafts one ADR with you, or a change to one, and creates, updates or deletes it with the Actual CLI once you agree."
 ---
 
-The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual:adr-draft` in Claude Code or `$adr-draft` in Codex. It comes with the plugin, though it needs Actual CLI 0.17.0 or later.
+The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual:adr-draft` in Claude Code or `$adr-draft` in Codex.
 
 ## Calling the skill
 
@@ -31,13 +31,13 @@ What each command does depends on whether you're signed in to Actual AI with `ac
 | `delete` removes both files, and `git restore` brings back a file git tracks while the deletion is uncommitted | `delete` archives the decision, and `actual adr restore <id>` brings it back |
 | No drafts: they live in Actual AI, so sign in first for one | A draft governs once someone publishes it |
 
-Signed in, the agent also checks that your checkout has a connected repository in Actual AI before it drafts. When it has none, because there's no `origin` remote or Actual AI doesn't have that repository connected, the decisions have nowhere in Actual AI to go, so the agent follows the signed-out column: `create`, `update` and `publish` work on the files under `docs/adr/`, as [Write and draft decisions](/guides/write-and-draft-decisions#signed-in-with-no-connected-repository) describes. `delete` still goes to Actual AI there, so the agent leaves removing a file to you. This needs Actual CLI 0.19.0 or later; an older CLI refuses `create` there, and the agent asks which connected repository to use. When your remote matches more than one connected repository, the agent asks which one to use.
+Signed in, the agent also checks that your checkout has a connected repository in Actual AI before it drafts. When it has none, because there's no `origin` remote or Actual AI doesn't have that repository connected, the decisions have nowhere in Actual AI to go, so the agent follows the signed-out column: `create`, `update` and `publish` work on the files under `docs/adr/`, as [Write and draft decisions](/guides/write-and-draft-decisions#signed-in-with-no-connected-repository) describes. `delete` still goes to Actual AI there, so the agent leaves removing a file to you. This needs Actual CLI 0.19.2 or later. When your remote matches more than one connected repository, the agent asks which one to use. If the check can't reach Actual AI, because there's no network or the server answers with an error, the agent reports the error and doesn't switch to the files under `docs/adr/`.
 
 ## The steps
 
 <Steps>
   <Step title="Check the CLI">
-    Your agent runs `actual --version`. When the Actual CLI is missing or older than 0.17.0, it offers to install or upgrade it and doesn't go on until you answer. Without 0.17.0 it can still draft an ADR and show it, but it won't create, change or remove one, because only the CLI writes ADRs in the layout the checks read.
+    Your agent runs `actual --version`. When the Actual CLI is missing or too old, it offers to install or upgrade it and doesn't go on until you answer. If you decline, it can still draft an ADR and show it, but it won't create, change or remove one, because only the CLI writes ADRs in the layout the checks read.
   </Step>
   <Step title="Read the decisions you have">
     `actual whoami` tells it whether you're signed in, which decides where each command acts. `actual adr list` reads the decision files under `docs/adr/` when you're signed out, or the repository's decisions in Actual AI when you're signed in, and `actual adr show` opens the related ones. For a new ADR it also looks in `docs/adr/` itself, since `list` doesn't show files with no ADR header. When a decision you have already covers the request, it names that decision and offers to update it instead.
@@ -46,7 +46,7 @@ Signed in, the agent also checks that your checkout has a connected repository i
     It searches the code for where the decision shows, such as imports, module boundaries, configuration and tests, so each policy states what the code does or what you asked for. When the request holds no architectural or cross-cutting decision, or an ADR already covers it, the agent says so and stops. For a change, you'll see each line that changes, before and after.
   </Step>
   <Step title="Ask you">
-    It shows the draft in full and asks one question. Signed out, that's whether to create it. Signed in, it's whether to create it as accepted (the recommended answer), as a draft, or not at all. For a change it asks whether to apply it, and for a removal whether to delete or keep the ADR. It doesn't write anything before you answer, or when you decline.
+    It shows the draft in full and asks one question. Signed out, that's whether to create it. Signed in, it's whether to create it as accepted (the recommended answer), as a draft, or not at all. For a change it asks whether to apply it, and for a removal whether to delete or keep the ADR, and whether to remove any copy of it under `.claude/rules/` too ([Copies of a removed ADR](#copies-of-a-removed-adr)). It doesn't write anything before you answer, or when you decline.
   </Step>
   <Step title="Create, change or remove">
     It runs `actual adr create`, `update` or `delete` from the repository root with the content you saw. Signed out, it then checks the new or changed file with `actual adr check`. When the check names a likely duplicate among your ADRs, it shows you both and asks whether to keep the new ADR, fold it into the existing one or remove it. Signed in, Actual AI refuses a decision that looks like one the repository already has, and the agent sends it anyway only when you say to keep it after seeing the match.
@@ -55,6 +55,10 @@ Signed in, the agent also checks that your checkout has a connected repository i
     Signed out, it names the decision document and the rule file it wrote, rewrote or removed; both are yours to commit with your change. Signed in, it gives the decision's id and status in Actual AI, and for a draft, how to publish it.
   </Step>
 </Steps>
+
+## Copies of a removed ADR
+
+Claude Code reads every file under `.claude/rules/` into each session, and `actual adr delete` doesn't touch that folder. A copy of the decision can live there: the file `actual adr-bot` wrote for it, named for its id, or a rule written by hand that states the same thing. So when the agent shows you an ADR before removing it, it looks there, names any copy, and asks in the same question whether to remove that too. The question also says when the copy has uncommitted edits, which removing it would lose, or when git doesn't track it, which leaves no way to bring it back. The agent removes a copy only on a yes, with `git rm` when git tracks it, and does the same when you ask it to remove or replace old ADR files by hand.
 
 ## The shape of an ADR
 
@@ -95,7 +99,7 @@ Signed out, the CLI refuses `create --all`, since sending needs a sign-in, and t
 
 ## Requirements
 
-- **Actual CLI 0.17.0 or later**, the first release whose `create`, `update` and `delete` work on `docs/adr/` signed out. From 0.14.0 through 0.16.0 those commands need a sign-in, and a CLI older than 0.14.0 answers `actual adr` with `unrecognized subcommand 'adr'`. Check with `actual --version`, and upgrade the way you installed it, such as `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`; [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
+- **The Actual CLI**, which creates, changes and removes the ADRs. Check with `actual --version`, and upgrade the way you installed it, such as `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`; [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
 - **A sign-in to Actual AI** only for drafts and for decisions kept in Actual AI. `actual login` opens a browser, so you run it yourself, in your terminal or, in Claude Code, by typing `! actual login` at the prompt; see [Sign in](/sign-in).
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).

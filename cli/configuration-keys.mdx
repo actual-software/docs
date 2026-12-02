@@ -32,7 +32,7 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 | `telemetry.enabled` | boolean | `true` | `false` stops every telemetry event, as `ACTUAL_NO_TELEMETRY` does. See [Privacy and telemetry](/resources/privacy-and-telemetry). |
 | `telemetry.otlp_logs_endpoint` | string | `/v1/logs` on `api_url` | The OTLP/HTTP logs URL for ADR, check and session-end events, used as written: HTTPS, or plain HTTP only to `localhost`, `127.0.0.1` or `[::1]`. `ACTUAL_OTLP_LOGS_ENDPOINT` overrides it. |
 | `telemetry.otlp_file` | string | unset | An absolute path to a local file that gets each of those event requests appended, one per line. `ACTUAL_OTLP_FILE` overrides it. |
-| `update_check.enabled` | boolean | `true` | `false` turns off the daily update notice and `actual version --check`, as `ACTUAL_NO_UPDATE_CHECK` does. |
+| `update_check.enabled` | boolean | `true` | `false` turns off the daily update notice, `actual version --check` and automatic updates (CLI 0.19.0 or later), as `ACTUAL_NO_UPDATE_CHECK` does. The supported-version check stays on. See [Update preferences](/install-cli#update-preferences). |
 
 `batch_size`, `concurrency`, `max_turns`, `max_per_framework` and `invocation_timeout_secs` must be at least 1, `max_budget_usd` must be above zero, and `rules_min_score` can't be negative. `config set` refuses a value outside those limits, or one of the wrong type, and leaves the file as it was.
 

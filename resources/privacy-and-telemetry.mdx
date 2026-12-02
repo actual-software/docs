@@ -65,14 +65,16 @@ The file holds every event the CLI queued, sent or held back, in the form it goe
 
 ## What reaches your AI provider
 
-The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `codex-cli` or `cursor-cli` hand prompts to that tool, and `anthropic-api` or `openai-api` post them to the provider's API. None of it passes through Actual's servers, and turning telemetry off doesn't stop it. With the plugin installed, the checks run on every plan and every turn without anyone typing a command.
+The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `codex-cli` or `cursor-cli` hand prompts to that tool on its standard input, so they don't show in your process list, and `anthropic-api` or `openai-api` post them to the provider's API. None of it passes through Actual's servers, and turning telemetry off doesn't stop it. With the plugin installed, the checks run on every plan and every turn without anyone typing a command.
 
 | Command | What the prompt holds |
 |---|---|
 | `plan-check` | The plan's full text, and each judged rule's slug, id, level and statement |
-| `impl-check` | The diff's full text, including the whole of any new file git doesn't ignore, and the same rule fields |
+| `impl-check` | The diff's full text, including the whole of any new file git doesn't ignore, and the same rule fields. Past 160 KiB of diff, the files left out aren't sent; their paths appear only in the report and the notice |
 | `rules select` | The plan, the paths it names, and each candidate rule's slug, title, scope and up to four path patterns, sent only when more rules match than the limit keeps |
 | `adr-bot` | The decisions being tailored, the detected project, your existing `CLAUDE.md`, `AGENTS.md` or Cursor rules file, a file tree of up to 200 names, and key files such as manifests and entry points, each cut at 200 lines and 32 KB in all |
+
+With the plugin installed, the first prompt of a session that says what the task is (20 characters or more) is also sent to your provider once, in a background process, to rank the session's rules against it: the first 4,000 characters of the prompt, and each candidate rule's slug, title, scope and up to four path patterns. The prompt reaches the process on its stdin and is never written to a file; the CLI keeps only rule slugs and their 0 to 9 scores in `~/.actualai/actual/task-ranks/`. `ACTUAL_PROMPT_RANK=off` stops the call. It needs Actual CLI 0.19.0 or later.
 
 `claude-cli` runs the checks with no tools, and the API runners have none. For `adr-bot`, `claude-cli` gives the model Read, Glob and Grep for up to 10 turns. `codex-cli` and `cursor-cli` run as agents in your repository and can read files the prompt left out, and whatever they read goes to their provider. `adr-bot` leaves files such as `.env`, `.npmrc` and private keys out of its prompt, judging by file name only, so a secret inside a file it does send goes with it; `actual adr-bot --no-tailor` sends no prompt at all. Your provider's own policy covers what it does with the prompts.
 
@@ -82,7 +84,7 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 - **`actual adr-bot`** sends Actual each detected project's path, name, languages and frameworks, and what the CLI's built-in analysis found (categories and matched rule ids, without the matched values or files), to match decisions to it. The request carries no source code or repository URLs.
 - **Signed-in `actual adr` commands** send decision requests to Actual's API. These include the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and the path in the repository of each file `actual adr create --all` saves.
 - **Sign-in** requests go to `app.actual.ai` and carry no repository data.
-- **The update check** asks the npm registry for the latest version at most once a day, from a background process, with no account or repository data. `actual version --check` and `actual self-update` make the same request, and `self-update` downloads a newer release, its checksums and its signature from GitHub.
+- **Update checks** ask the npm registry for version tags, with no account or repository data. From CLI 0.19.0, the supported-version check can ask before a command, at most once an hour when its cache needs refreshing, even with update checks turned off. The daily notice, `actual version --check` and `actual self-update` also ask npm. Automatic updates use Homebrew or npm for their installs, or download a signed release from GitHub, and use the agents' own plugin commands to update the plugin. [Updates](/install-cli#updates-by-install-method) covers timing and preferences.
 
 ## What stays on your machine
 
@@ -93,8 +95,9 @@ The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `co
 | `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code |
 | `~/.actualai/actual/enforcement.jsonl` and `enforcement.lock` | The [local enforcement log](/cli/stats), one line per check round that reaches a verdict, and its lock file. Never uploaded. |
 | `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
-| `~/.actualai/actual/update-check.yaml` | The last update check's answer |
-| `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. That run deletes it (CLI newer than 0.18.0). |
+| `~/.actualai/actual/update-check.yaml` | The last update check's answer, including the supported minimum when the registry sets one |
+| `~/.actualai/actual/codex-plugin/` | The installed plugin copy whose hooks Codex runs, from CLI 0.19.0 |
+| `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
 
 An override's reason never goes into a prompt, but later hook rounds in that session repeat it to your agent, so it can reach the provider running the agent.

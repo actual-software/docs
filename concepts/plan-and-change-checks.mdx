@@ -70,8 +70,6 @@ The judge is one model call, through the runner the CLI finds or the one `--runn
 | `conflicting` | The change breaks the rule |
 | `requires_decision` | The change deliberately supersedes the rule and needs a person to decide |
 
-Before CLI 0.15.0, `followed` and `not_applicable` were one verdict, `conforming`.
-
 The check's outcome, the `status` field in `--json`, is one of four:
 
 | Outcome | Meaning | Exit status |
@@ -91,7 +89,7 @@ Inside Claude Code or Codex, the plugin runs the checks in their hook modes, whi
 - **`requires_decision` blocks like a conflict**, until you revise the change or override the rule.
 - **Each rule has a round limit.** A rule that stays unresolved stops blocking after three denied rounds in a session (`--max-rounds`), counted per rule, and separately for plans and changes. A new conflict always starts its own count.
 - **Overrides last the session.** An override clears a rule at both checks for the rest of the session. [Overrides](/guides/overrides) covers how to give one.
-- **Failures fail open.** A missing or crashed CLI, a runner that can't be reached or an unreadable hook input lets the agent continue, with a message instead of a block.
+- **Failures fail open.** A crashed CLI, a runner that can't be reached or an unreadable hook input lets the agent continue, with a message instead of a block. A missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 
 Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`. [Actual stats](/cli/stats) reads both files to report how enforcement went.
 

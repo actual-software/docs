@@ -9,16 +9,33 @@ When `plan-check` or `impl-check` denies, the agent goes back to revise. When th
 
 In Claude Code, a plan that conflicts with a rule is denied before you see the approval dialog, and changes that conflict are denied at the end of the turn. The conflict goes back to the agent with the rule and the reason, and the turn continues until it's fixed.
 
-Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI is missing, outdated or fails, you get a message instead of a block. The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1.
+Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI fails, you get a message instead of a block; a missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)). The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1.
 
 ## The dialog in Claude Code
 
-When a gate denies, Claude Code asks what should happen in its own select dialog:
+When a gate denies, a transcript row names the decision the work breaks and where, and Claude Code asks what should happen in its own select dialog:
 
-- **Revise the plan to conform**, the recommended choice, sends the agent back to fix it.
-- **Override all** overrides every rule that gate is blocking now, never a rule only the other gate is denying.
+```text
+▌ BLOCKED      "API calls go through the shared http client" · src/api/invoices.ts:2
 
-After **Override all**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. If the block is right and you're going ahead anyway, choose **Other** and type `accepted`; anything else you type there is kept as your reason. The override is then recorded, and the plan goes on to its approval, or for a denied change, the turn ends.
+ADR conflict
+Your changes break an architecture decision: "API calls go through the shared http client".
+  ✗ MUST NOT: Code under src/ calls fetch() directly. (R-961C2B52-001)  src/api/invoices.ts:2
+    Why: Direct fetch bypasses the shared client and its retries.
+docs/adr/0042-shared-http-client.md
+What should happen?
+1. Fix it: Claude changes the code to follow your ADRs (Recommended)
+2. Keep my changes: record an exception for this session
+```
+
+The question names each decision by its title and each rule with its level and where the check found it. When the check supplied an explanation, a one-line **Why** shows it; older sessions or checks that supplied no explanation omit it. The check asks the judge to explain the underlying choice and consequence using only evidence in the checked material. Each decision shown has a link when its location is known: signed in to a connected repository, its page in Actual AI at `app.actual.ai` (or the app you signed in to); signed out or local-only, its matching file under `docs/adr/`, if present. The same explanation and links reach your coding agent. For a plan the choices read **Fix it: Claude revises the plan to follow your ADRs** and **Keep my plan**.
+
+- **Fix it**, the recommended choice, sends the agent back to follow the decision.
+- **Keep my changes** (or **Keep my plan**) records an exception for every rule that gate is blocking now, never a rule only the other gate is denying.
+
+After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something.** and type `accepted`; anything else you type there is kept as your reason. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
+
+A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn the round limit let through adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
 
 Anything you type under **Other** in the first question goes to the agent as your answer. If you dismiss either question, nothing is overridden and the agent relays the denial.
 
@@ -37,7 +54,7 @@ Type the command as a message at any time, which is also how to override some of
 - The first word after the target is read as the code, when it's one of the five below. The code and the reason are both optional.
 - Use the full name. Claude Code registers plugin commands only under the plugin's prefix, so a bare `/override` comes back as an unknown command.
 
-Like the dialog, the command needs the plugin's mod. In-session overrides need Actual CLI 0.13.0 or later, and 0.14.0 or later to record the code. [Slash command](/plugin/slash-command) is the reference.
+Like the dialog, the command needs the plugin's mod. [Slash command](/plugin/slash-command) is the reference.
 
 ## Reason codes
 
@@ -49,7 +66,7 @@ Like the dialog, the command needs the plugin's mod. In-session overrides need A
 | `adr-outdated` | The decision is out of date |
 | `accepted` | The block is right, and you're going ahead anyway |
 
-A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. For an `other` override from a signed-in run, it also sends the typed reason, with anything that looks like a secret replaced by `[redacted]` and cut to 280 characters, and Actual AI shows it only to your organization's admins. Words you type after one of the five codes stay on your machine. Your reason does come back to the agent, though: later checks in the session repeat it in what they return, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
+A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. For an `other` override from a signed-in run, it also sends the typed reason, with anything that looks like a secret replaced by `[redacted]` and cut to 280 characters, and Actual AI shows it only to your organization's admins. Words you type after one of the five codes stay on your machine. Your reason does come back to the agent, though: an exception recorded from a terminal is repeated once, with its reason, in the next turn's check, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
 
 ## Override from a terminal
 
@@ -63,7 +80,7 @@ actual check-override --session <session-id> --rule <doc-slug>::<rule-id> --reas
 | --- | --- |
 | `--session <SESSION_ID>` | The session to override, as the deny message names it |
 | `--rule <DOC_SLUG::RULE_ID>` | A rule to override, as the deny message prints it. Repeatable |
-| `--reason-code <CODE>` | One of the five codes. Actual CLI 0.14.0 or later |
+| `--reason-code <CODE>` | One of the five codes |
 | `--reason <TEXT>` | Why. Without `--reason-code`, it's recorded as `other` |
 | `--repo <PATH>`, `--rules-dir <PATH>` | The governed context the denial came from. Run the command from that repository and the defaults match; a monorepo subproject that set `ACTUAL_RULES_DIR` needs the same directory here |
 
@@ -87,4 +104,4 @@ Codex has no plugin commands, so there's no `/actual:override`. When a check sto
 
 ## Integrations
 
-Tools that record overrides through the plugin's hook contract can read it on GitHub: [the check-override hook contract](https://github.com/actual-software/actual-cli/blob/main/docs/CHECK_OVERRIDE_HOOK.md).
+Tools that record overrides through the plugin's hook contract can read it on GitHub: [the check-override hook contract](https://github.com/actual-software/actual-cli/blob/v0.19.1/docs/CHECK_OVERRIDE_HOOK.md).
