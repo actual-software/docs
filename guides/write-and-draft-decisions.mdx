@@ -199,10 +199,16 @@ With `--policy`, prefix a policy's id and `=` to keep it, write a new policy wit
 
 ## Signed in with no connected repository
 
-Signed in, a checkout whose `origin` remote is missing, or names a repository Actual AI doesn't have connected, has nowhere in Actual AI to keep its decisions. There, `actual adr create` with no `--repo` writes the decision file and its rule file as it does signed out, and `actual adr publish <id>` and `actual adr update <id>` work on the file under `docs/adr/` that carries the id. A draft `actual adr normalize` wrote can be published this way before the repository is connected. Each command prints one line on standard error saying the decisions stay in `docs/adr/`:
+Signed in, a checkout whose `origin` remote is missing, or names a repository Actual AI doesn't have connected, has nowhere in Actual AI to keep its decisions. There, `actual adr create` with no `--repo` writes the decision file and its rule file as it does signed out, and `actual adr show <id>`, `update <id>`, `publish <id>` and `delete <id>` work on the file under `docs/adr/` that carries the id. A draft `actual adr normalize` wrote can be read, published or deleted this way before the repository is connected. `delete` removes the file and its rule file, as it does signed out, and changes nothing in Actual AI. `actual adr normalize --push` with no `--repo` writes the files, skips the push and exits 0. Each command prints one line on standard error saying why:
 
 ```text
 adr No connected repository in Actual AI for this checkout: this directory has no origin remote. `actual adr publish` works on the files under docs/adr/, as it does signed out, and decisions stay there; connect the repository in Actual AI to save them there.
+```
+
+For `normalize --push` it reads:
+
+```text
+adr No connected repository in Actual AI for this checkout: this directory has no origin remote. `actual adr normalize --push` writes the files under docs/adr/ and skips the push; connect the repository in Actual AI or pass `--repo` to save them there.
 ```
 
 An id no file under `docs/adr/` carries still goes to Actual AI, and so does every command run with `--repo`. `create --file`, `create --all`, `--status draft` and `--allow-duplicate` need a connected repository, so they exit 2 there and say what to do instead. A remote that matches more than one connected repository is left to you: `create` exits 2 and asks for `--repo`. Once the repository is connected, `actual adr create --all` sends the files, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
