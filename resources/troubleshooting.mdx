@@ -80,6 +80,7 @@ Signed in, the CLI or your agent says one of these, and the rule files come from
 | ``An admin removed this repository from <org>. Run `actual repo add` to add it again.`` | An admin removed the repository, so no one's CLI adds it again on its own | Run `actual repo add` to add it back as a new repository, if your team wants it there |
 | ``<owner>/<name> is already in <org> on another host. Run `actual repo add` for details.`` | Your organization has a repository with the same owner and name on another host | Run `actual repo add` in a terminal to see which repository and who to ask |
 | ``Actual AI refused this sign-in. Run `actual login` to sign in again.`` | Actual AI no longer accepts your sign-in | Run `actual login` |
+| ``Your role in <org> can't add repositories. Ask an admin to run `actual repo add` here, or to give you a role that can edit decisions.`` | Your role in the organization can't edit decisions, so it can't add repositories | Ask an admin to run `actual repo add` in the checkout, or to change your role |
 | ``You're not a member of <org> anymore. Run `actual login` to sign in to an organization you belong to.`` | You were removed from the organization you signed in to | Run `actual login` and pick an organization you belong to |
 
 "Your Actual AI doesn't support adding repositories from the CLI yet." means your Actual AI is older than the CLI and can't add repositories from it yet; until it's updated, the rule files keep coming from `docs/adr/`.
@@ -87,7 +88,7 @@ Signed in, the CLI or your agent says one of these, and the rule files come from
 `actual repo show` says which repository a checkout uses, and why:
 
 - **"Using acme/api's decisions for this checkout."** The checkout is a fork, or has a moved remote, and uses the original's decisions. To give it its own, run `actual repo add --separate`.
-- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remotes match neither. Pick one with `actual repo link <owner/name>`.
+- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remotes match neither. Pick one with `actual repo link <owner/name>`, or give the checkout its own with `actual repo add --separate`. Until then `actual repo add` and `actual adr create` exit 2, while `actual repo show` and `actual adr refresh` exit 0.
 - **A notice about `.actual/repo.json`.** The file doesn't name one of your organization's repositories, or names one with a different history, so the CLI ignored it and found the repository another way. Run `actual repo link` to rewrite it.
 
 To undo an add, an admin removes the repository in **Settings → Repositories** in Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team) covers each case.
