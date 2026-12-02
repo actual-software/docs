@@ -1,6 +1,6 @@
 {
  "tool": "ui_shots.py",
- "made_at": "2026-12-02T00:42:49+00:00",
+ "made_at": "2026-12-02T00:56:21+00:00",
  "shots": [
   {
    "name": "privacy",
@@ -12,7 +12,7 @@
     1440,
     900
    ],
-   "page_height": 7252,
+   "page_height": 7280,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -28,7 +28,7 @@
     1440,
     900
    ],
-   "page_height": 7252,
+   "page_height": 7280,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -44,7 +44,7 @@
     1440,
     900
    ],
-   "page_height": 7252,
+   "page_height": 7280,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -60,7 +60,7 @@
     390,
     844
    ],
-   "page_height": 12154,
+   "page_height": 12210,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -76,7 +76,7 @@
     390,
     844
    ],
-   "page_height": 12154,
+   "page_height": 12210,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],
@@ -92,7 +92,7 @@
     390,
     844
    ],
-   "page_height": 12154,
+   "page_height": 12210,
    "sideways_px": 0,
    "ok": true,
    "console_errors": [],

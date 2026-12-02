@@ -1,6 +1,6 @@
 {
  "tool": "ui_shots.py states",
- "made_at": "2026-12-02T00:43:12+00:00",
+ "made_at": "2026-12-02T00:56:54+00:00",
  "sweep": {
   "screens": {
    "privacy": {
@@ -52,28 +52,28 @@
    }
   },
   "timings": {
-   "seconds": 22.1,
+   "seconds": 32.5,
    "frames": {
-    "phone light": 10.0,
-    "desktop light": 15.5
+    "phone light": 16.7,
+    "desktop light": 26.1
    },
    "steps": {
     "phone light": {
-     "load": 7.1,
-     "forced": 0.2,
-     "pictures": 0.6,
-     "openers": 2.0,
+     "load": 12.1,
+     "forced": 0.4,
+     "pictures": 1.0,
+     "openers": 3.9,
      "presses": 0.0,
-     "extremes": 4.5
+     "extremes": 7.6
     },
     "desktop light": {
-     "load": 10.1,
-     "forced": 0.7,
-     "pictures": 0.8,
-     "openers": 2.9,
-     "presses": 6.4,
+     "load": 16.5,
+     "forced": 1.6,
+     "pictures": 2.2,
+     "openers": 4.7,
+     "presses": 11.6,
      "extremes": 0.0,
-     "kept": 1.8
+     "kept": 2.1
     }
    }
   },
