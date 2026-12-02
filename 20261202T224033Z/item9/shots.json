@@ -1,0 +1,417 @@
+{
+ "tool": "manual probes (Playwright on the ui_shots browser kit): item-9 targets and contrast at 390 x 844, light and dark; the On this page scroll area at rest, under a real pointer hover and under keyboard focus at 1440 x 900",
+ "made_at": "2026-12-02T22:40:28Z",
+ "shots": [
+  {
+   "name": "toc-scroll-area",
+   "state": "rest",
+   "file": "toc--rest.png",
+   "size": "desktop",
+   "scheme": "light",
+   "viewport": [
+    1440,
+    900
+   ],
+   "ok": true
+  },
+  {
+   "name": "toc-scroll-area",
+   "state": "pointer-hover",
+   "file": "toc--pointer-hover.png",
+   "size": "desktop",
+   "scheme": "light",
+   "viewport": [
+    1440,
+    900
+   ],
+   "ok": true
+  },
+  {
+   "name": "toc-scroll-area",
+   "state": "keyboard-focus",
+   "file": "toc--keyboard-focus.png",
+   "size": "desktop",
+   "scheme": "light",
+   "viewport": [
+    1440,
+    900
+   ],
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "toc_scroll_area": {
+  "selector": "#table-of-contents > div:nth-of-type(1)",
+  "scroll_height": 808,
+  "client_height": 748,
+  "tab_index": 0,
+  "scrollbar_opacity": {
+   "rest": "0",
+   "pointer_hover": "1 (data-hovering set by Mintlify's script)",
+   "keyboard_focus": "1"
+  },
+  "focus_outline": "auto 1px rgb(4, 120, 87)"
+ },
+ "item9": {
+  "viewport": [
+   390,
+   844
+  ],
+  "pages": [
+   {
+    "page": "adr",
+    "scheme": "light",
+    "dark": false,
+    "pageBg": "rgba(0, 0, 0, 0)",
+    "nodes": 626,
+    "hiddenTextNodes": 0,
+    "targets": [
+     {
+      "kind": "heading anchor link",
+      "count": 5,
+      "minW": 40,
+      "minH": 28,
+      "sample": "Navigate to header: Discovery states",
+      "opacityAtRest": "0"
+     },
+     {
+      "kind": "link in a table cell",
+      "count": 1,
+      "minW": 178,
+      "minH": 38,
+      "sample": "ignore marker",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "code block button: Copy the contents from the code block",
+      "count": 1,
+      "minW": 26,
+      "minH": 26,
+      "sample": "Copy the contents from the code block",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "div",
+      "count": 1,
+      "minW": 348,
+      "minH": 52,
+      "sample": "<!-- actual:ignore -->",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "prose link",
+      "count": 2,
+      "minW": 200,
+      "minH": 21,
+      "sample": "Keep the rule files in step",
+      "opacityAtRest": "1"
+     }
+    ],
+    "contrast": [
+     {
+      "kind": "heading",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#ffffff",
+      "ratio": 17.75,
+      "count": 3,
+      "minFontPx": 20,
+      "sample": "Discovery states"
+     },
+     {
+      "kind": "inline code",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#f6f8f7",
+      "ratio": 16.64,
+      "count": 131,
+      "minFontPx": 12,
+      "sample": "actual adr discover"
+     },
+     {
+      "kind": "text",
+      "fg": "#3e4241",
+      "fgCss": "rgb(62, 66, 65)",
+      "bg": "#ffffff",
+      "ratio": 10.19,
+      "count": 129,
+      "minFontPx": 14,
+      "sample": "gives one of these states to each Markdo"
+     },
+     {
+      "kind": "table header",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#ffffff",
+      "ratio": 17.75,
+      "count": 6,
+      "minFontPx": 14,
+      "sample": "State"
+     },
+     {
+      "kind": "link",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#ffffff",
+      "ratio": 17.75,
+      "count": 3,
+      "minFontPx": 14,
+      "sample": "ignore marker"
+     },
+     {
+      "kind": "code block",
+      "fg": "#6e7781",
+      "fgCss": "rgb(110, 119, 129)",
+      "bg": "#ffffff",
+      "ratio": 4.55,
+      "count": 1,
+      "minFontPx": 14,
+      "sample": "<!-- actual:ignore -->"
+     },
+     {
+      "kind": "heading",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#f6f8f7",
+      "ratio": 16.64,
+      "count": 2,
+      "minFontPx": 18,
+      "sample": "actual adr refresh --json"
+     }
+    ]
+   },
+   {
+    "page": "troubleshooting",
+    "scheme": "light",
+    "dark": false,
+    "pageBg": "rgba(0, 0, 0, 0)",
+    "nodes": 14,
+    "hiddenTextNodes": 0,
+    "targets": [
+     {
+      "kind": "prose link",
+      "count": 1,
+      "minW": 112,
+      "minH": 21,
+      "sample": "actual stats",
+      "opacityAtRest": "1"
+     }
+    ],
+    "contrast": [
+     {
+      "kind": "inline code",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#f6f8f7",
+      "ratio": 16.64,
+      "count": 3,
+      "minFontPx": 14,
+      "sample": "actual check-override"
+     },
+     {
+      "kind": "text",
+      "fg": "#3e4241",
+      "fgCss": "rgb(62, 66, 65)",
+      "bg": "#ffffff",
+      "ratio": 10.19,
+      "count": 4,
+      "minFontPx": 16,
+      "sample": "in a terminal refuses to run inside an a"
+     },
+     {
+      "kind": "link (code)",
+      "fg": "#101828",
+      "fgCss": "oklch(0.21 0.034 264.665)",
+      "bg": "#f6f8f7",
+      "ratio": 16.64,
+      "count": 1,
+      "minFontPx": 14,
+      "sample": "actual stats"
+     }
+    ]
+   },
+   {
+    "page": "adr",
+    "scheme": "dark",
+    "dark": true,
+    "pageBg": "rgba(0, 0, 0, 0)",
+    "nodes": 626,
+    "hiddenTextNodes": 0,
+    "targets": [
+     {
+      "kind": "heading anchor link",
+      "count": 5,
+      "minW": 40,
+      "minH": 28,
+      "sample": "Navigate to header: Discovery states",
+      "opacityAtRest": "0"
+     },
+     {
+      "kind": "link in a table cell",
+      "count": 1,
+      "minW": 178,
+      "minH": 38,
+      "sample": "ignore marker",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "code block button: Copy the contents from the code block",
+      "count": 1,
+      "minW": 26,
+      "minH": 26,
+      "sample": "Copy the contents from the code block",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "div",
+      "count": 1,
+      "minW": 348,
+      "minH": 52,
+      "sample": "<!-- actual:ignore -->",
+      "opacityAtRest": "1"
+     },
+     {
+      "kind": "prose link",
+      "count": 2,
+      "minW": 200,
+      "minH": 21,
+      "sample": "Keep the rule files in step",
+      "opacityAtRest": "1"
+     }
+    ],
+    "contrast": [
+     {
+      "kind": "heading",
+      "fg": "#ffffff",
+      "fgCss": "rgb(255, 255, 255)",
+      "bg": "#090d0e",
+      "ratio": 19.53,
+      "count": 2,
+      "minFontPx": 24,
+      "sample": "Discovery states"
+     },
+     {
+      "kind": "inline code",
+      "fg": "#dee2e1",
+      "fgCss": "rgb(222, 226, 225)",
+      "bg": "#15191a",
+      "ratio": 13.55,
+      "count": 131,
+      "minFontPx": 12,
+      "sample": "actual adr discover"
+     },
+     {
+      "kind": "text",
+      "fg": "#9ea2a1",
+      "fgCss": "rgb(158, 162, 161)",
+      "bg": "#090d0e",
+      "ratio": 7.57,
+      "count": 129,
+      "minFontPx": 14,
+      "sample": "gives one of these states to each Markdo"
+     },
+     {
+      "kind": "table header",
+      "fg": "#ffffff",
+      "fgCss": "rgb(255, 255, 255)",
+      "bg": "#090d0e",
+      "ratio": 19.53,
+      "count": 6,
+      "minFontPx": 14,
+      "sample": "State"
+     },
+     {
+      "kind": "link",
+      "fg": "#f2f6f5",
+      "fgCss": "rgb(242, 246, 245)",
+      "bg": "#090d0e",
+      "ratio": 17.92,
+      "count": 3,
+      "minFontPx": 14,
+      "sample": "ignore marker"
+     },
+     {
+      "kind": "heading",
+      "fg": "#f2f6f5",
+      "fgCss": "rgb(242, 246, 245)",
+      "bg": "#090d0e",
+      "ratio": 17.92,
+      "count": 1,
+      "minFontPx": 20,
+      "sample": "The ignore marker"
+     },
+     {
+      "kind": "code block",
+      "fg": "#6a9955",
+      "fgCss": "rgb(106, 153, 85)",
+      "bg": "#0b0c0e",
+      "ratio": 5.87,
+      "count": 1,
+      "minFontPx": 14,
+      "sample": "<!-- actual:ignore -->"
+     },
+     {
+      "kind": "heading",
+      "fg": "#dee2e1",
+      "fgCss": "rgb(222, 226, 225)",
+      "bg": "#15191a",
+      "ratio": 13.55,
+      "count": 2,
+      "minFontPx": 18,
+      "sample": "actual adr refresh --json"
+     }
+    ]
+   },
+   {
+    "page": "troubleshooting",
+    "scheme": "dark",
+    "dark": true,
+    "pageBg": "rgba(0, 0, 0, 0)",
+    "nodes": 14,
+    "hiddenTextNodes": 0,
+    "targets": [
+     {
+      "kind": "prose link",
+      "count": 1,
+      "minW": 112,
+      "minH": 21,
+      "sample": "actual stats",
+      "opacityAtRest": "1"
+     }
+    ],
+    "contrast": [
+     {
+      "kind": "inline code",
+      "fg": "#dee2e1",
+      "fgCss": "rgb(222, 226, 225)",
+      "bg": "#15191a",
+      "ratio": 13.55,
+      "count": 3,
+      "minFontPx": 14,
+      "sample": "actual check-override"
+     },
+     {
+      "kind": "text",
+      "fg": "#9ea2a1",
+      "fgCss": "rgb(158, 162, 161)",
+      "bg": "#090d0e",
+      "ratio": 7.57,
+      "count": 4,
+      "minFontPx": 16,
+      "sample": "in a terminal refuses to run inside an a"
+     },
+     {
+      "kind": "link (code)",
+      "fg": "#dee2e1",
+      "fgCss": "rgb(222, 226, 225)",
+      "bg": "#15191a",
+      "ratio": 13.55,
+      "count": 1,
+      "minFontPx": 14,
+      "sample": "actual stats"
+     }
+    ]
+   }
+  ]
+ }
+}

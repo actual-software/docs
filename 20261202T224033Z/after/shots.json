@@ -1,0 +1,166 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-02T22:38:25+00:00",
+ "shots": [
+  {
+   "name": "adr-hand-written",
+   "target": "http://127.0.0.1:3417/cli/adr#discovery-states",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-hand-written--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 16360,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-ignore-marker",
+   "target": "http://127.0.0.1:3417/cli/adr#the-ignore-marker",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-ignore-marker--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 16360,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-refresh-json",
+   "target": "http://127.0.0.1:3417/cli/adr#actual-adr-refresh-json",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-refresh-json--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 16360,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-create-all-json",
+   "target": "http://127.0.0.1:3417/cli/adr#actual-adr-create-all-json",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-create-all-json--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 16360,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3417/resources/troubleshooting#a-rule-keeps-blocking",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "troubleshooting--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5987,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-hand-written",
+   "target": "http://127.0.0.1:3417/cli/adr#discovery-states",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "adr-hand-written--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 24318,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-ignore-marker",
+   "target": "http://127.0.0.1:3417/cli/adr#the-ignore-marker",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "adr-ignore-marker--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 24318,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-refresh-json",
+   "target": "http://127.0.0.1:3417/cli/adr#actual-adr-refresh-json",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "adr-refresh-json--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 24318,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-create-all-json",
+   "target": "http://127.0.0.1:3417/cli/adr#actual-adr-create-all-json",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "adr-create-all-json--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 24318,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3417/resources/troubleshooting#a-rule-keeps-blocking",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "troubleshooting--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 9473,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}

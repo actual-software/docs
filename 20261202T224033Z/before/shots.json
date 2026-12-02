@@ -1,0 +1,70 @@
+{
+ "tool": "ui_shots.py",
+ "made_at": "2026-12-02T22:30:31+00:00",
+ "shots": [
+  {
+   "name": "adr-hand-written",
+   "target": "http://127.0.0.1:3418/cli/adr#repository-wide-scope-with-exclusions",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "adr-hand-written--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 12419,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3418/resources/troubleshooting#a-rule-keeps-blocking",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "troubleshooting--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 5931,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "adr-hand-written",
+   "target": "http://127.0.0.1:3418/cli/adr#repository-wide-scope-with-exclusions",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "adr-hand-written--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 17621,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "troubleshooting",
+   "target": "http://127.0.0.1:3418/resources/troubleshooting#a-rule-keeps-blocking",
+   "size": "390x1400",
+   "scheme": "light",
+   "file": "troubleshooting--390x1400--light.png",
+   "viewport": [
+    390,
+    1400
+   ],
+   "page_height": 9333,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ]
+}
