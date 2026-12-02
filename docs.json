@@ -126,6 +126,7 @@
           {
             "group": "Other commands",
             "pages": [
+              "cli/repo",
               "cli/plugin"
             ]
           },
