@@ -33,6 +33,8 @@ Your agent first reads the decisions the repository has with `actual adr list`: 
 
 A file under `docs/adr/` with no ADR header records a decision in another format, and so does an ADR in another ADR tool's folder. The agent offers to convert such a file, as [ADRs in another format](#adrs-in-another-format) describes, and doesn't draft its decision again, which would leave two copies of one decision. The one exception is a foundation set you choose to draft from many generated files. A file under `docs/adr/drafts/` isn't converted, so the agent drafts an ADR from it and names the file it came from, and you decide whether the old file stays.
 
+A [review file](#your-picks) an earlier run left unfinished in `docs/adr/drafts/` belongs to the skill, so the agent drafts nothing from it or from the drafts it lists. Before step 1, it asks once whether to finish that review, creating the drafts you kept, or to remove it with the files it lists. If you'd rather come back to it later, those files stay as they are.
+
 Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
 
 ## ADRs in another format
@@ -106,7 +108,11 @@ The agent lists every draft in one line, numbered in ranked order: its title, ho
 
 Signed in, the same question call asks for their status. Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead. For a large set, accepting all as drafts lets you review and publish them on the decisions page in Actual AI instead of in the terminal.
 
-Past about 15 drafts, the agent groups them by the area of code or the topic they govern, about ten groups at most, and asks first whether to accept all, decide group by group or review them in a file. Group by group, you accept, skip or review each group, so 100 drafts come to about ten answers. For 100 or more, or whenever you'd rather choose in your editor, it writes each draft under `docs/adr/drafts/` with a `docs/adr/drafts/REVIEW.md` table you mark with a `keep` column, creates the ones you keep when you say you're done, and then removes the files it wrote.
+Past about 15 drafts, the agent groups them by the area of code or the topic they govern, about ten groups at most, and asks first whether to accept all, decide group by group or review them in a file. Group by group, you accept, skip or review each group, so 100 drafts come to about ten answers.
+
+For 100 or more, or whenever you'd rather choose in your editor, it offers a review file instead. It writes the review file, `REVIEW.md` in `docs/adr/drafts/`, with a row for each draft and a `keep` column set to `yes`. Then it writes one file per draft, numbered in ranked order, such as `03-services-use-the-repository-layer.md`. It never overwrites a file there: when a name is taken, it uses the next free one, with `-2` or `-3` before `.md`, so the review file may be `REVIEW-2.md`. Each file it writes starts with the line `<!-- actual:ignore -->`, so `actual adr discover` lists it as ignored and `actual adr normalize` leaves it alone. No draft is converted or governs before you pick it.
+
+You set `keep` to `no` for a draft to skip, can edit any draft below its first line, and tell your agent when you're done. It creates the drafts you kept, with your edits and without that first line, then deletes the review file and the drafts it lists, kept or skipped, unless you ask to keep the skipped ones. Nothing else in `docs/adr/drafts/` is removed, even a file whose name matches a draft's. Because the review file also has the line `<!-- adr-bootstrap review -->`, a later run that finds one left unfinished offers to finish or remove it, as [Decisions you already have](#decisions-you-already-have) describes.
 
 Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
 
