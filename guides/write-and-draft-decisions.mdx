@@ -3,7 +3,7 @@ title: Write and draft decisions
 description: Write a decision and its rule file into your repository, or save it to Actual AI and publish it when it's ready.
 ---
 
-A decision governs your agent once its rule file sits under `.actual/rules/`. `actual adr create` puts it there, and your sign-in decides how. Signed out, it writes the decision and its rule file into your repository. Signed in with `actual login`, it saves the decision to Actual AI, where you can keep it as a draft and publish it when it's ready, and Actual AI's sync pull request writes the same files. `list`, `show`, `update`, `publish` and `delete` split the same way: signed out they work on the decision files under `docs/adr/`, and signed in on your organization's decisions in Actual AI.
+A decision governs your agent once its rule file sits under `.actual/rules/`. `actual adr create` puts it there, and your sign-in decides how. Signed out, it writes the decision and its rule file into your repository. Signed in with `actual login`, it saves the decision to Actual AI, where you can keep it as a draft and publish it when it's ready, and `actual adr refresh` writes its rule file into every teammate's checkout. `list`, `show`, `update`, `publish` and `delete` split the same way: signed out they work on the decision files under `docs/adr/`, and signed in on your organization's decisions in Actual AI.
 
 ## Write a decision into the repository
 
@@ -72,7 +72,7 @@ actual adr check docs/adr/<file>.md    # only these files
 actual adr check --no-cloud            # compare only with the files in this repository
 ```
 
-Signed in, it also compares the files with your decisions in Actual AI: the connected repository's decisions, or the whole organization's when your checkout names no connected repository. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
+Signed in, it also compares the files with your decisions in Actual AI: the checkout's repository's decisions, or the whole organization's when the checkout's repository isn't in Actual AI. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
 
 ## Change decision files in the repository
 
@@ -110,15 +110,15 @@ actual adr refresh --json --timeout-ms 800
 Signed out, each `actual adr` command that changes a decision file already does this for that decision. The refresh catches up on the rest, such as a decision file you edited, added or deleted by hand, or a decision that changed in Actual AI.
 
 - **Signed out**, each accepted decision file under `docs/adr/` gets a rule file, and a file you delete, or whose status stops being accepted, takes its rule file with it. A file that can't be read, such as one with a merge conflict in its header, keeps its rule file until it reads again.
-- **Signed in**, each active decision of the connected repository your checkout's `origin` remote names gets a rule file, written from Actual AI. A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the connected repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
+- **Signed in**, each active decision of the checkout's repository in Actual AI gets a rule file, written from Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) says how the CLI finds that repository. When your organization doesn't have it yet and the checkout has decisions, the refresh adds it first and sends the decision files Actual AI doesn't have in the background; when it can't add it, or `CI` is set, the refresh works from `docs/adr/` as it does signed out and says `This repository isn't in Actual AI yet. Run \`actual repo add\` to share its decisions with your team.` A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the checkout's repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
 
-A rule file is rewritten only when its decision changed after the file was written, so a file from Actual AI's sync pull request stays as it is until its decision next changes. That pull request writes the same folder, so commit or delete the refresh's copies before you pull a sync merge.
+A rule file is rewritten only when its decision changed after the file was written, so a file from Actual AI's sync pull request stays as it is until its decision next changes. For a repository connected through GitHub, that pull request writes the same folder, so commit or delete the refresh's copies before you pull a sync merge.
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
 - The files under `docs/adr/` it can't give a rule file, with the reasons. Run in a terminal, it also gives their count every time, with `actual adr normalize --all --dry-run` to see how they'd convert. A file needs a version 2 ADR header naming its id, and has to pass `actual adr check`, as `create` writes it. For an ADR written elsewhere, the actual skill runs `actual adr normalize` with you; see [The actual skill](/plugin/skills/actual). The refresh counts the files `actual adr-bot` wrote apart from the rest and doesn't list them, since `actual adr normalize --all` leaves them alone: it names `actual adr normalize --all --legacy --dry-run` for them, and `--json` marks each one with `"legacy": true`.
 - Signed in, after a read of every decision, the files `actual adr create --all` would send, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
-- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap). When files under `docs/adr/` aren't normalized, it points to `actual adr normalize --all` instead, so your existing ADRs are converted rather than drafted again, and `--json` reports `recommendation` as `normalize`. When `actual adr-bot` wrote some of those files, it adds `--legacy` to that command. Signed in with no connected repository (no `origin` remote, or one Actual AI doesn't know), there are no decisions in Actual AI to read, so it judges from the files under `docs/adr/` instead: when some aren't normalized and none governs, it recommends `actual adr normalize --all` there too, says why no connected repository was found, and leaves out `--push`, which needs one.
+- When none of the decisions it read governs, a pointer to the plugin's adr-bootstrap skill, which drafts a repository's first ADRs; see [The adr-bootstrap skill](/plugin/skills/adr-bootstrap). When files under `docs/adr/` aren't normalized, it points to `actual adr normalize --all` instead, so your existing ADRs are converted rather than drafted again, and `--json` reports `recommendation` as `normalize`. When `actual adr-bot` wrote some of those files, it adds `--legacy` to that command. Signed in, in a checkout whose repository isn't in Actual AI, there are no decisions in Actual AI to read, so it judges from the files under `docs/adr/` instead: when some aren't normalized and none governs, it recommends `actual adr normalize --all` there too, and leaves out `--push`, which needs a repository in Actual AI.
 
 It always exits 0, and `--json` reports the rule files it wrote, rewrote and removed, with a `message` when a person should hear about something. `rules brief`, `plan-check` and `impl-check` never refresh by themselves, so a check you run judges the rule files as they are.
 
@@ -131,7 +131,7 @@ actual adr create --file docs/adr/<file>.md
 actual adr create "Use Postgres for storage" --policy "MUST: Services store relational data in Postgres."
 ```
 
-`create` works on the connected repository your checkout's `origin` remote names; `--repo` picks another by its name, `owner/name` or id. With no connected repository, it writes into `docs/adr/` instead, as [Signed in with no connected repository](#signed-in-with-no-connected-repository) describes. It runs these steps in order and stops at the first that fails:
+`create` works on the checkout's repository in Actual AI, which the CLI finds as [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes; `--repo` picks another by its name, `owner/name` or id. When your organization doesn't have the checkout's repository yet, `create` adds it first, prints the "Added…" line with how to undo it, and sends the decision files Actual AI doesn't have yet. While `CI` is set, or when adding fails, it writes into `docs/adr/` instead, as [When the repository isn't in Actual AI](#when-the-repository-is-outside-actual-ai) describes. It runs these steps in order and stops at the first that fails:
 
 <Steps>
   <Step title="Read the decision">
@@ -148,11 +148,11 @@ actual adr create "Use Postgres for storage" --policy "MUST: Services store rela
   </Step>
 </Steps>
 
-`--status` picks accepted or draft, as [Accepted or draft](#accepted-or-draft) describes. An accepted decision reaches `.actual/rules/` through Actual AI's sync pull request, or at once with `actual adr refresh`. `--deciders` is refused signed in: a decision saved from flags has no Deciders line, and a file keeps its own.
+`--status` picks accepted or draft, as [Accepted or draft](#accepted-or-draft) describes. An accepted decision reaches `.actual/rules/` with the next `actual adr refresh`, which the plugin's hooks run, and, for a repository connected through GitHub, through Actual AI's sync pull request. `--deciders` is refused signed in: a decision saved from flags has no Deciders line, and a file keeps its own.
 
 ## Send every decision file to Actual AI
 
-Signed in, `actual adr create --all` sends every decision file under `docs/adr/` that Actual AI doesn't have yet. It's how you send the files a repository already holds when you first sign in, such as ones a signed-out `create` wrote, and any added later. Nothing sends them on its own: signed in, `actual adr refresh` lists the files `create --all` would send whenever that list changes, and you run the command.
+Signed in, `actual adr create --all` sends every decision file under `docs/adr/` that Actual AI doesn't have yet. When the CLI adds a repository to your organization, it sends them once, the same way. After that, nothing sends them on its own: signed in, `actual adr refresh` lists the files `create --all` would send whenever that list changes, and you run the command.
 
 ```bash
 actual adr create --all
@@ -183,7 +183,7 @@ Signed in, these commands act on your organization's decisions in Actual AI and 
 
 From CLI 0.19.0, `publish` also handles a draft Actual AI grouped from several policies, using the decision id or any policy row id in the group. It sends the group's accept request and reads the decision back, exiting 3 unless it is active.
 
-A change reaches the repository's rule files through Actual AI's sync pull request, or at once with `actual adr refresh`.
+A change reaches the repository's rule files with the next `actual adr refresh`, and, for a repository connected through GitHub, through Actual AI's sync pull request.
 
 To change a decision's policies, read their ids with `show`, then give `update` the whole list you want:
 
@@ -197,15 +197,11 @@ actual adr update <id> --scope 'services/**' --scope '!services/legacy/**'
 
 With `--policy`, prefix a policy's id and `=` to keep it, write a new policy with no id, and leave a policy out to remove it. `--level` changes one policy's level and can't be combined with `--policy`. `--context` replaces the whole context, and `--clear-scope` applies the decision to its whole repository again. Editing the policy list can give the policies new ids, so take the ids for your next edit from the output `update` prints or from `actual adr show`.
 
-## Signed in with no connected repository
+## When the repository is outside Actual AI
 
-Signed in, a checkout whose `origin` remote is missing, or names a repository Actual AI doesn't have connected, has nowhere in Actual AI to keep its decisions. There, `actual adr create` with no `--repo` writes the decision file and its rule file as it does signed out, and `actual adr publish <id>` and `actual adr update <id>` work on the file under `docs/adr/` that carries the id. A draft `actual adr normalize` wrote can be published this way before the repository is connected. Each command prints one line on standard error saying the decisions stay in `docs/adr/`:
+Signed in, the CLI adds a checkout's repository to your organization when it needs it, as [Share decisions with your team](/guides/share-decisions-with-your-team#repositories-are-added-for-you) describes. While `CI` is set, or when adding fails, the repository stays out of Actual AI and its decisions stay in `docs/adr/`. There, `actual adr create` with no `--repo` writes the decision file and its rule file as it does signed out, and `actual adr publish <id>` and `actual adr update <id>` work on the file under `docs/adr/` that carries the id. Each command prints one line on standard error saying the decisions stay in `docs/adr/`. `actual repo add` adds the repository yourself.
 
-```text
-adr No connected repository in Actual AI for this checkout: this directory has no origin remote. `actual adr publish` works on the files under docs/adr/, as it does signed out, and decisions stay there; connect the repository in Actual AI to save them there.
-```
-
-An id no file under `docs/adr/` carries still goes to Actual AI, and so does every command run with `--repo`. `create --file`, `create --all`, `--status draft` and `--allow-duplicate` need a connected repository, so they exit 2 there and say what to do instead. A remote that matches more than one connected repository is left to you: `create` exits 2 and asks for `--repo`. Once the repository is connected, `actual adr create --all` sends the files, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
+An id no file under `docs/adr/` carries still goes to Actual AI, and so does every command run with `--repo`. `create --file`, `create --all`, `--status draft` and `--allow-duplicate` need the repository in Actual AI, so they exit 2 there and say what to do instead. Once the repository is in Actual AI, `actual adr create --all` sends the files, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
 
 ## Exit codes
 
@@ -215,7 +211,7 @@ Every `actual adr` command takes `--json`, which prints its result as JSON on st
 | --- | --- |
 | 0 | Done. `actual adr refresh` always exits 0 |
 | 1 | A decision failed a check: the local save check, a `--policy` or `--level` that doesn't parse, a blank `update --title` or policy statement, Actual AI's refusal of its content, `adr check`, `create`'s duplicate refusal, or a file `create --all` didn't save |
-| 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out, or `create --all` signed in with no connected repository; a sign-in without access to the decision; a remote that matches several connected repositories with no `--repo`; or an argument the command can't use, such as a value refused as the command line is read or a file `normalize` is given that isn't a markdown file under `docs/adr/` (reported as an argument error) |
+| 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out, or `create --all` signed in where the repository isn't in Actual AI; a sign-in without access to the decision; a checkout that matches several repositories in Actual AI with no `--repo`; or an argument the command can't use, such as a value refused as the command line is read or a file `normalize` is given that isn't a markdown file under `docs/adr/` (reported as an argument error) |
 | 3 | Actual AI couldn't be reached or answered with another error; no decision, or signed out no decision file, has that id; the decision can't take the change, such as a signed-out `update` of a file whose status doesn't govern; or a `create` whose outcome is unknown |
 | 5 | A local file couldn't be read or written |
 

@@ -10,7 +10,7 @@ The [`actual` skill](/plugin/skills/actual) asks the Advisor only when you ask i
 ## Prerequisites
 
 - Sign in with `actual login`. `actual whoami` exits 2 when you aren't signed in. See [Sign in](/sign-in).
-- Connect your repository at [app.actual.ai](https://app.actual.ai), so the Advisor can scope answers to it.
+- To scope answers to your repository, it has to be in Actual AI. Signed in, a checkout with decisions is added the first time the CLI needs it, and `actual repo add` adds one yourself. See [Share decisions with your team](/guides/share-decisions-with-your-team).
 
 ## Ask a question
 
@@ -37,7 +37,7 @@ _(4 more related ADRs returned)_
 
 ## Scope
 
-By default the question is scoped to the repository you're standing in. The CLI matches the working tree's `origin` remote to one of your organization's connected repositories, and runs the question at the organization level when nothing matches, the match is ambiguous, or you aren't in a git repository.
+By default the question is scoped to the repository you're standing in. The CLI finds the checkout's repository in Actual AI the way every command does, from `.actual/repo.json`, its remotes or its first commit, as [How the CLI finds a repository](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes. It runs the question at the organization level when nothing matches, the match is ambiguous, or you aren't in a git repository.
 
 `--repo` picks the scope and remembers it for later questions from the same working tree:
 
@@ -57,7 +57,7 @@ actual advisor --show-scope                                                 # pr
 | Flag | What it does |
 | --- | --- |
 | `<QUERY>` | The question. Optional when you only change or show the scope |
-| `--repo <REPO>` | The connected repository to scope to, by name, `owner/name` or id; `none` pins the organization level and `auto` returns to detection from `origin` |
+| `--repo <REPO>` | The repository in Actual AI to scope to, by name, `owner/name` or id; `none` pins the organization level and `auto` returns to detecting it from the checkout |
 | `--show-scope` | Prints the remembered scope for this repository and exits without asking |
 | `--org <ORG_ID>` | The organization to ask. Defaults to the one you signed in to. Without `--repo`, it runs one organization-level question and leaves the remembered scope as it was |
 | `--api-url <URL>` | The Advisor API's base URL, for another deployment. Defaults to production; `ACTUAL_API_URL` sets it too |
@@ -68,6 +68,6 @@ actual advisor --show-scope                                                 # pr
 | --- | --- | --- |
 | `Not signed in to Actual AI`, exit 2 | No stored sign-in, or it couldn't be renewed | Run `actual login` |
 | The browser never returns during `actual login` | An account in several organizations, with no `--org` | Run `actual login --org <ORG_ID>` |
-| An unknown repository name | `--repo` names no connected repository | Pick one from the list it prints, or use `owner/name` or the id |
+| An unknown repository name | `--repo` names no repository in Actual AI | Pick one from the list it prints, or use `owner/name` or the id |
 
 The CLI renews an expiring sign-in before each question, so a sign-in that's merely old needs nothing from you. [actual advisor](/cli/advisor) lists the command's help text.

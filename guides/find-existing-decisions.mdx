@@ -81,14 +81,14 @@ An ADR with no ADR header, written by hand or by another tool, governs nothing y
 Sign in with `actual login` (see [Sign in](/sign-in)) to read the decisions your organization keeps in Actual AI, including drafts and suggestions that don't govern yet.
 
 ```bash
-actual adr list                             # the connected repository's decisions
+actual adr list                             # the checkout's repository's decisions
 actual adr list --repo owner/name --state draft
 actual adr show <id>                        # one decision, with its policies, their ids and its scope
 ```
 
-`adr list` uses the connected repository your checkout's `origin` remote names, or the one `--repo` names by its name, `owner/name` or id, and lists the whole organization when neither names one. `--state` takes `active`, `draft`, `suggested`, `updated` or `archived`, the same lists as the web app's decisions page. `--limit` (1 to 200, default 50) and `--offset` page through a long list, and `--json` prints the result as JSON.
+`adr list` uses the checkout's repository in Actual AI, found as [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes, or the one `--repo` names by its name, `owner/name` or id, and lists the whole organization when neither names one. `--state` takes `active`, `draft`, `suggested`, `updated` or `archived`, the same lists as the web app's decisions page. `--limit` (1 to 200, default 50) and `--offset` page through a long list, and `--json` prints the result as JSON.
 
-The same decisions are in the web app at [app.actual.ai](https://app.actual.ai). An accepted decision reaches the repository's rule files through the pull request Actual AI's sync opens.
+The same decisions are in the web app at [app.actual.ai](https://app.actual.ai). An accepted decision reaches the repository's rule files with the next `actual adr refresh`, which the plugin's hooks run, and, for a repository connected through GitHub, through the pull request Actual AI's sync opens.
 
 ## Duplicates of a new decision
 

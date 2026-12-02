@@ -28,7 +28,7 @@ actual --version
 
 In a repository without rule files under `.actual/rules/`, the plugin runs no check, and only says once that no decision governs the repository yet. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
 
-- **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, accepted decisions arrive through the pull request Actual AI opens. See [Write and draft decisions](/guides/write-and-draft-decisions).
+- **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, `actual adr refresh`, which the plugin's hooks run, writes the rule files of the repository's accepted decisions in Actual AI. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
 - **Decisions that don't govern.** A decision whose status is `draft`, `deferred`, `rejected` or similar is read by no check.
 - **Rules in another directory.** In a monorepo subproject, point the plugin at the right directory with `ACTUAL_RULES_DIR`. See [Settings](/plugin/settings).
@@ -69,6 +69,24 @@ Plain `actual whoami` reads only the credentials on your machine. `actual whoami
 - **Exit code 3**: the server couldn't be reached or failed. Your sign-in may be fine; try again later.
 
 See [Sign in](/sign-in).
+
+## This repository isn't in Actual AI yet
+
+Signed in, the CLI or your agent says:
+
+```text
+This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.
+```
+
+The CLI didn't add the checkout's repository to your organization, because `CI` is set or the add failed. The rule files still come from the decision files under `docs/adr/`, and stay in step with them. Run `actual repo add` in the checkout to add it. "Your Actual AI doesn't support adding repositories from the CLI yet." means your Actual AI is older than the CLI and can't add repositories from it yet; until it's updated, the rule files keep coming from `docs/adr/`.
+
+`actual repo show` says which repository a checkout uses, and why:
+
+- **"Using acme/api's decisions, because this checkout is a fork of it."** The checkout is a fork, or has a moved remote, and uses the original's decisions. To give it its own, run `actual repo add --separate` and commit the new `.actual/repo.json`.
+- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remote matches neither. Pick one with `actual repo link <owner/name>`.
+- **A repository in another organization.** `.actual/repo.json` names a repository your sign-in's organization doesn't have. Sign in to that organization, or run `actual repo link` with one of yours.
+
+To remove a repository the CLI added, use **Settings → Repositories** in Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team) covers each case.
 
 ## Codex runs no checks
 

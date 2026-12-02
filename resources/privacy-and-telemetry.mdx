@@ -51,7 +51,7 @@ Turning telemetry off doesn't stop:
 - prompts to your AI provider (below);
 - `actual advisor` questions, sign-in and token requests;
 - `actual adr-bot`'s request to match decisions to your project, and its download of the `semgrep-core` scanner when the CLI has no copy;
-- when signed in, the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it;
+- when signed in, the read of the checkout's repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and adding that repository to your organization;
 - the [local enforcement log](/cli/stats), which has its own switch: `ACTUAL_ENFORCEMENT_LOG=off`;
 - the daily update check, which has its own switch: `ACTUAL_NO_UPDATE_CHECK=1` or `update_check.enabled: false`.
 
@@ -88,9 +88,10 @@ On Linux, when the CLI starts `claude` inside a Claude Code session and `CLAUDE_
 
 ## Other requests
 
-- **`actual advisor`** sends your question as typed, your sign-in's access token, your organization's id and, when the question is scoped to a connected repository, that repository's id to Actual's API.
+- **`actual advisor`** sends your question as typed, your sign-in's access token, your organization's id and, when the question is scoped to a repository in Actual AI, that repository's id to Actual's API.
 - **`actual adr-bot`** sends Actual each detected project's path, name, languages and frameworks, and what the CLI's built-in analysis found (categories and matched rule ids, without the matched values or files), to match decisions to it. The request carries no source code or repository URLs.
-- **Signed-in `actual adr` commands** send decision requests to Actual's API. These include the read of the connected repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and the path in the repository of each file `actual adr create --all` saves. If a hook's time limit cuts that read off, it can continue in the background for up to a minute.
+- **Signed-in `actual adr` commands** send decision requests to Actual's API. These include the read of the checkout's repository's decisions that `actual adr refresh` makes each time the plugin's hooks run it, and the path in the repository of each file `actual adr create --all` saves. If a hook's time limit cuts that read off, it can continue in the background for up to a minute.
+- **Adding a repository**, which signed-in `actual login`, `actual adr create`, `actual adr refresh` and `actual repo add` do for a checkout your organization doesn't have yet, sends Actual's API the remote's host, owner path and name, the default branch and the hash of the repository's first commit. A checkout with no remote sends its directory's name in place of the remote. When a repository added with no remote gets one, a later run sends the same fields again to update it. No code, file contents or commit messages are sent. [Share decisions with your team](/guides/share-decisions-with-your-team) covers when this happens; it never happens while `CI` is set.
 - **Sign-in** requests go to `app.actual.ai` and carry no repository data.
 - **Update checks** ask the npm registry for version tags, with no account or repository data. The supported-version check can ask before a command, at most once an hour when its cache needs refreshing, even with update checks turned off. The daily notice, `actual version --check` and `actual self-update` also ask npm, and from CLI 0.19.2 automatic updates ask each time a coding agent's session starts (not within an hour of a request that got no answer). Automatic updates use Homebrew, npm, bun or pnpm for their installs (on a Mac, a bun upgrade can add the CLI's platform package to bun's trusted packages so its install script signs the binary), or download a signed release from GitHub, and use the agents' own plugin commands to update the plugin. [Updates](/install-cli#updates-by-install-method) covers timing and preferences.
 
