@@ -65,12 +65,12 @@ The file holds every event the CLI queued, sent or held back, in the form it goe
 
 ## What reaches your AI provider
 
-The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `codex-cli` or `cursor-cli` hand prompts to that tool, and `anthropic-api` or `openai-api` post them to the provider's API. None of it passes through Actual's servers, and turning telemetry off doesn't stop it. With the plugin installed, the checks run on every plan and every turn without anyone typing a command.
+The checks and `adr-bot` run through a runner on your machine: `claude-cli`, `codex-cli` or `cursor-cli` hand prompts to that tool on its standard input, so they don't show in your process list, and `anthropic-api` or `openai-api` post them to the provider's API. None of it passes through Actual's servers, and turning telemetry off doesn't stop it. With the plugin installed, the checks run on every plan and every turn without anyone typing a command.
 
 | Command | What the prompt holds |
 |---|---|
 | `plan-check` | The plan's full text, and each judged rule's slug, id, level and statement |
-| `impl-check` | The diff's full text, including the whole of any new file git doesn't ignore, and the same rule fields |
+| `impl-check` | The diff's full text, including the whole of any new file git doesn't ignore, and the same rule fields. Past 160 KiB of diff, the files left out aren't sent; their paths appear only in the report and the notice |
 | `rules select` | The plan, the paths it names, and each candidate rule's slug, title, scope and up to four path patterns, sent only when more rules match than the limit keeps |
 | `adr-bot` | The decisions being tailored, the detected project, your existing `CLAUDE.md`, `AGENTS.md` or Cursor rules file, a file tree of up to 200 names, and key files such as manifests and entry points, each cut at 200 lines and 32 KB in all |
 

@@ -38,7 +38,7 @@ actual impl-check [OPTIONS]
 {/* Hand-written below this line. The release job keeps it. */}
 ## Large diffs
 
-`impl-check` judges at most 96 KiB of diff. When a diff is larger, it leaves out whole files, the largest first, until the rest fits, and judges what is left. It names the files it left out:
+`impl-check` judges at most 160 KiB of diff. When a diff is larger, it leaves out whole files, the largest first, until the rest fits, and judges what is left. It names the files it left out:
 
 - after the panel, and inside it when every changed file was left out;
 - in the hook's notice, beside a conflict too;
