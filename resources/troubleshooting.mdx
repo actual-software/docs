@@ -7,9 +7,9 @@ The quickest fix is often to ask your agent: "Diagnose why Actual is failing." T
 
 ## The CLI is missing or too old
 
-In a repository with `.actual/rules/`, your agent stops to tell you the `actual` command isn't installed, or that it's too old, and offers to install or upgrade it. The plugin starts that conversation when a session starts; the message it hands your agent begins "Actual plan-stage governance is configured for this repository (.actual/rules/ is present), but the `actual` CLI is not on PATH, so plans are not being checked."
+In a repository with `.actual/rules/`, your prompts are stopped with a message saying what to install or run, such as `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.` The session start shows the same message first. [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks) lists every case.
 
-The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.8.0 or later, rule files with a YAML header need 0.9.0, and governance in Codex needs 0.15.0. On a CLI too old to read your rule files' headers, the checks stand down rather than judge the wrong scope.
+The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.19.0 or later.
 
 Install or upgrade with the package manager you used, then confirm the version:
 
@@ -20,6 +20,10 @@ actual --version
 
 `actual version` names how your copy was installed and the command that upgrades it. See [Install the CLI](/install-cli).
 
+## The install can't find the plugin
+
+`claude plugin install actual@actual-ai` fails with `Plugin "actual" not found in marketplace "actual-ai"` when no `actual-ai` marketplace is registered. It usually means the plugin was installed before version 2.0.0, which named the marketplace `actual-cli-skills`: adding `actual-software/actual-skill` again only answers "Marketplace 'actual-cli-skills' already on disk". [Upgrade from version 1](/install-plugin#upgrade-from-version-1) has the commands that move the install.
+
 ## The plugin does nothing in a repository
 
 In a repository without rule files under `.actual/rules/`, the plugin runs no check, and only says once that no decision governs the repository yet. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
@@ -28,11 +32,11 @@ In a repository without rule files under `.actual/rules/`, the plugin runs no ch
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
 - **Decisions that don't govern.** A decision whose status is `draft`, `deferred`, `rejected` or similar is read by no check.
 - **Rules in another directory.** In a monorepo subproject, point the plugin at the right directory with `ACTUAL_RULES_DIR`. See [Settings](/plugin/settings).
-- **Governance turned off.** `ACTUAL_PLAN_GATE=off` in the agent's environment turns the checks off.
+- **Checks turned off.** A row under `/plugin` turned off ("Hooks: run Actual's hooks", "Hooks: check plans" or "Hooks: check each turn's changes"), or `ACTUAL_HOOKS=off`, `ACTUAL_PLAN_GATE=off`, `ACTUAL_PLAN_CHECK=off` or `ACTUAL_IMPL_CHECK=off` in the agent's environment. See [Settings](/plugin/settings).
 
 ## A check couldn't run
 
-The plugin shows a notice such as "Actual plan governance did not run: no runner available (…)." or "Actual implementation governance did not run: …", and the turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
+The plugin shows a notice such as "Actual couldn't check this turn's changes against your ADRs: no AI runner is set up for checks. Nothing was blocked." followed by the step that gets the next check to run, or that the configured runner isn't available, the check took too long, or it didn't finish. The turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
 
 The checks judge your rules with a model, through a runner. This notice means no runner could be used, or the judge's call failed or timed out. The check fails open: the plan or change goes through unchecked, and `--json` reports `status` as `not_checked` with exit code 0, as it does when no rule applies.
 
@@ -57,9 +61,9 @@ A runner that isn't installed or signed in stops the command with exit code 2 an
 
 ## Signed out of Actual AI
 
-`actual advisor` stops with "Not signed in to Actual AI" (exit code 2) when there's no sign-in. The `actual adr` commands only Actual AI can run, such as `unpublish` and `create --all`, stop with exit code 2 too and say they need `actual login`. Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/` instead (CLI 0.17.0 or later). A stored sign-in decides even when it has lapsed: those commands then fail with the step that fixes it rather than fall back to the files. This sign-in is separate from your runner's: the checks and `actual rules` run without it.
+`actual advisor` stops with "Not signed in to Actual AI" (exit code 2) when there's no sign-in. The `actual adr` commands only Actual AI can run, such as `unpublish` and `create --all`, stop with exit code 2 too and say they need `actual login`. Signed out, `create`, `list`, `show`, `update`, `publish` and `delete` work on the decision files under `docs/adr/` instead. A stored sign-in decides even when it has lapsed: those commands then fail with the step that fixes it rather than fall back to the files. This sign-in is separate from your runner's: the checks and `actual rules` run without it.
 
-Plain `actual whoami` reads only the credentials on your machine. `actual whoami --check` (CLI 0.15.0 or later) asks the server:
+Plain `actual whoami` reads only the credentials on your machine. `actual whoami --check` asks the server:
 
 - **Exit code 2**: the server no longer accepts the sign-in, after a sign-out on another machine, a revoke or a refused renewal. Run `actual login` again.
 - **Exit code 3**: the server couldn't be reached or failed. Your sign-in may be fine; try again later.
@@ -68,9 +72,9 @@ See [Sign in](/sign-in).
 
 ## Codex runs no checks
 
-Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the Codex CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each plugin update the hooks show as modified and stay off until you review them again.
+The plugin's hooks run in Codex only once `actual plugin update` (CLI 0.19.0 or later) has added them to `~/.codex/hooks.json` and you've trusted them. Run `actual plugin update`, then start a new thread and choose **Trust all and continue**. If you skipped that, Codex says the hooks need review each time it starts until you trust them in `/hooks` (**Settings → Hooks** in the app). Hooks turned off in `/hooks` stay off until you turn them on there.
 
-Governance in Codex also needs CLI 0.15.0 or later. `actual plan-check --help` names `codex-hook` on a CLI that has it. See [Codex](/guides/codex).
+Governance in Codex also needs CLI 0.19.0 or later. Check with `actual --version`. See [Codex](/guides/codex).
 
 ## A rule keeps blocking
 

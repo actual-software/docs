@@ -5,25 +5,24 @@ description: Run the plugin's checks and briefing in Codex, and see where govern
 
 The plugin runs in Codex with the same hook scripts and the same Actual CLI as in Claude Code, so the rules, verdicts, round limit and overrides are the same. What differs follows from what Codex offers a hook: there's no plan-approval step to hold a plan at, no Read tool, and no per-plugin settings.
 
-Governance in Codex needs Actual CLI 0.15.0 or later. `actual plan-check --help` names `codex-hook` on a CLI that has it. On an older CLI, the session start offers the upgrade and the checks stand down.
+Governance in Codex needs Actual CLI 0.19.1 or later, which turns the plugin's hooks on.
 
-## Install and trust the hooks
+## Install and turn on the hooks
 
 Add the repository as a plugin marketplace, then install the plugin:
 
 ```bash
 codex plugin marketplace add actual-software/actual-plugin
 codex plugin add actual@actual-ai
+npm install -g @actualai/actual@latest   # or: brew update && brew upgrade actual-software/actual/actual
+actual plugin update
 ```
 
-Codex runs a plugin's hooks only once you trust them. Open `/hooks` in the CLI, or **Settings → Hooks** in the app, review the plugin's hooks and trust them. Codex records that trust against the plugin's content, so after each update the hooks show as modified and stay off until you review them again.
+`actual plugin update` turns on the plugin's governance hooks. They're added to your own `~/.codex/hooks.json`, after any hooks of yours, which stay as they are. Your next Codex thread asks you to review them: choose **Trust all and continue**. If you skipped that, trust them in `/hooks` (**Settings → Hooks** in the app); until you do, Codex asks again each time it starts, and the hooks don't run.
 
-To update, refresh the marketplace and install the plugin again:
+When a thread starts, and once a day after a command you run at a terminal, the CLI checks for a new version of itself and the plugin. A thread waits for it at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn the update off ([Update preferences](/install-cli#update-preferences)).
 
-```bash
-codex plugin marketplace upgrade actual-ai
-codex plugin add actual@actual-ai
-```
+To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or turning off the plugin takes its hooks out of `~/.codex/hooks.json` when your next thread starts. To remove them straight away, delete the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 
@@ -31,7 +30,7 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 
 | Codex event | What the plugin does |
 | --- | --- |
-| `SessionStart` | Checks the installed CLI and offers an upgrade when it's too old. After a compaction or a clear, lets decisions be briefed again |
+| `SessionStart` | When a thread starts, has the CLI check for a new version of itself and the plugin, waiting at most 20 seconds. Tells you what to install or run when the CLI is missing or too old. After a compaction or a clear, lets decisions be briefed again |
 | `UserPromptSubmit` | Records the commit the turn starts from, hands the agent the conflicts the last turn stopped on, and records an `actual override` you typed |
 | `PreToolUse` on a patch | Briefs the files the patch adds or updates |
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
@@ -46,10 +45,12 @@ Codex has no plan-approval step, so the plan is checked when the Plan-mode turn 
 
 ## A blocked turn
 
-When either check blocks, the turn stops with a "Stopped" entry that lists the conflicts. The agent doesn't revise or undo anything first. You choose what happens next:
+When either check blocks, the turn stops with a "Stopped" entry that starts "Actual AI stopped this turn." and names the decision the work breaks, each rule with its level, where the check found it and why. The agent doesn't revise or undo anything first. You choose what happens next:
 
-- **Revise.** Reply in your own words, for example "revise to conform". The conflicts reach the agent with your message.
-- **Override.** Type `actual override all <code>`, or a rule id in place of `all`, as your message. A reason can follow the code. The override is recorded, a "Stopped" entry confirms it, and your message never reaches the agent.
+- **Fix it.** Reply `fix it`, or in your own words. The conflicts reach the agent with your message.
+- **Keep it.** Type `actual override all accepted`, or a rule id in place of `all` and another code in place of `accepted`, as your message. A reason can follow the code. The exception is recorded, a "Stopped" entry confirms it ("Actual AI: exception recorded for …"), and your message never reaches the agent.
+
+When a session starts or resumes in a repository with decisions, Codex shows "Actual AI checks this repository's changes against its N ADRs." A check that couldn't run says so and what gets the next one to run, and nothing is blocked.
 
 The codes are the ones Claude Code's dialog uses: `misread`, `not-here`, `adr-wrong`, `adr-outdated` and `accepted`. See [Overrides](/guides/overrides).
 
@@ -68,7 +69,7 @@ or, in Codex's `config.toml`:
 default_mode_request_user_input = true
 ```
 
-When a check blocks, the agent then shows **Revise … to conform (Recommended)** or **Override**. After **Override**, a second picker asks why: the check misread your change, the decision doesn't apply here, or the decision is wrong. Choose **Other** and type `accepted` if the block is right and you're going ahead anyway, or `adr-outdated` if the decision is out of date. If the picker goes unanswered, because the agent doesn't show it or you dismiss it, the turn ends with the typed choices above. `ACTUAL_CODEX_PICKER=off` always uses the typed choices.
+When a check blocks, the agent then shows the conflict and **Fix it: Codex changes the code to follow your ADRs (Recommended)** (or "revises the plan") or **Keep my changes: record an exception for this session** (or **Keep my plan**). After **Keep**, a second picker asks why: the check misread your change, the decision doesn't apply here, or the decision is wrong. Choose **Other** and type `accepted` if the block is right and you're going ahead anyway, or `adr-outdated` if the decision is out of date. If the picker goes unanswered, because the agent doesn't show it or you dismiss it, the turn ends with the typed choices above. `ACTUAL_CODEX_PICKER=off` always uses the typed choices.
 
 ### Runs nobody is watching
 
@@ -86,7 +87,7 @@ Codex shows what a hook adds to the agent's context to the agent only, so each b
 
 ## Session summary
 
-The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. `ACTUAL_RULES_BRIEF=off` turns it off along with briefing.
+The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. It goes away with briefing off for both reads and writes (`ACTUAL_RULES_BRIEF=off`, or `ACTUAL_RULES_BRIEF_READS=off` with `ACTUAL_RULES_BRIEF_WRITES=off`), or with `ACTUAL_HOOKS=off`.
 
 ## Settings and runners
 

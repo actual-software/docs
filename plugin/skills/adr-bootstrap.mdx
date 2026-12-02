@@ -1,11 +1,17 @@
 ---
 title: "The adr-bootstrap skill"
-description: "The plugin's adr-bootstrap skill proposes ADRs for the decisions a repository's code already follows, and creates the ones you pick."
+description: "The plugin's adr-bootstrap skill converts the ADRs a repository already has, then proposes ADRs for the decisions its code follows that they don't cover, and creates the ones you pick."
 ---
 
-The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks which to create, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
+The `adr-bootstrap` skill sets up a repository's architecture decision records (ADRs) in three steps:
 
-Call it with `/actual:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words. It comes with the plugin and needs Actual CLI 0.17.0 or later, with `adr-draft` beside it.
+1. **Convert the ADRs you already have.** Your agent finds the ADRs in `docs/adr/` and in the folders other ADR tools use, and asks you one question. On a yes, it moves the ones kept elsewhere into `docs/adr/` with `git mv` and converts every ADR the Actual CLI can convert with nothing left to ask.
+2. **Go through the rest with you.** It puts to you whatever the remaining ADRs leave open, such as a status a file doesn't state, and asks a question many files share only once.
+3. **Draft ADRs for the gaps.** Whatever the first two steps did, it asks whether to survey the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout for the conventions your ADRs don't cover yet. It drafts a foundation set, asks whether to create every draft, review them or choose some, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
+
+[ADRs in another format](#adrs-in-another-format), [Files with open questions](#files-with-open-questions) and [ADRs for the gaps](#adrs-for-the-gaps) describe each step. Nothing is moved, converted or created before you answer.
+
+Call it with `/actual:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words.
 
 ## Calling the skill
 
@@ -17,11 +23,55 @@ In Claude Code, add the scope you want to the command:
 | `/actual:adr-bootstrap 5` | Only what the last five commits changed |
 | `/actual:adr-bootstrap this session` | Only what changed in the current session |
 
-In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits or "this session" to narrow it. In plain words, ask for something like "Propose the foundation ADRs for this repository". The two narrower scopes read no past sessions.
+In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits or "this session" to narrow it. In plain words, ask for something like "Propose the foundation ADRs for this repository". Whatever the scope, steps 1 and 2 cover all of the repository's ADRs. The scope narrows only step 3's survey, and the two narrower scopes read no past sessions.
 
-When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When files under `docs/adr/` are ADRs in another format, Actual CLI newer than 0.18.0 recommends converting them with `actual adr normalize` instead, and your agent offers that, not this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
+When none of the repository's decisions governs yet, `actual adr refresh` recommends this skill, or, when files under `docs/adr/` are ADRs in another format, converting them with `actual adr normalize`. Either way, your agent offers this skill, which converts any ADRs in another format before it drafts anything. When that recommendation alone brings your agent to the skill, it tells you what the refresh found (ADRs in a format no check reads yet, or no decisions at all), offers the skill's steps in one question and starts only on a yes. After a no, it doesn't offer again in that session.
 
-## Past sessions
+## Decisions you already have
+
+Your agent first reads the decisions the repository has with `actual adr list`: the decision files under `docs/adr/` when you're signed out, or the repository's decisions in Actual AI when you're signed in. It never proposes a decision that `list` shows.
+
+A file under `docs/adr/` with no ADR header records a decision in another format, and so does an ADR in another ADR tool's folder. The agent offers to convert such a file, as [ADRs in another format](#adrs-in-another-format) describes, and doesn't draft its decision again, which would leave two copies of one decision. The one exception is a foundation set you choose to draft from many generated files. A file under `docs/adr/drafts/` isn't converted, so the agent drafts an ADR from it and names the file it came from, and you decide whether the old file stays.
+
+Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
+
+## ADRs in another format
+
+Step 1 runs before anything else, in every scope. Your agent runs `actual adr discover`, which sorts the files under `docs/adr/`, the only folder the Actual CLI reads. Other ADR tools keep their ADRs elsewhere, so it also looks in these folders:
+
+- adr-tools: `doc/adr/`, or the folder `.adr-dir` names.
+- MADR: `docs/decisions/`.
+- log4brains: the `adrFolder` in `.log4brains.yml`, and its packages' folders in a monorepo.
+- Backstage: the folder a `backstage.io/adr-location` annotation in a `catalog-info.yaml` names.
+- `docs/adrs/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/` and `decisions/`.
+
+An ADR there is a Markdown file named like `0001-use-postgres.md`, or one with Status, Context, Decision and Consequences headings or MADR's front matter. Indexes and templates, such as `README.md`, `index.md` and `template.md`, aren't ADRs. When there's nothing to convert, the agent goes on to step 3.
+
+Otherwise it previews the files under `docs/adr/` with `actual adr normalize --all --dry-run --no-model`, which writes nothing and runs no model, and asks you one question: **Convert them**, the recommended answer, or **Leave them as they are**. The question says what a yes does: how many files convert as they stand, how many are decisions written as prose whose policies the CLI's own model writes with nobody reading them first, which folders' ADRs move into `docs/adr/` first, and how many have questions left for step 2.
+
+On a yes:
+
+1. Each ADR in another tool's folder moves into `docs/adr/` with `git mv`, keeping its file name, so each decision has one copy. When a name is already taken there, that folder's ADRs go into a subfolder named for it instead, such as `docs/adr/doc-adr/` for `doc/adr/`. Indexes and templates stay where they are, and the tool's own setting (`.adr-dir`, log4brains' `adrFolder` or the Backstage annotation) points at the new place, so the tool's next ADR lands there too.
+2. `actual adr normalize --all` converts every file it can with no question, the moved ones and the prose ones included, and leaves the rest for step 2 without writing them. The agent never adds `--yes`, which would write every undecided decision as a draft, and a draft doesn't govern.
+3. Signed in, saving the converted decisions to Actual AI with `--push` publishes them to your organization, so the agent asks about it separately and pushes only on that yes.
+
+Converted files keep their names, and each accepted one gets a rule file in `.actual/rules/`, so the checks enforce it at once. The agent tells you what moved and which rule files were written, and names each decision whose policies a model wrote, so you can review the wording; `adr-draft` can fix one that reads wrong. The CLI's model writes those policies only when a [runner](/cli/runners) is set up. When none answers (the report's `model` says no model ran), the prose files go to step 2.
+
+If you say no, nothing moves or converts, step 2 is skipped, and the agent goes on to step 3. It doesn't draft ADRs for the decisions those files record either: they're yours, and a second copy would compete with them. The report names them as not converted.
+
+Converting suits a handful of files, each a decision someone wrote. When there are more than about twenty and a sample shows a tool generated them (one template, commit or wording shared across them), the question offers a third answer: a foundation set drafted from those files. The agent reads them grouped by topic, folds each group into the decision it records, keeps only the decisions the code bears out, and drafts one ADR for each, naming the files it came from. That answer skips step 2 and step 3's question, and the originals stay as they are while you pick. Once you've created your picks, it offers to move the originals out of `docs/adr/` with `git mv`, for example to `docs/adr-archive/`, where no check reads them. It moves them only if you say yes.
+
+## Files with open questions
+
+Step 2 takes the files step 1 left with open questions, through the same steps as [The actual skill](/plugin/skills/actual). Your agent writes the policies of each prose decision no model read, asks you to review them, and puts each open question to you (it never answers one for you). A question many files share, such as a status none of them states, is asked once for all of them, with the suggested answer for every file first and a file-by-file pass second. Past about 15 files, the agent groups them by folder or topic and asks per group. An answer for a group (or for all) is your answer for each file in it. It then converts the files and runs `actual adr discover` again to confirm, and the report names any file that's still not converted, with the reason.
+
+## ADRs for the gaps
+
+Whatever steps 1 and 2 did, your agent then asks whether to survey the repository for the decisions its ADRs don't cover yet and draft ADRs for them. It doesn't ask when your request already asked for new ADRs, as a scope of the last N commits or of this session does. After a no, it reports what steps 1 and 2 did and stops.
+
+The ADRs steps 1 and 2 converted, and the files you chose to leave as they are, count as decisions the repository already has, and the survey proposes nothing they already decide. The sections below describe the survey.
+
+### Past sessions
 
 Earlier coding-agent sessions in a checkout often hold decisions the code doesn't show yet: a rule someone stated, a correction made more than once, a trade-off settled along the way. In a whole-repository survey your agent asks before it reads them, and says that reading them puts their text in its context, which reaches its model provider. When you decline, it surveys without them.
 
@@ -32,7 +82,7 @@ It reads only the sessions recorded for this checkout, the folder `git rev-parse
 
 Your agent uses the sessions to find decisions, and that's all. No draft, question or report quotes a transcript, says who said what or when, or repeats a credential, a name or any other personal detail found there. Each ADR states its decision in its own words, and its policies rest on the code or on what you confirm.
 
-## Findings
+### Findings
 
 Your agent sorts what it finds into three kinds, and notes where each one shows (for a session, only that one exists):
 
@@ -42,42 +92,29 @@ Your agent sorts what it finds into three kinds, and notes where each one shows 
 | Observations | What the code does consistently: one database client or HTTP layer, module boundaries nothing crosses, how errors, retries, logging or configuration are handled, test conventions |
 | Signals | Signs that a decision is being made or is changing: a dependency added or removed, a migration under way, a new lint rule or CI check, a TODO that names a direction, an ADR the code no longer follows |
 
-An ADR is warranted only for an architectural or cross-cutting decision that no existing ADR covers. Findings that point at one decision become one draft. When findings disagree, such as a stated rule the code breaks, the draft follows the direction they point and names the conflict. The agent ranks the decisions by how much of the code each one governs and what breaking it would cost, and proposes at most ten, most significant first. When nothing in scope warrants an ADR, it says so and stops; it won't invent one.
+An ADR is warranted only for an architectural or cross-cutting decision that no existing ADR covers. Findings that point at one decision become one draft. When findings disagree, such as a stated rule the code breaks, the draft follows the direction they point and names the conflict. The agent ranks the decisions by how much of the code each one governs and what breaking it would cost, and proposes every one that warrants an ADR, most significant first. There's no cap on the count; [Your picks](#your-picks) describes how a large set stays quick to answer. A pattern the code follows only in part is drafted only when the findings show which way it's going, and otherwise named in the report as undecided. When nothing in scope warrants an ADR, it says so and stops; it won't invent one.
 
 Each draft follows the shape and rules on the [`adr-draft`](/plugin/skills/adr-draft#the-shape-of-an-adr) page and rests on the files the agent read.
 
-## Decisions you already have
+### Your picks
 
-Your agent first reads the decisions the repository has with `actual adr list`: the decision files under `docs/adr/` when you're signed out, or the repository's decisions in Actual AI when you're signed in. It never proposes a decision that `list` shows.
+The agent lists every draft in one line, numbered in ranked order: its title, how many MUST and SHOULD policies it has, its scope and what it rests on. Then it asks one question:
 
-A file under `docs/adr/` with no ADR header records a decision in another format. The agent converts it in place rather than drafting it again, as [ADRs in another format](#adrs-in-another-format) describes. A file under `docs/adr/drafts/` isn't converted, so the agent drafts an ADR from it and names the file it came from, and you decide whether the old file stays.
+- **Accept all**, the recommended answer, creates every draft as listed.
+- **Review one by one** shows each draft in full and asks you to accept, edit or skip it.
+- **Choose some** asks which to create, as multi-select questions with one option per draft.
 
-Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't proposed again; a signed-out `create` may have written it before you signed in. Sending such files to Actual AI is `actual adr create --all`, which the agent offers in its report and runs only after a yes.
+Signed in, the same question call asks for their status. Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead. For a large set, accepting all as drafts lets you review and publish them on the decisions page in Actual AI instead of in the terminal.
 
-Rules under `.claude/rules/` are decisions too, since Claude Code reads them into every session. The agent reads each one. The ADRs `actual adr-bot` wrote, which `actual adr discover` lists as `legacy` with their `.claude/rules/` copy, it offers to convert with `actual adr normalize --legacy`, and to remove the copy that then repeats each one. If you still run `adr-bot`, it writes them again on its next run. For a rule someone wrote by hand that states an architectural rule, the agent drafts an ADR and names the file it came from. Whenever the agent removes, moves or replaces a decision, it names that decision's `.claude/rules/` copy and asks in the same question whether to remove it too, so your agent doesn't keep reading a rule the ADR replaced. Plugin 2.3.0 added this.
-
-## ADRs in another format
-
-Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`.
-
-If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 2.1.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
-
-Converting suits a handful of files. When there are more than about twenty, such as hundreds a tool generated from one template, the agent looks at a sample first and offers a second choice: a foundation set of at most ten ADRs drafted from those files, grouped by topic, each naming the files it came from. Once you've created your picks, it offers to move the originals out of `docs/adr/` with `git mv`, for example to `docs/adr-archive/`, where no check reads them. It moves them only if you say yes.
-
-## Your picks
-
-The agent shows every draft in full, numbered in ranked order, each with a line naming what it rests on. Then it asks two things:
-
-1. **Which drafts to create**, as multi-select questions with one option per draft.
-2. **Their status, when you're signed in.** Accepted, the recommended answer, governs once it's saved. A draft governs once someone publishes it. One answer covers every ADR the run creates, and you can set them one by one instead.
+Past about 15 drafts, the agent groups them by the area of code or the topic they govern, about ten groups at most, and asks first whether to accept all, decide group by group or review them in a file. Group by group, you accept, skip or review each group, so 100 drafts come to about ten answers. For 100 or more, or whenever you'd rather choose in your editor, it writes each draft under `docs/adr/drafts/` with a `docs/adr/drafts/REVIEW.md` table you mark with a `keep` column, creates the ones you keep when you say you're done, and then removes the files it wrote.
 
 Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
 
-`adr-draft` then creates the picks in ranked order with the content you saw, checks each one and reports them, and the report adds the drafts you didn't pick and anything the survey found that didn't warrant an ADR on its own. Later, `adr-draft` can change or remove any of them.
+`adr-draft` then creates the picks in ranked order with the content you saw, checks each one and reports them. The report starts with what steps 1 and 2 did (the ADRs moved and converted, the decisions whose policies a model wrote, and the files still not converted, with why), and adds the drafts you didn't pick and anything the survey found that didn't warrant an ADR on its own. Later, `adr-draft` can change or remove any of them.
 
 ## Requirements
 
-- **Actual CLI 0.17.0 or later.** On an older CLI your agent offers the upgrade, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) lists what older versions do.
+- **The Actual CLI.** When it's missing or too old, your agent offers to install or upgrade it, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) says how to check and upgrade it.
 - **The `adr-draft` skill**, which creates each pick. It comes with the plugin, and installing the skills on their own with `npx skills add actual-software/actual-plugin` brings it too. When `adr-draft` is missing, your agent says so and stops before creating anything.
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).

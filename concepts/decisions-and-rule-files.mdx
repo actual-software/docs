@@ -66,11 +66,11 @@ Scope: applies to `packages/api/src/handlers/**`.
 | `metadata.actual.candidate_group_id` | Groups the files of one decision, when Actual AI split it across several |
 | `metadata.scope.root` | The directory the `paths` are written against; `.` is the whole repository |
 | `metadata.scope.paths` | The globs the decision governs, relative to `root`; a `!` prefix excludes |
-| `metadata.actual.source` | On a rule file the CLI wrote from a decision file (CLI 0.17.0 or later): that file's path and a digest of its title, status, scope and policies. Actual AI's sync writes none, so the field tells the CLI's rule files from the sync's, and a changed digest shows the decision file changed since |
+| `metadata.actual.source` | On a rule file the CLI wrote from a decision file: that file's path and a digest of its title, status, scope and policies. Actual AI's sync writes none, so the field tells the CLI's rule files from the sync's, and a changed digest shows the decision file changed since |
 
 When the header declares paths, a file outside the decision's root is never governed by it, and a file that matches an exclude never gets that decision. A rule's id, joined to its file's name, is what you name when you override it: `cross-cutting-api-handlers-validate-input-2f9d::R-APIH-001`.
 
-Reading the header needs Actual CLI 0.9.0 or later. A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only `.md` files directly under `.actual/rules/` count; the CLI skips subdirectories.
+A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only `.md` files directly under `.actual/rules/` count; the CLI skips subdirectories.
 
 ## Accepted or draft
 
@@ -80,11 +80,11 @@ The checks leave out a decision whose status is `draft`, `deleted`, `archived-dr
 
 Signed out, `actual adr create` writes only accepted decisions, from a terminal, a coding agent's shell, a script or CI alike, and `update`, `publish` and `delete` never leave a file under `docs/adr/` in another status: a draft lives in Actual AI. An agent's decision file therefore governs the checks in that working tree at once, and you review it before you commit it. Signed in, `create` saves an accepted decision when you run it at a terminal and a draft when no person is at one, so an agent never publishes a governing decision in Actual AI on its own. `--status accepted` or `--status draft` sets it explicitly.
 
-`actual adr normalize` is the one command that writes a draft under `docs/adr/`. When you answer one of its questions with draft, or let `--yes` settle it, the decision is written as a draft, with no rule file, so no check reads it until a signed-out `actual adr publish` accepts it and writes one. `publish` accepts any file in another status the same way, such as a draft that `actual adr new` wrote from an agent's shell before CLI 0.17.0.
+`actual adr normalize` is the one command that writes a draft under `docs/adr/`. When you answer one of its questions with draft, or let `--yes` settle it, the decision is written as a draft, with no rule file, so no check reads it until a signed-out `actual adr publish` accepts it and writes one. `publish` accepts any file in another status the same way.
 
 ## Where decisions come from
 
-**In your repository, signed out.** `actual adr create` (CLI 0.17.0 or later, or its alias `actual adr new` from 0.14.0) writes both files:
+**In your repository, signed out.** `actual adr create` (or its alias `actual adr new`) writes both files:
 
 ```bash
 actual adr create "Use Postgres for storage" \
@@ -96,7 +96,7 @@ actual adr create "Use Postgres for storage" \
 
 It runs the same check Actual AI runs before saving a decision and writes nothing when the decision would be refused. `actual adr check` runs that check on the decision files under `docs/adr/` and lists likely duplicates, `list`, `show`, `update`, `publish` and `delete` work on the files, and `actual adr refresh` gives each accepted one its rule file. The files are yours to review and commit.
 
-**From ADRs you already have.** An ADR written by hand, by a coding agent or by another tool governs nothing until it has a rule file. `actual adr discover` (CLI 0.17.0 or later) sorts the ADRs under `docs/adr/` by state, and `actual adr normalize` converts them in place and writes their rule files, with no sign-in. What it can't tell from a file, such as the policies of a decision written as prose, becomes a question for you. Lists labelled In scope, Out of scope or Exceptions bound a decision's policies rather than adding to them: the paths they name become its scope, an out-of-scope path as an exclusion, and their items become context. When an in-scope item names no path, the scope is a question too (CLI newer than 0.18.0). When a model reads a decision's prose for a `--dry-run`, the run that writes uses that same reading, so it writes what you reviewed (CLI newer than 0.18.0). [The actual skill](/plugin/skills/actual) takes your agent through it.
+**From ADRs you already have.** An ADR written by hand, by a coding agent or by another tool governs nothing until it has a rule file. `actual adr discover` sorts the ADRs under `docs/adr/` by state, and `actual adr normalize` converts them in place and writes their rule files, with no sign-in. What it can't tell from a file, such as the policies of a decision written as prose, becomes a question for you. Lists labelled In scope, Out of scope or Exceptions bound a decision's policies rather than adding to them: the paths they name become its scope, an out-of-scope path as an exclusion, and their items become context. When an in-scope item names no path, the scope is a question too. A scope a model inferred is checked against the paths the policies name and the files it reaches, and asked about when it misses one of those paths or reaches only configuration or docs files. When a file has questions and no Deciders, you're asked who made the decision too (CLI newer than 0.19.0). [The actual skill](/plugin/skills/actual) takes your agent through it.
 
 **In Actual AI, signed in.** Manage your organization's decisions at [app.actual.ai](https://app.actual.ai), or from the terminal with the same `actual adr` commands. Actual AI opens a sync pull request in your repository that writes both files for each accepted decision, and merging it brings them in. A later change to a decision reaches the rule files through the same sync pull request, and `actual adr refresh` writes the rule files of the connected repository's active decisions before it merges. `actual adr create --file` sends a decision file to Actual AI, renaming both files to the names the sync uses when the save ends accepted, and `actual adr create --all` sends every decision file Actual AI doesn't have yet.
 
