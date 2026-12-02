@@ -357,3 +357,32 @@ Leave `--scope` out to govern everything. If you add positive paths, the decisio
 From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
 
 Use an id from `actual adr list`. Any policy row id in the group works too. This is the signed-in pathway. A grouped decision still can't be restored with `actual adr restore`.
+
+## ADRs from other tools
+
+`actual adr discover` also lists the ADRs other tools keep in their own folders, each with its tool and folder. With `--json` they're under `elsewhere`, each with its `path`, `tool`, `folder`, `title` and `moves_to`, or the `reason` it can't move. The survey's counts stay those of `docs/adr/` and `.actual/rules/`.
+
+| Tool (`tool`) | Folder |
+| --- | --- |
+| adr-tools (`adr-tools`) | The folder `.adr-dir` names, else `doc/adr/` |
+| MADR (`madr`) | `docs/decisions/` |
+| log4brains (`log4brains`) | Each `adrFolder` in `.log4brains.yml`, its packages' included |
+| Backstage (`backstage`) | The `backstage.io/adr-location` annotation in the root `catalog-info.yaml`; a URL is noted and skipped |
+| None (`common`) | `docs/adrs/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/` and `decisions/` |
+
+A markdown file there is an ADR when its name is numbered, such as `0007-use-postgres.md` or log4brains' `20210101-use-postgres.md`, or when it has Actual's header, a MADR layout or a Nygard layout. Indexes, READMEs, templates and files marked `<!-- actual:ignore -->` aren't.
+
+`actual adr normalize --move` moves them into `docs/adr/` before converting them: every one with `--all`, or the ones you name.
+
+```bash
+actual adr normalize --all --move --dry-run   # each move and setting change, and each conversion, writing nothing
+actual adr normalize --all --move             # move them into docs/adr/, then convert them
+```
+
+- Each file keeps its name, and a file git tracks moves with `git mv`, so its history follows it.
+- When a name a folder needs is already taken in `docs/adr/`, that folder's ADRs go into a folder of their own instead, such as `docs/adr/doc-adr/` for `doc/adr/`. Each log4brains package's folder always does.
+- A file is never moved onto another: one that would be stays where it is, with the reason.
+- Indexes and templates stay where they are, log4brains' `index.md` and `template.md` included, so move those yourself if you keep using log4brains on the new folder.
+- Once every ADR in a folder has moved, the tool's setting names the new folder, so its next ADR lands there too: the first line of `.adr-dir` (written when adr-tools used `doc/adr/` with no `.adr-dir`), the `adrFolder` line in `.log4brains.yml`, or the annotation in `catalog-info.yaml`. A setting it can't find to change is left as it was, with the reason.
+
+`--dry-run` reports each move and setting change and converts each file as it would where it lands. `--json` lists them under `moves` and `settings` and names each converted file's `moved_from`. Without `--move`, naming a file in another tool's folder is an argument error that points at `--move`, and `--all` says how many such files it left where they are (`elsewhere` in `--json`).
