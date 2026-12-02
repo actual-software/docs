@@ -61,18 +61,24 @@ The release job (`.github/workflows/cli-release.yml`) owns these, through `scrip
 
 `cli/configuration-keys.mdx` and `cli/environment-variables.mdx` are written by hand, since the help text doesn't list them. A wrong description in a generated part comes from the CLI's help text, so fix it in the Actual CLI repository; the next release brings the fix here.
 
-## Changes that wait for a CLI release
+## Changes that wait for a release
 
-A docs pull request for an Actual CLI change can be opened and reviewed beside the CLI pull request, then wait for the release that ships it. Name what it waits for in its description, one condition per line, and a maintainer adds the `awaits-cli-release` label:
+The site describes only released behavior, so a docs pull request for an Actual CLI or plugin change can be opened and reviewed beside the product pull request, then wait for the release that ships it. Label it for each release it waits for, and name what it waits for in its description, one condition per line:
 
-```text
-CLI pull request: https://github.com/actual-software/actual-cli/pull/123
-Minimum CLI version: 0.17.0
-```
+| Waits for | Label | Lines |
+|---|---|---|
+| An Actual CLI release | `awaits-cli-release` | `CLI pull request: https://github.com/actual-software/actual-cli/pull/123`<br />`Minimum CLI version: 0.17.0` |
+| A plugin release | `awaits-plugin-release` | `Plugin pull request: https://github.com/actual-software/actual-plugin/pull/45`<br />`Minimum plugin version: 3.5.0` |
 
-Every six hours the release job checks each open pull request with that label against the latest Actual CLI release. Once the release carries every CLI pull request named (its merge commit is in the release tag) and reaches the minimum version named, the job merges the docs pull request with a merge commit. The job needs the approval `main` requires, given to the latest commit; when it can't merge, it comments once per commit saying why. A labelled pull request that names neither line waits until someone adds one.
+A pull request that needs both, such as a plugin change that needs a newer CLI, takes both labels and both sets of lines. Whoever opens the pull request, a person or a coding agent, adds the labels; a contributor who can't add labels asks a maintainer.
 
-A plugin change's docs pull request merges once the plugin pull request has, because the plugin installs from actual-plugin `main`. When the change also needs a newer Actual CLI than the latest release, its docs pull request takes the label and a `Minimum CLI version:` line.
+Every six hours the release job checks each open pull request with either label against the latest Actual CLI release and the latest plugin release. A release meets a label's lines once it carries every pull request named (its merge commit is in the release tag) and reaches the minimum version named.
+
+- **Every label met:** the job merges the docs pull request with a merge commit. It needs the approval `main` requires, given to the latest commit; when it can't merge, it comments once per commit saying why.
+- **One label met, the other not:** the job removes the met label and comments, so the pull request waits only for the other release.
+- **Neither met, or a draft:** it keeps waiting. A labelled pull request that names none of that label's lines waits until someone adds one.
+
+The plugin installs from actual-plugin `main`, and each user-facing plugin pull request raises its version, so a plugin release follows each such merge.
 
 ## Review and merge
 

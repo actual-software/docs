@@ -3,9 +3,11 @@ name: CLI release
 # For each new Actual CLI release, regenerate the CLI reference from the
 # release's help text, add its CHANGELOG section to the Changelog page and
 # open one pull request for a person to approve. Every run also merges the
-# open pull requests labelled awaits-cli-release whose conditions the latest
-# release meets (see CONTRIBUTING.md). actual-cli is public, so the workflow's
-# own token reads it; the job writes only to this repository.
+# open pull requests labelled awaits-cli-release or awaits-plugin-release whose
+# conditions the latest CLI and plugin releases meet, and removes a met label
+# from a pull request that still waits for the other release (see
+# CONTRIBUTING.md). actual-cli and actual-plugin are public, so the workflow's
+# own token reads them; the job writes only to this repository.
 
 on:
   schedule:
@@ -110,7 +112,7 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           gh pr create --base main --head "$BRANCH" --title "CLI reference and changelog for Actual CLI $TAG" --body-file "$RUNNER_TEMP/body.md"
 
-      - name: Merge the docs pull requests that waited for a release
+      - name: Merge the docs pull requests that waited for a CLI or plugin release
         if: ${{ !cancelled() && steps.find.outcome == 'success' }}
         env:
           LATEST_TAG: ${{ steps.find.outputs.latest_tag }}

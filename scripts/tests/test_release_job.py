@@ -13,8 +13,9 @@ DOCS = "actual-software/docs"
 class FakeGitHub:
     """Answers the job's REST calls from dicts, and records its writes."""
 
-    def __init__(self, cli_prs=None, contains=None, merge_error=None, comments=None, comment_error=None):
+    def __init__(self, cli_prs=None, contains=None, merge_error=None, comments=None, comment_error=None, plugin_prs=None):
         self.cli_prs = cli_prs or {}
+        self.plugin_prs = plugin_prs or {}
         self.contains = contains or set()
         self.merge_error = merge_error
         self.comment_error = comment_error
@@ -24,12 +25,13 @@ class FakeGitHub:
         self.releases = {"latest": {"tag_name": "v0.17.0", "published_at": "2026-11-30T10:00:00Z"}}
 
     def get(self, path):
-        if path.startswith(f"/repos/{job.CLI_REPO}/pulls/"):
-            number = int(path.rsplit("/", 1)[1])
-            if number not in self.cli_prs:
-                raise job.GitHubError(404, "Not Found")
-            return self.cli_prs[number]
-        if path.startswith(f"/repos/{job.CLI_REPO}/compare/"):
+        for repo, prs in ((job.CLI_REPO, self.cli_prs), (job.PLUGIN_REPO, self.plugin_prs)):
+            if path.startswith(f"/repos/{repo}/pulls/"):
+                number = int(path.rsplit("/", 1)[1])
+                if number not in prs:
+                    raise job.GitHubError(404, "Not Found")
+                return prs[number]
+        if "/compare/" in path:
             sha = path.rsplit("/", 1)[1].split("...")[0]
             return {"behind_by": 0 if sha in self.contains else 3}
         if path == f"/repos/{job.CLI_REPO}/releases/latest":
@@ -82,7 +84,7 @@ class ConditionTests(unittest.TestCase):
             "Mentions #12 and https://github.com/actual-software/actual-cli/pull/5 elsewhere.\n"
         )
         found = job.parse_conditions(body)
-        self.assertEqual(found.cli_prs, [960, 990])
+        self.assertEqual(found.prs, [960, 990])
         self.assertIsNone(found.min_version)
         found = job.parse_conditions("Minimum CLI version: v0.17.0\nMinimum CLI version: 0.18.1")
         self.assertEqual(found.min_version, "0.18.1")
@@ -90,10 +92,21 @@ class ConditionTests(unittest.TestCase):
         template = "<!--\nCLI pull request: https://github.com/actual-software/actual-cli/pull/123\nMinimum CLI version: 0.17.0\n-->"
         self.assertTrue(job.parse_conditions(template).empty)
 
+    def test_parse_plugin_lines_apart_from_cli_lines(self):
+        body = (
+            "CLI pull request: https://github.com/actual-software/actual-cli/pull/960\n"
+            "Plugin pull request: https://github.com/actual-software/actual-plugin/pull/92, actual-software/actual-cli#990\n"
+            "Minimum plugin version: 3.5.2\n"
+        )
+        cli = job.parse_conditions(body, job.CLI)
+        plugin = job.parse_conditions(body, job.PLUGIN)
+        self.assertEqual((cli.prs, cli.min_version), ([960], None))
+        self.assertEqual((plugin.prs, plugin.min_version), ([92], "3.5.2"))
+
     def test_evaluate(self):
         gh = FakeGitHub(cli_prs={960: MERGED_960, 990: MERGED_990, 995: OPEN_995}, contains={"c960"})
         carried = "CLI pull request: https://github.com/actual-software/actual-cli/pull/960"
-        self.assertEqual(job.evaluate(gh, carried, "v0.17.0"), (True, ["v0.17.0 carries actual-cli #960"]))
+        self.assertEqual(job.evaluate(gh, carried, "v0.17.0"), (True, ["Actual CLI v0.17.0 carries actual-cli #960"]))
         self.assertFalse(job.evaluate(gh, "CLI pull request: actual-software/actual-cli#990", "v0.17.0")[0])
         ready, reasons = job.evaluate(gh, "CLI pull request: actual-software/actual-cli#995", "v0.17.0")
         self.assertFalse(ready)
@@ -122,6 +135,50 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(results[4]["reasons"], ["is a draft"])
         self.assertEqual(results[5]["outcome"], "waiting")
         self.assertEqual(gh.writes, [("PUT", f"/repos/{DOCS}/pulls/1/merge", {"merge_method": "merge", "sha": "s1"})])
+
+    def test_waiting_for_both_releases(self):
+        """One release met: its label goes and the pull request waits. Both met: it merges."""
+        gh = FakeGitHub(
+            cli_prs={960: MERGED_960, 990: MERGED_990},
+            plugin_prs={92: {"merged_at": "2026-12-01T00:00:00Z", "merge_commit_sha": "p92"}, 93: OPEN_995},
+            contains={"c960", "p92"},
+        )
+        both = ("awaits-cli-release", "awaits-plugin-release")
+        gh.pulls = [
+            pull(1, "CLI pull request: actual-software/actual-cli#960\nPlugin pull request: actual-software/actual-plugin#93", labels=both),
+            pull(2, "CLI pull request: actual-software/actual-cli#990\nPlugin pull request: actual-software/actual-plugin#92", labels=both),
+            pull(3, "CLI pull request: actual-software/actual-cli#960\nPlugin pull request: actual-software/actual-plugin#92", labels=both, sha="s3"),
+            pull(4, "Plugin pull request: actual-software/actual-plugin#92", labels=("awaits-plugin-release",), sha="s4"),
+            pull(5, "Plugin pull request: actual-software/actual-plugin#93", labels=("awaits-plugin-release",)),
+            pull(6, "Minimum plugin version: 3.6.0", labels=("awaits-plugin-release",)),
+        ]
+        results = {r["number"]: r for r in job.merge_waiting(gh, DOCS, "v0.17.0", plugin_tag="v3.5.0")}
+        self.assertEqual(results[1]["outcome"], "removed awaits-cli-release")
+        self.assertEqual(results[2]["outcome"], "removed awaits-plugin-release")
+        self.assertEqual(results[3]["outcome"], "merged")
+        self.assertEqual(results[4]["outcome"], "merged")
+        self.assertEqual(results[5]["outcome"], "waiting")
+        self.assertEqual(results[6]["outcome"], "waiting")
+        self.assertIn("plugin v3.5.0 is below the minimum plugin version 3.6.0", results[6]["reasons"])
+        writes = [(m, path) for m, path, _ in gh.writes]
+        self.assertEqual(
+            writes,
+            [
+                ("DELETE", f"/repos/{DOCS}/issues/1/labels/awaits-cli-release"),
+                ("POST", f"/repos/{DOCS}/issues/1/comments"),
+                ("DELETE", f"/repos/{DOCS}/issues/2/labels/awaits-plugin-release"),
+                ("POST", f"/repos/{DOCS}/issues/2/comments"),
+                ("PUT", f"/repos/{DOCS}/pulls/3/merge"),
+                ("PUT", f"/repos/{DOCS}/pulls/4/merge"),
+            ],
+        )
+        comment = gh.writes[1][2]["body"]
+        self.assertIn("Actual CLI v0.17.0 carries actual-cli #960", comment)
+        self.assertIn("still waits for a plugin release (actual-plugin #93 isn't merged)", comment)
+        dry = FakeGitHub(cli_prs={960: MERGED_960}, plugin_prs={93: OPEN_995}, contains={"c960"})
+        dry.pulls = gh.pulls[:1]
+        self.assertEqual(job.merge_waiting(dry, DOCS, "v0.17.0", True, "v3.5.0")[0]["outcome"], "would remove awaits-cli-release")
+        self.assertEqual(dry.writes, [])
 
     def test_failed_merge_comments_once_per_head(self):
         gh = FakeGitHub(merge_error="Repository rule violations found")
