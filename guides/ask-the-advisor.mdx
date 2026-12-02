@@ -37,7 +37,7 @@ _(4 more related ADRs returned)_
 
 ## Scope
 
-By default the question is scoped to the repository you're standing in. The CLI finds the checkout's repository in Actual AI the way every command does, from `.actual/repo.json`, its remotes or its first commit, as [How the CLI finds a repository](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes. It runs the question at the organization level when nothing matches, the match is ambiguous, or you aren't in a git repository.
+By default the question is scoped to the repository you're standing in. The CLI finds the checkout's repository in Actual AI the way every command does, from its `origin` remote, `.actual/repo.json`, its other remotes or its first commit, as [How the CLI finds a repository](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes. It runs the question at the organization level when nothing matches, the match is ambiguous, or you aren't in a git repository.
 
 `--repo` picks the scope and remembers it for later questions from the same working tree:
 

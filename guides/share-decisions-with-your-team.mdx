@@ -3,29 +3,36 @@ title: Share decisions with your team
 description: Add any git repository to Actual AI, with or without GitHub, so its decisions reach every teammate's CLI, plugin and the web app.
 ---
 
-Signed in, a repository's decisions live in [Actual AI](https://app.actual.ai). There your team reads and edits them in the web app, and every teammate's `actual adr refresh`, which the plugin's hooks run, writes them into `.actual/rules/`. Any git repository can be added: one on GitHub, GitLab or Bitbucket, or one with no remote at all. Any member of your organization can add one, and the free plan has no limit on repositories or teammates.
+Signed in, a repository's decisions live in [Actual AI](https://app.actual.ai). There your team reads and edits them in the web app, and every teammate's `actual adr refresh`, which the plugin's hooks run, writes them into `.actual/rules/`. Any git repository can be added: one on GitHub, GitLab or Bitbucket, or one with no remote at all. Any member who can edit decisions can add one, and the free plan has no limit on repositories or teammates.
 
 ## Repositories are added for you
 
 Signed in, in a checkout whose repository your organization doesn't have yet, `actual login`, `actual adr create` and `actual adr refresh` add it, without asking, when the checkout has a decision under `docs/adr/` or `.actual/rules/`. `actual adr create` adds it even in a checkout with no decisions yet, since it's creating one. Each add prints one line:
 
 ```text
-Added acme/api to Acme. Its decisions are now shared with your team: <link>. To undo, remove it in Settings → Repositories.
+Added acme/api to Acme. Its decisions are now shared with your team: <link>. To undo, an admin can remove it in Settings → Repositories.
 ```
 
-The CLI then sends the decisions under `docs/adr/` that Actual AI doesn't have yet, as `actual adr create --all` does, and reports how many. A refresh sends them in the background.
+The CLI then sends the decisions under `docs/adr/` that Actual AI doesn't have yet, as `actual adr create --all` does, and reports how many. A refresh sends them in the background. With `--json`, `login`, `adr create` and `adr refresh` report the add in an `added` object.
 
 Since the plugin's hooks run `actual adr refresh`, a coding agent session in such a checkout adds the repository too. The plugin passes the "Added…" line to your agent once, at the next session start, and never asks you anything.
 
-A repository is never added:
+A repository is never added on its own:
 
 - from a checkout with no decisions, unless you run `actual adr create`;
 - while `CI` is set, as it is in most CI systems;
+- after an admin removed it, as [Remove a repository](#remove-a-repository) describes;
 - while you're signed out.
 
 ## Remove a repository
 
-To undo an add, remove the repository in Actual AI under **Settings → Repositories**.
+An admin removes a repository in Actual AI under **Settings → Repositories**. Its decisions are deleted with it, and the removal holds for your whole organization: no one's CLI or plugin adds that repository again on its own. In their checkouts the rule files come from the decision files under `docs/adr/`, nothing is sent to Actual AI, and the CLI says:
+
+```text
+An admin removed this repository from Acme. Run `actual repo add` to add it again.
+```
+
+Your agent passes that on and leaves adding it again to you. Running `actual repo add`, or adding the repository in the web app, brings it back as a new repository and ends the removal.
 
 ## Add a repository yourself
 
@@ -35,7 +42,7 @@ From the checkout:
 actual repo add
 ```
 
-`actual repo add` adds the checkout's repository to your organization, whether or not it has decisions yet.
+`actual repo add` adds the checkout's repository to your organization, whether or not it has decisions yet, and also while `CI` is set.
 
 From the web app, open **Settings → Repositories → Add repository** and choose **Add without GitHub**. Give the repository a name or its remote URL. The web app then shows the command to run in the checkout, with a copy button:
 
@@ -59,12 +66,13 @@ Each one takes `--json`.
 Every command that works on a repository's decisions in Actual AI, the Advisor included, checks these in order and uses the first that matches:
 
 1. `--repo`, on a command that takes it.
-2. `.actual/repo.json`. When it names a repository in another organization, the CLI says so and stops.
-3. The checkout's remotes, matched by host, owner and name: `origin` first, then `upstream`, then the rest. `git@gitlab.com:acme/platform/api.git` and `https://gitlab.com/acme/platform/api` are the same remote.
-4. The checkout's first commit, which every clone and fork of a repository shares. A shallow clone skips this step. When two repositories in your organization share it, it matches neither, and the CLI lists both and suggests `actual repo link`.
-5. Nothing matched: the repository isn't in Actual AI. The CLI adds it when [the rules above](#repositories-are-added-for-you) allow, and otherwise builds the rule files from `docs/adr/`.
+2. The `origin` remote, matched by host, owner and name. `git@gitlab.com:acme/platform/api.git` and `https://gitlab.com/acme/platform/api` are the same remote.
+3. `.actual/repo.json`. When the file doesn't name one of your organization's repositories, or names one whose history differs from the checkout's, the CLI says so once and goes on to the next step.
+4. The other remotes: `upstream` first, then the rest.
+5. The checkout's first commit, which every clone and fork of a repository shares. A shallow clone skips this step. When two repositories in your organization share it, it matches neither, and the CLI lists both and suggests `actual repo link`.
+6. Nothing matched: the repository isn't in Actual AI. The CLI adds it when [the rules above](#repositories-are-added-for-you) allow, and otherwise builds the rule files from `docs/adr/`.
 
-A teammate who clones the same remote matches at step 3 with nothing to set up. A fork, a moved remote or a checkout with no remote matches at step 2 or step 4.
+A teammate who clones the same remote matches at step 2 with nothing to set up. A checkout with no remote matches at step 3 or step 5, and a fork at step 3, 4 or 5. The CLI remembers what it found for each checkout.
 
 ### `.actual/repo.json`
 
@@ -72,42 +80,48 @@ A teammate who clones the same remote matches at step 3 with nothing to set up. 
 {"repo": "<repository id>"}
 ```
 
-The file names the repository a checkout uses. Commit it, so every clone uses the same repository. The CLI writes it when it adds a checkout that has no remote, when you run `actual repo link`, and when you run `actual repo add --separate`.
+The file names the repository a checkout uses. The CLI writes it when it adds a checkout that has no remote, and `actual repo link` writes it for you. Commit it, so every clone uses the same repository.
 
 ## Forks
 
-A fork's checkout uses the original repository's decisions, through the `.actual/repo.json` it inherited, an `upstream` remote or their shared first commit. No repository is added, and the CLI says so once:
+A fork's checkout uses the original repository's decisions, through an inherited `.actual/repo.json`, an `upstream` remote or their shared first commit. No repository is added, and the CLI says so once:
 
 ```text
-Using acme/api's decisions, because this checkout is a fork of it. To give it its own decisions, run `actual repo add --separate`.
+Using acme/api's decisions for this checkout. To give it its own decisions, run `actual repo add --separate`.
 ```
+
+A draft sent from a fork's checkout is never accepted on its own.
 
 | Case | What happens |
 | --- | --- |
 | A fork you contribute back from, such as `alice/api` forked from `acme/api` | It uses `acme/api`'s decisions, as above |
-| A fork that keeps its own decisions | `actual repo add --separate` adds a repository for the fork's own remote and rewrites `.actual/repo.json`. From then on, the fork's remote matches its own repository. Commit the new `.actual/repo.json` |
-| The original and a fork are both in your organization, and the checkout's remote matches neither | Their shared first commit matches both, so the CLI picks neither. It lists both and suggests `actual repo link <owner/name>` |
+| A fork that keeps its own decisions | `actual repo add --separate` adds a repository for the fork's `origin` remote. From then on, the fork's `origin` matches its own repository |
+| The original and a fork are both in your organization, and the checkout's remotes match neither | Their shared first commit matches both, so the CLI picks neither. It lists both and suggests `actual repo link <owner/name>` |
 | A fork in another organization | It's a separate repository there. Organizations never share repositories |
 | A repository made from a GitHub template | It starts a new history, so it's a separate repository |
 | A renamed or moved remote | Like a fork: the checkout keeps using the repository it had |
 
 ## A repository you push later
 
-1. In a new repository with at least one commit, run `actual repo add`. The CLI adds it with no remote and writes `.actual/repo.json`. Commit that file.
-2. Add a remote and push. On its next run, the CLI updates the repository's remote in Actual AI, without asking. It never replaces a GitHub remote Actual AI already has.
+1. In a new repository with at least one commit, run `actual repo add`. The CLI adds it with no remote and writes `.actual/repo.json`. Commit that file. Two unrelated repositories with the same folder name get separate repositories, such as `api` and `api-2`.
+2. Add a remote and push. On its next run, the CLI updates the repository's remote in Actual AI, without asking, as long as the repository has had no remote until then. It doesn't do this while `CI` is set.
 3. Teammates who clone it match by its remote, by `.actual/repo.json` or by its first commit.
 
 When another repository in your organization already has that remote, the CLI leaves both as they are and says so.
 
 ## When the CLI can't add a repository
 
-When adding fails, or `CI` is set, the CLI builds the rule files from the decision files under `docs/adr/`, as it does signed out, and keeps them in step on every refresh. It says, at most once every ten minutes:
+When the CLI doesn't add a repository, it builds the rule files from the decision files under `docs/adr/`, as it does signed out, keeps them in step on every refresh, and sends nothing to Actual AI. It says why, and each message names the command that fixes it:
 
-```text
-This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.
-```
+| Why | What the CLI says |
+| --- | --- |
+| `CI` is set, or Actual AI couldn't be reached or failed | ``This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.`` |
+| An admin removed the repository | ``An admin removed this repository from Acme. Run `actual repo add` to add it again.`` |
+| Your organization has a repository with the same owner and name on another host | ``acme/api is already in Acme on another host. Run `actual repo add` for details.`` |
+| Actual AI refused your sign-in | ``Actual AI refused this sign-in. Run `actual login` to sign in again.`` |
+| You're no longer in the organization you signed in to | ``You're not a member of Acme anymore. Run `actual login` to sign in to an organization you belong to.`` |
 
-The plugin passes the same line to your agent at session start. When your Actual AI is older than the CLI and can't add repositories, the CLI says "Your Actual AI doesn't support adding repositories from the CLI yet." and builds the rule files from `docs/adr/` the same way.
+The plugin passes the message to your agent at session start. When your Actual AI is older than the CLI and can't add repositories, the CLI says "Your Actual AI doesn't support adding repositories from the CLI yet." and builds the rule files from `docs/adr/` the same way.
 
 When Actual AI can't be reached while the CLI reads a repository's decisions, the rule files stay as they are until the next refresh.
 
@@ -115,14 +129,14 @@ When Actual AI can't be reached while the CLI reads a repository's decisions, th
 
 Decisions, the rule files, the web app's Rules and Review pages, and the CLI and plugin work the same for every repository. Some of Actual AI reads GitHub, so it needs the repository connected through GitHub:
 
-- Insights
 - PR reviews
 - Signals
 - Agent instructions
+- The Dashboard and Insights panels that read GitHub data
 - The sync pull request, which writes the decision and rule files into the repository
 
-For a repository added without GitHub, those places show "Connect GitHub to see your data". An admin sees a **Connect GitHub** button there; everyone else sees "Ask an admin to connect GitHub".
+For a repository added without GitHub, those places show "Connect GitHub to see your data". An admin sees a **Connect GitHub** button there, for a repository on `github.com` or one with no remote; everyone else sees "Ask an admin to connect GitHub". A repository on GitLab, Bitbucket or another host shows the message without the button.
 
 **Connect GitHub**, on the banner or on the repository's row in **Settings → Repositories**, first installs Actual AI's GitHub app when your organization doesn't have it. The admin then picks the GitHub repository, with the one matching the repository's remote listed first. The repository keeps its id, its decisions and their history. Adding the same `github.com` repository through **Add repository** connects the existing repository the same way, rather than adding a second one.
 
-Connecting doesn't open a sync pull request by itself. A repository on GitLab, Bitbucket or another host stays as it is, without those features.
+Connecting turns off the automatic sync pull request for that repository, so none opens by itself.

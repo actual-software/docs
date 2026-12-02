@@ -32,7 +32,7 @@ actual login
 | `--no-browser` | The terminal can't open a browser, as over SSH. The CLI prints the sign-in URL for you to open and waits for the sign-in to finish |
 | `--org <ORG_ID>` | Your account belongs to more than one organization. A single-organization account is picked for you. If you belong to several and the browser doesn't ask within about three minutes, pass `--org` |
 
-Run in a checkout with decisions under `docs/adr/` or `.actual/rules/` that your organization doesn't have yet, `actual login` adds the repository to it and says so, with how to undo it, so its decisions are shared with your team. It never asks first, and it adds nothing while `CI` is set. [Share decisions with your team](/guides/share-decisions-with-your-team) covers when a repository is added and how to remove one.
+Run in a checkout with decisions under `docs/adr/` or `.actual/rules/` that your organization doesn't have yet, `actual login` adds the repository to it and says so, with how to undo it, so its decisions are shared with your team. It never asks first, and it adds nothing while `CI` is set or after an admin removed that repository. [Share decisions with your team](/guides/share-decisions-with-your-team) covers when a repository is added and how an admin removes one.
 
 ## Check who you are
 

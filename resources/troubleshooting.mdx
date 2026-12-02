@@ -72,21 +72,25 @@ See [Sign in](/sign-in).
 
 ## This repository isn't in Actual AI yet
 
-Signed in, the CLI or your agent says:
+Signed in, the CLI or your agent says one of these, and the rule files come from the decision files under `docs/adr/`, kept in step with them, until it's fixed:
 
-```text
-This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.
-```
+| Message | Cause | Fix |
+| --- | --- | --- |
+| ``This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.`` | The CLI didn't add the checkout's repository, because `CI` is set or Actual AI couldn't be reached or failed | Run `actual repo add` in the checkout |
+| ``An admin removed this repository from <org>. Run `actual repo add` to add it again.`` | An admin removed the repository, so no one's CLI adds it again on its own | Run `actual repo add` to add it back as a new repository, if your team wants it there |
+| ``<owner>/<name> is already in <org> on another host. Run `actual repo add` for details.`` | Your organization has a repository with the same owner and name on another host | Run `actual repo add` in a terminal to see which repository and who to ask |
+| ``Actual AI refused this sign-in. Run `actual login` to sign in again.`` | Actual AI no longer accepts your sign-in | Run `actual login` |
+| ``You're not a member of <org> anymore. Run `actual login` to sign in to an organization you belong to.`` | You were removed from the organization you signed in to | Run `actual login` and pick an organization you belong to |
 
-The CLI didn't add the checkout's repository to your organization, because `CI` is set or the add failed. The rule files still come from the decision files under `docs/adr/`, and stay in step with them. Run `actual repo add` in the checkout to add it. "Your Actual AI doesn't support adding repositories from the CLI yet." means your Actual AI is older than the CLI and can't add repositories from it yet; until it's updated, the rule files keep coming from `docs/adr/`.
+"Your Actual AI doesn't support adding repositories from the CLI yet." means your Actual AI is older than the CLI and can't add repositories from it yet; until it's updated, the rule files keep coming from `docs/adr/`.
 
 `actual repo show` says which repository a checkout uses, and why:
 
-- **"Using acme/api's decisions, because this checkout is a fork of it."** The checkout is a fork, or has a moved remote, and uses the original's decisions. To give it its own, run `actual repo add --separate` and commit the new `.actual/repo.json`.
-- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remote matches neither. Pick one with `actual repo link <owner/name>`.
-- **A repository in another organization.** `.actual/repo.json` names a repository your sign-in's organization doesn't have. Sign in to that organization, or run `actual repo link` with one of yours.
+- **"Using acme/api's decisions for this checkout."** The checkout is a fork, or has a moved remote, and uses the original's decisions. To give it its own, run `actual repo add --separate`.
+- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remotes match neither. Pick one with `actual repo link <owner/name>`.
+- **A notice about `.actual/repo.json`.** The file doesn't name one of your organization's repositories, or names one with a different history, so the CLI ignored it and found the repository another way. Run `actual repo link` to rewrite it.
 
-To remove a repository the CLI added, use **Settings → Repositories** in Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team) covers each case.
+To undo an add, an admin removes the repository in **Settings → Repositories** in Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team) covers each case.
 
 ## Codex runs no checks
 
