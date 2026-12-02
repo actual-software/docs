@@ -1,9 +1,9 @@
 ---
 title: "Settings"
-description: "The plugin's eight settings in Claude Code and the ACTUAL_ environment switches its hooks read, with defaults and which one wins."
+description: "The plugin's thirteen settings in Claude Code and the ACTUAL_ environment switches its hooks read, with defaults and which one wins."
 ---
 
-The plugin has eight settings in Claude Code, for rule briefing, the denial dialog and unattended agents. Its hooks also read a set of `ACTUAL_` environment switches, which work in Claude Code and Codex alike. Codex has no per-plugin settings, so the switches are the only way to set anything there.
+The plugin has thirteen settings in Claude Code, for turning its hooks off, rule briefing, the denial dialog and unattended agents. Its hooks also read a set of `ACTUAL_` environment switches, which work in Claude Code and Codex alike. Codex has no per-plugin settings, so the switches are the only way to set anything there.
 
 ## Settings in Claude Code
 
@@ -11,7 +11,12 @@ Change these under `/plugin` in Claude Code, where each appears as a row with th
 
 | Key | Row title | Type | Default | What it does |
 |---|---|---|---|---|
-| `maxSessionChars` | Rule brief: per-session character budget | number | `48000` | Stops briefing once this many characters of rule context have reached the agent in one session, and tells the agent once. `0` turns briefing off where the mod loads. The `Read` hook used on older Claude Code has no cap. |
+| `allHooks` | Hooks: run Actual's hooks | boolean | `true` | Off, stops everything the plugin does in a session: both checks, rule briefing, the session summary row, the rule file refresh, the denial dialog and the version checks. |
+| `planCheck` | Hooks: check plans | boolean | `true` | Checks the agent's plan against `.actual/rules/` before you see the approval dialog. |
+| `implCheck` | Hooks: check each turn's changes | boolean | `true` | Checks the agent's changes against `.actual/rules/` at the end of every turn. |
+| `briefReads` | Hooks: brief rules on file reads | boolean | `true` | Tells the agent which rules govern a file when it reads it, including shell reads such as `cat`. |
+| `briefWrites` | Hooks: brief rules on file writes | boolean | `true` | Tells the agent which rules govern a file when it edits or writes it. |
+| `maxSessionChars` | Rule brief: per-session character budget | number | `48000` | Stops briefing once this many characters of rule context have reached the agent in one session, and tells the agent once. To turn briefing off, use `briefReads` and `briefWrites`. The `Read` hook used on older Claude Code has no cap. |
 | `maxChars` | Rule brief: maximum characters per brief | number | CLI default (4000) | Passed to `actual rules brief --max-chars`. Rules are dropped whole, lowest-ranked first. |
 | `limit` | Rule brief: decisions per brief | number | CLI default (2) | Passed to `actual rules brief --limit`. |
 | `rulesPerDecision` | Rule brief: rules per decision | number | CLI default (8) | Passed to `actual rules brief --rules-per-decision`. |
@@ -24,6 +29,11 @@ An environment variable wins over its row in both directions: the row is your la
 
 | Setting | Variable that wins over it |
 |---|---|
+| `allHooks` | `ACTUAL_HOOKS` |
+| `planCheck` | `ACTUAL_PLAN_CHECK` |
+| `implCheck` | `ACTUAL_IMPL_CHECK` |
+| `briefReads` | `ACTUAL_RULES_BRIEF_READS` |
+| `briefWrites` | `ACTUAL_RULES_BRIEF_WRITES` |
 | `maxSessionChars` | `ACTUAL_RULES_BRIEF_MAX_SESSION_CHARS` |
 | `maxChars` | `ACTUAL_RULES_BRIEF_MAX_CHARS` |
 | `limit` | `ACTUAL_RULES_BRIEF_LIMIT` |
@@ -32,13 +42,15 @@ An environment variable wins over its row in both directions: the row is your la
 | `overrideDialog` | `ACTUAL_OVERRIDE_DIALOG` |
 | `unattended` | `ACTUAL_UNATTENDED` |
 
+Turning off every hook wins over the other switches: while `allHooks` is off or `ACTUAL_HOOKS=off` is set, `ACTUAL_PLAN_CHECK=on` and the other single switches don't turn their hook back on. `ACTUAL_PLAN_GATE=off`, the old name of `ACTUAL_HOOKS=off`, also wins over `ACTUAL_HOOKS=on`, and `ACTUAL_RULES_BRIEF=off` wins over `ACTUAL_RULES_BRIEF_READS=on` and `ACTUAL_RULES_BRIEF_WRITES=on`.
+
 The briefing settings need the plugin's mod, which loads on Claude Code 2.1.287 or later, or on 2.1.285 and 2.1.286 with `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1`.
 
 ## Unattended mode
 
 Claude Code holds a plan at its approval dialog until someone answers, so an agent nobody is watching would wait there for good. Turn on the `unattended` row, or set `ACTUAL_UNATTENDED=on`, and the plugin answers that dialog for the agent.
 
-The plan check still runs first. A conflicting plan is denied and revised as before, and only a plan the check passes, or couldn't check, is approved. The session then goes back to the permission mode it had before planning. Unattended mode also turns the denial dialog off, whatever `overrideDialog` or `ACTUAL_OVERRIDE_DIALOG` say, so the agent revises on its own. In Codex it sends the agent straight back on a conflict instead of ending the turn to ask you.
+The plan check still runs first. A conflicting plan is denied and revised as before, and only a plan the check passes, or couldn't check, is approved. While the plan check is switched off, every plan is approved unchecked. The session then goes back to the permission mode it had before planning. Unattended mode also turns the denial dialog off, whatever `overrideDialog` or `ACTUAL_OVERRIDE_DIALOG` say, so the agent revises on its own. In Codex it sends the agent straight back on a conflict instead of ending the turn to ask you.
 
 <Warning>
 While it's on, unattended mode approves plans in every repository, with rules or without. Leave it off wherever a person reviews plans, because it approves on their behalf.
@@ -52,8 +64,14 @@ The hooks and the mod read these variables. Set them in the environment Claude C
 
 | Variable | Values | Default | What it does |
 |---|---|---|---|
-| `ACTUAL_PLAN_GATE` | `off` | on | Turns off every hook: both checks, briefing, the rule file refresh, the denial dialog and the version checks. In Claude Code, the session summary row stays. |
-| `ACTUAL_RULES_BRIEF` | `off` | on | Turns off briefing alone, and in Codex the session summary line, while both checks keep running. |
+| `ACTUAL_HOOKS` | `on`, `off` | on, or the `allHooks` row | `off` turns off every hook: both checks, briefing, the session summary, the rule file refresh, the denial dialog and the version checks. `on` turns them on over the row. |
+| `ACTUAL_PLAN_GATE` | `off` | on | The old name of `ACTUAL_HOOKS=off`, and still works. |
+| `ACTUAL_PLAN_CHECK` | `on`, `off` | on, or the `planCheck` row | `off` turns off the plan check alone; the change check and briefing keep running. |
+| `ACTUAL_IMPL_CHECK` | `on`, `off` | on, or the `implCheck` row | `off` turns off the check of each turn's changes alone; the plan check and briefing keep running. |
+| `ACTUAL_RULES_BRIEF_READS` | `on`, `off` | on, or the `briefReads` row | `off` turns off briefing when the agent reads a file, including shell reads; writes are still briefed. |
+| `ACTUAL_RULES_BRIEF_WRITES` | `on`, `off` | on, or the `briefWrites` row | `off` turns off briefing when the agent edits or writes a file; reads are still briefed. |
+| `ACTUAL_RULES_BRIEF` | `off` | on | Turns off briefing on reads and writes, and in Codex the session summary line, while both checks keep running. |
+| `ACTUAL_PROMPT_RANK` | `off` | on | Skips the background rank of your first prompt that orders [rule briefs](/guides/rule-briefs#briefing-for-your-task) by your task: one model call per session. The checks' own scores are still kept. The CLI reads it, so no hook passes a flag. Needs Actual CLI 0.19.0 or later. |
 | `ACTUAL_ADR_REFRESH` | `off` | on | Turns off the [rule file refresh](/plugin/hooks#the-rule-file-refresh) alone, so the checks and briefing read `.actual/rules/` as it stands. |
 | `ACTUAL_ADR_REFRESH_EVERY` | a number of seconds | `300` | How far apart tool calls refresh the rule files, per checkout. `0` refreshes on every call. A session start, prompt, plan check and change check refresh every time. |
 | `ACTUAL_RULES_DIR` | a path | `<repo>/.actual/rules` | Governs against another rules directory, such as a monorepo subproject's. The hooks pass it to the CLI as `--rules-dir`. The [rule file refresh](/plugin/hooks#the-rule-file-refresh) runs only when this path ends in `.actual/rules`, and treats the folder holding it as the repository root. |

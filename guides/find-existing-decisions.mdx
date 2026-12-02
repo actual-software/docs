@@ -15,7 +15,7 @@ actual rules ls path/to/repo  # another repository root
 actual rules ls --json        # the same report as JSON
 ```
 
-A rule file can open with a YAML header that names its decision's id, status and the paths it governs. A decision whose status is `draft`, `deferred`, `rejected` or similar doesn't govern. With `--json`, a document with a header also reports its `adr_id`, `status` and `root`. Reading headers needs Actual CLI 0.9.0 or later.
+A rule file can open with a YAML header that names its decision's id, status and the paths it governs. A decision whose status is `draft`, `deferred`, `rejected` or similar doesn't govern. With `--json`, a document with a header also reports its `adr_id`, `status` and `root`.
 
 ## Decisions that govern a path
 
@@ -64,7 +64,7 @@ actual rules index --clear    # remove every cached index, then rebuild this one
 
 ## Decision files in the repository
 
-Signed out, `actual adr list` and `actual adr show` (CLI 0.17.0 or later) read the decision files under `docs/adr/`, leaving out `docs/adr/drafts/`:
+Signed out, `actual adr list` and `actual adr show` read the decision files under `docs/adr/`, leaving out `docs/adr/drafts/`:
 
 ```bash
 actual adr list                 # files with an ADR header

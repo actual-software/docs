@@ -28,6 +28,8 @@ Codex has no Read tool, so the plugin briefs the files a read-only shell command
 
 ## Brief contents and limits
 
+A brief carries the decisions that govern the file as the checks apply them. A decision that declares paths is briefed only for a file those paths cover, however many words the file's path shares with it; one that declares no paths can be found by those words. Before Actual CLI 0.18.1, a decision scoped to other paths could be briefed on such shared words, and could take the brief's place from one that applied.
+
 Run `actual rules brief` with a file to see the brief your agent gets for it:
 
 ```bash
@@ -42,7 +44,7 @@ A brief carries the best-ranked decisions for the file and the rules from each, 
 | `--rules-per-decision <RULES_PER_DECISION>` | 8 | Rules carried per decision |
 | `--max-chars <MAX_CHARS>` | 4000 | Characters in the whole brief. Rules are dropped whole, lowest-ranked first, and the brief says how many decisions it left out |
 | `--min-score <SCORE>` | none | The score a rule document must reach to be briefed at all |
-| `--max-session-chars <CHARS>` | none | Characters of briefs one session receives, in the hook modes. Actual CLI 0.15.0 or later |
+| `--max-session-chars <CHARS>` | none | Characters of briefs one session receives, in the hook modes |
 
 `--min-score` falls back to the repository's own floor, then the user-wide `rules_min_score` config key. A rule's score reflects how narrowly its paths are written, so the useful floor differs from one repository to the next. Set one repository's floor with:
 
@@ -50,7 +52,17 @@ A brief carries the best-ranked decisions for the file and the rules from each, 
 actual config set --repo rules_min_score <score>
 ```
 
-`rules brief` reads rule files with a YAML header from Actual CLI 0.9.0 on, as well as the original format.
+`rules brief` reads rule files with a YAML header as well as the original format.
+
+## Briefing for your task
+
+When more decisions govern a file than a brief carries, the brief has to choose, and the file's path alone can't say which ones your task is about. The plugin ranks your task once, in the background, so a brief can.
+
+On the first prompt of a session that says what the task is (20 characters or more), the CLI starts a background process that has your configured model score the rules the prompt matches, from 0 to 9. Your prompt isn't held up, and the process runs once per session. The plan and change checks add the scores their own rank gives against the plan and the diff, which cost nothing extra and outrank the prompt's.
+
+A brief then names first the decisions the task is about, and last those scored unrelated. It only reorders what the path search found: no rule is dropped and none is added. With no runner, a rank that fails or runs late, or a prompt too short to rank, briefs are ordered by path as before. `/clear` starts the task afresh and the next prompt is ranked again; a compaction keeps it.
+
+The ranking keeps rule ids and scores on your machine, never your prompt. The prompt goes to your AI provider, as a check's plan does. Set `ACTUAL_PROMPT_RANK=off` to skip the call. This needs Actual CLI 0.19.0 or later.
 
 ## Tune briefing
 
@@ -65,7 +77,7 @@ Each limit has a row under `/plugin` in Claude Code and an environment variable.
 | Rule brief: minimum rule score | `ACTUAL_RULES_BRIEF_MIN_SCORE` | Passed as `--min-score`. Raise it if briefing feels noisy |
 | Rule brief: log the budget each call | `ACTUAL_HOOK_DEBUG` | Writes a dim transcript line with the characters briefed so far and the session's context use. The variable also adds a note for each read that wasn't briefed |
 
-Two switches turn briefing off. `ACTUAL_RULES_BRIEF=off` stops briefing alone and leaves the checks running. `ACTUAL_PLAN_GATE=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
+`ACTUAL_PROMPT_RANK=off` keeps the background rank of your first prompt from running, and leaves briefs ordered by path. To stop briefing on reads or on writes, turn off the "Hooks: brief rules on file reads" or "Hooks: brief rules on file writes" row under `/plugin`, or set `ACTUAL_RULES_BRIEF_READS=off` or `ACTUAL_RULES_BRIEF_WRITES=off`. `ACTUAL_RULES_BRIEF=off` stops both and leaves the checks running. `ACTUAL_HOOKS=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
 
 ## A brief that doesn't appear
 

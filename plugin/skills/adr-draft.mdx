@@ -3,7 +3,7 @@ title: "The adr-draft skill"
 description: "The plugin's adr-draft skill drafts one ADR with you, or a change to one, and creates, updates or deletes it with the Actual CLI once you agree."
 ---
 
-The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual:adr-draft` in Claude Code or `$adr-draft` in Codex. It comes with the plugin, though it needs Actual CLI 0.17.0 or later.
+The `adr-draft` skill writes one architecture decision record (ADR) with you. You state a decision, or you or your agent notice one in the code, and the agent drafts the ADR, shows it in full and runs `actual adr create` only once you agree. It changes or removes an ADR the same way, with `actual adr update` and `actual adr delete`. Ask for one in plain words, or call it with `/actual:adr-draft` in Claude Code or `$adr-draft` in Codex.
 
 ## Calling the skill
 
@@ -35,7 +35,7 @@ What each command does depends on whether you're signed in to Actual AI with `ac
 
 <Steps>
   <Step title="Check the CLI">
-    Your agent runs `actual --version`. When the Actual CLI is missing or older than 0.17.0, it offers to install or upgrade it and doesn't go on until you answer. Without 0.17.0 it can still draft an ADR and show it, but it won't create, change or remove one, because only the CLI writes ADRs in the layout the checks read.
+    Your agent runs `actual --version`. When the Actual CLI is missing or too old, it offers to install or upgrade it and doesn't go on until you answer. If you decline, it can still draft an ADR and show it, but it won't create, change or remove one, because only the CLI writes ADRs in the layout the checks read.
   </Step>
   <Step title="Read the decisions you have">
     `actual whoami` tells it whether you're signed in, which decides where each command acts. `actual adr list` reads the decision files under `docs/adr/` when you're signed out, or the repository's decisions in Actual AI when you're signed in, and `actual adr show` opens the related ones. For a new ADR it also looks in `docs/adr/` itself, since `list` doesn't show files with no ADR header. When a decision you have already covers the request, it names that decision and offers to update it instead.
@@ -93,7 +93,7 @@ Signed out, the CLI refuses `create --all`, since sending needs a sign-in, and t
 
 ## Requirements
 
-- **Actual CLI 0.17.0 or later**, the first release whose `create`, `update` and `delete` work on `docs/adr/` signed out. From 0.14.0 through 0.16.0 those commands need a sign-in, and a CLI older than 0.14.0 answers `actual adr` with `unrecognized subcommand 'adr'`. Check with `actual --version`, and upgrade the way you installed it, such as `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`; [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
+- **The Actual CLI**, which creates, changes and removes the ADRs. Check with `actual --version`, and upgrade the way you installed it, such as `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`; [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
 - **A sign-in to Actual AI** only for drafts and for decisions kept in Actual AI. `actual login` opens a browser, so you run it yourself, in your terminal or, in Claude Code, by typing `! actual login` at the prompt; see [Sign in](/sign-in).
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).

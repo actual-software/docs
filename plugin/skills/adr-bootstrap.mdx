@@ -5,7 +5,7 @@ description: "The plugin's adr-bootstrap skill proposes ADRs for the decisions a
 
 The `adr-bootstrap` skill proposes a repository's foundation set of architecture decision records (ADRs), from the conventions its code already follows. Your agent surveys the code, the files under `docs/adr/` and, if you agree, your past coding-agent sessions in the checkout. It drafts up to ten ADRs and asks whether to create them all, review them or choose some, and the [`adr-draft`](/plugin/skills/adr-draft) skill creates only the ones you pick.
 
-Call it with `/actual:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words. It comes with the plugin and needs Actual CLI 0.17.0 or later, with `adr-draft` beside it.
+Call it with `/actual:adr-bootstrap` in Claude Code or `$adr-bootstrap` in Codex, or ask in plain words.
 
 ## Calling the skill
 
@@ -19,7 +19,7 @@ In Claude Code, add the scope you want to the command:
 
 In Codex, start the prompt with `$adr-bootstrap`, adding a number of commits or "this session" to narrow it. In plain words, ask for something like "Propose the foundation ADRs for this repository". The two narrower scopes read no past sessions.
 
-When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When files under `docs/adr/` are ADRs in another format, Actual CLI newer than 0.18.0 recommends converting them with `actual adr normalize` instead, and your agent offers that, not this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
+When `actual adr refresh` finds that none of the repository's decisions governs yet, it recommends this skill. When files under `docs/adr/` are ADRs in another format, it recommends converting them with `actual adr normalize` instead, and your agent offers that, not this skill. When that recommendation alone brings your agent to the skill, it tells you the repository has no decisions yet, offers the survey in one question and runs it only on a yes. After a no, it doesn't offer again in that session.
 
 ## Past sessions
 
@@ -58,7 +58,7 @@ Signed in, a headed file under `docs/adr/` that Actual AI doesn't have yet isn't
 
 Before it surveys anything, your agent runs `actual adr discover` to find the ADRs under `docs/adr/` that were written in another format, such as MADR or a team template, which no check reads yet. It tells you those are your existing decisions and offers to convert them with `actual adr normalize`, the steps [The actual skill](/plugin/skills/actual) follows: a dry run you see before anything is written, then a question for anything the file leaves open, such as a status it doesn't state. Converted files keep their names, and each accepted one gets a rule file, so the checks enforce it at once. Signed in, the agent also asks before saving them to Actual AI with `--push`.
 
-If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover. Plugin 2.1.0 added this step. Before it, the skill drafted each such file as a new ADR beside the original.
+If you decline, the files stay as they are, and the agent doesn't draft them again. Either way it reads them as decisions the repository already has, and proposes only what they don't cover.
 
 Converting suits a handful of files. When there are more than about twenty, such as hundreds a tool generated from one template, the agent looks at a sample first and offers a second choice: a foundation set of at most ten ADRs drafted from those files, grouped by topic, each naming the files it came from. Once you've created your picks, it offers to move the originals out of `docs/adr/` with `git mv`, for example to `docs/adr-archive/`, where no check reads them. It moves them only if you say yes.
 
@@ -80,7 +80,7 @@ Signed out, there's no status to pick: each pick becomes an accepted decision do
 
 ## Requirements
 
-- **Actual CLI 0.17.0 or later.** On an older CLI your agent offers the upgrade, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) lists what older versions do.
+- **The Actual CLI.** When it's missing or too old, your agent offers to install or upgrade it, and without it drafts and shows the ADRs but creates none. [The adr-draft skill](/plugin/skills/adr-draft#requirements) says how to check and upgrade it.
 - **The `adr-draft` skill**, which creates each pick. It comes with the plugin, and installing the skills on their own with `npx skills add actual-software/actual-plugin` brings it too. When `adr-draft` is missing, your agent says so and stops before creating anything.
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).

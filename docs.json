@@ -103,6 +103,12 @@
             ]
           },
           {
+            "group": "Other commands",
+            "pages": [
+              "cli/plugin"
+            ]
+          },
+          {
             "group": "Configuration",
             "pages": [
               "cli/configuration-keys",
