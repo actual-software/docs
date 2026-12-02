@@ -41,6 +41,7 @@
             "group": "Guides",
             "pages": [
               "guides/write-and-draft-decisions",
+              "guides/share-decisions-with-your-team",
               "guides/find-existing-decisions",
               "guides/context-files-with-adr-bot",
               "guides/rule-briefs",

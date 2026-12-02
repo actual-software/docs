@@ -9,7 +9,7 @@ The quickest fix is often to ask your agent: "Diagnose why Actual is failing." T
 
 In a repository with `.actual/rules/`, your prompts are stopped with a message saying what to install or run, such as `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.` The session start shows the same message first. [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks) lists every case.
 
-The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.19.0 or later.
+The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.20.0 or later.
 
 Install or upgrade with the package manager you used, then confirm the version:
 
@@ -29,7 +29,7 @@ actual --version
 In a repository without rule files under `.actual/rules/`, the plugin runs no check. It says once that no decision governs the repository yet, and in Claude Code it tells your agent once a session when the Actual CLI isn't installed. Run `actual rules ls` in the repository to see the rule documents the checks read, with their counts and any warnings.
 
 - **No Actual CLI.** The plugin does nothing without it. Install it with `npm install -g @actualai/actual` or `brew install actual-software/actual/actual`, or ask your agent to.
-- **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, accepted decisions arrive through the pull request Actual AI opens. See [Write and draft decisions](/guides/write-and-draft-decisions).
+- **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, `actual adr refresh`, which the plugin's hooks run, writes the rule files of the repository's accepted decisions in Actual AI. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
 - **Decisions that don't govern.** A decision whose status is `draft`, `deferred`, `rejected` or similar is read by no check.
 - **Rules in another directory.** In a monorepo subproject, point the plugin at the right directory with `ACTUAL_RULES_DIR`. See [Settings](/plugin/settings).
@@ -70,6 +70,29 @@ Plain `actual whoami` reads only the credentials on your machine. `actual whoami
 - **Exit code 3**: the server couldn't be reached or failed. Your sign-in may be fine; try again later.
 
 See [Sign in](/sign-in).
+
+## This repository isn't in Actual AI yet
+
+Signed in, the CLI or your agent says one of these, and the rule files come from the decision files under `docs/adr/`, kept in step with them, until it's fixed:
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| ``This repository isn't in Actual AI yet. Run `actual repo add` to share its decisions with your team.`` | The CLI didn't add the checkout's repository, because `CI` is set or Actual AI couldn't be reached or failed | Run `actual repo add` in the checkout |
+| ``An admin removed this repository from <org>. Run `actual repo add` to add it again.`` | An admin removed the repository, so no one's CLI adds it again on its own | Run `actual repo add` to add it back as a new repository, if your team wants it there |
+| ``<owner>/<name> is already in <org> on another host. Run `actual repo add` for details.`` | Your organization has a repository with the same owner and name on another host | Run `actual repo add` in a terminal to see which repository and who to ask |
+| ``Actual AI refused this sign-in. Run `actual login` to sign in again.`` | Actual AI no longer accepts your sign-in | Run `actual login` |
+| ``Your role in <org> can't add repositories. Ask an admin to run `actual repo add` here, or to give you a role that can edit decisions.`` | Your role in the organization can't edit decisions, so it can't add repositories | Ask an admin to run `actual repo add` in the checkout, or to change your role |
+| ``You're not a member of <org> anymore. Run `actual login` to sign in to an organization you belong to.`` | You were removed from the organization you signed in to | Run `actual login` and pick an organization you belong to |
+
+"Your Actual AI doesn't support adding repositories from the CLI yet." means your Actual AI is older than the CLI and can't add repositories from it yet; until it's updated, the rule files keep coming from `docs/adr/`.
+
+`actual repo show` says which repository a checkout uses, and why:
+
+- **"Using acme/api's decisions for this checkout."** The checkout is a fork, or has a moved remote, and uses the original's decisions. To give it its own, run `actual repo add --separate`.
+- **Two repositories listed.** The checkout's first commit matches two repositories in your organization, such as an original and its fork, and its remotes match neither. Pick one with `actual repo link <owner/name>`, or give the checkout its own with `actual repo add --separate`. Until then `actual repo add` and `actual adr create` exit 2, while `actual repo show` and `actual adr refresh` exit 0.
+- **A notice about `.actual/repo.json`.** The file doesn't name one of your organization's repositories, or names one with a different history, so the CLI ignored it and found the repository another way. Run `actual repo link` to rewrite it.
+
+To undo an add, an admin removes the repository in **Settings → Repositories** in Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team) covers each case.
 
 ## Codex runs no checks
 

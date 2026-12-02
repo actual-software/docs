@@ -17,6 +17,8 @@ Your team writes its architecture decisions down, and each decision comes with a
 
 The checks, `actual rules` and the rule briefs need no Actual AI account. [Sign in](/sign-in) when you want to manage your organization's decisions from the terminal or ask the Advisor.
 
+Signed in, a repository's decisions go up to Actual AI, where your team reads and edits them in the web app, and come back down to every teammate's `.actual/rules/` through `actual adr refresh`, which the plugin's hooks run. Any git repository works, with or without GitHub, and a checkout with decisions is added to your organization the first time the CLI needs it. See [Share decisions with your team](/guides/share-decisions-with-your-team).
+
 ## A turn in Claude Code
 
 ```mermaid
