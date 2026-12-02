@@ -205,7 +205,7 @@ Every `actual adr` command takes `--json`, which prints its result as JSON on st
 | --- | --- |
 | 0 | Done. `actual adr refresh` always exits 0 |
 | 1 | A decision failed a check: the local save check, a `--policy` or `--level` that doesn't parse, a blank `update --title` or policy statement, Actual AI's refusal of its content, `adr check`, `create`'s duplicate refusal, or a file `create --all` didn't save |
-| 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out; a sign-in without access to the decision; no connected repository could be chosen; or a value refused as the command line is read |
+| 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out; a sign-in without access to the decision; no connected repository could be chosen; or an argument the command can't use, such as a value refused as the command line is read or a file `normalize` is given that isn't a markdown file under `docs/adr/` (reported as an argument error) |
 | 3 | Actual AI couldn't be reached or answered with another error; no decision, or signed out no decision file, has that id; the decision can't take the change, such as a signed-out `update` of a file whose status doesn't govern; or a `create` whose outcome is unknown |
 | 5 | A local file couldn't be read or written |
 
