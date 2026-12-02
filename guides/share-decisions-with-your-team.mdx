@@ -66,7 +66,7 @@ Each one takes `--json`, and reports an add in an `added` object.
 Every command that works on a repository's decisions in Actual AI, the Advisor included, checks these in order and uses the first that matches:
 
 1. `--repo`, on a command that takes it.
-2. The `origin` remote, matched by host, owner and name. `git@gitlab.com:acme/platform/api.git` and `https://gitlab.com/acme/platform/api` are the same remote.
+2. The `origin` remote, matched by host, owner and name. `git@gitlab.com:acme/platform/api.git` and `https://gitlab.com/acme/platform/api` are the same remote. A remote that uses an SSH host alias from `~/.ssh/config`, such as `git@github-work:acme/api.git`, counts as the host the alias names, which the CLI reads locally with `ssh -G`.
 3. `.actual/repo.json`. When the file doesn't name one of your organization's repositories, or names one whose history differs from the checkout's, the CLI says so once and goes on to the next step.
 4. The other remotes: `upstream` first, then the rest.
 5. The checkout's first commit, which every clone and fork of a repository shares. A shallow clone skips this step. When two repositories in your organization share it, it matches neither: the CLI lists both and suggests `actual repo link` or `actual repo add --separate`. `actual repo add` and `actual adr create` then exit 2; `actual repo show` and `actual adr refresh` exit 0.
