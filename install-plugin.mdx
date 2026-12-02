@@ -3,13 +3,13 @@ title: Install the plugin
 description: Add the Actual.AI Plugin to Claude Code or Codex so its checks, rule briefs and overrides run in your sessions.
 ---
 
-The plugin runs the checks inside your coding agent. It checks a plan before you approve it and the agent's changes at the end of each turn, briefs the agent on the rules for each file it reads, and lets you override a denied rule from the session. The [Actual CLI](/install-cli) does the checking, so you install both. In a repository with no rule files under `.actual/rules/`, the plugin runs no check; it only tells your agent once that no decision governs the repository yet, and offers the adr-bootstrap skill.
+The plugin runs the checks inside your coding agent. It checks a plan before you approve it and the agent's changes at the end of each turn, briefs the agent on the rules for each file it reads, and lets you override a denied rule from the session. The [Actual CLI](/install-cli) does the checking, so you install both. In a repository with no rule files under `.actual/rules/`, the plugin runs no check; it only tells your agent once that no decision governs the repository yet, and offers the adr-bootstrap skill. In Claude Code it also tells your agent once a session when the CLI isn't installed.
 
 The plugin lives in [actual-software/actual-plugin](https://github.com/actual-software/actual-plugin) and installs from its `main` branch. Its plugin id is `actual` and its marketplace id is `actual-ai`.
 
 ## Claude Code
 
-Run each command on its own, as a message in a Claude Code session.
+Run the first three commands one at a time, as messages in a Claude Code session, and install the CLI from a terminal.
 
 <Steps>
   <Step title="Add the marketplace">
@@ -27,14 +27,27 @@ Run each command on its own, as a message in a Claude Code session.
     /reload-plugins
     ```
   </Step>
-  <Step title="Run the skill">
-    ```text
-    /actual
+  <Step title="Install the Actual CLI">
+    The plugin runs the `actual` command and does nothing without it:
+
+    ```bash
+    npm install -g @actualai/actual
     ```
 
-    The first time you run it, the skill looks for the Actual CLI. When it's missing, the skill asks before installing it with `npm install -g @actualai/actual`, then confirms the install with `actual --version`. To use Homebrew or a downloaded binary instead, see [Install the CLI](/install-cli).
+    Or `brew install actual-software/actual/actual`. Both keep the CLI and the plugin up to date for you; [Install the CLI](/install-cli) has the other options. When you ask your agent to install the plugin, it installs the CLI or offers to.
+  </Step>
+  <Step title="Set up your decisions">
+    In each repository, run:
+
+    ```text
+    /actual:adr-bootstrap
+    ```
+
+    It converts the ADRs the repository already has, then asks whether to draft ADRs for what they don't cover, and creates the ones you pick with their rule files under `.actual/rules/`, which the checks read. [adr-bootstrap](/plugin/skills/adr-bootstrap) has the details.
   </Step>
 </Steps>
+
+There's nothing to configure: every plugin setting works as it is. When `/plugin install` shows the plugin's options, or `claude plugin install` says they're "not yet set", you can leave them as they are. [Settings](/plugin/settings) lists them.
 
 ## Codex
 
@@ -59,7 +72,7 @@ Codex's public plugin directory doesn't list plugins that carry hooks, so you wo
 
 ## The skill on its own
 
-These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and on first use it offers to install the CLI when it isn't on your `PATH`. The [`adr-draft`](/plugin/skills/adr-draft) and [`adr-bootstrap`](/plugin/skills/adr-bootstrap) skills still write ADRs with you.
+These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and when the CLI isn't on your `PATH` it installs it if you asked it to set up Actual, and otherwise offers to. The [`adr-draft`](/plugin/skills/adr-draft) and [`adr-bootstrap`](/plugin/skills/adr-bootstrap) skills still write ADRs with you.
 
 With skills.sh:
 

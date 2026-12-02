@@ -2,19 +2,26 @@
 """The release job's GitHub steps (.github/workflows/cli-release.yml).
 
     python3 scripts/release_job.py find [--tag v0.17.0] [--force]
-    python3 scripts/release_job.py merge-waiting --tag v0.17.0 [--dry-run]
+    python3 scripts/release_job.py merge-waiting --tag v0.17.0 [--plugin-tag v3.5.0] [--dry-run]
 
 `find` names the Actual CLI release to document and prints `key=value` lines
-for $GITHUB_OUTPUT. `merge-waiting` merges each open pull request labelled
-`awaits-cli-release` once the release meets every condition its body names:
+for $GITHUB_OUTPUT. `merge-waiting` checks each open pull request labelled
+`awaits-cli-release`, `awaits-plugin-release` or both against the latest
+Actual CLI release and the latest plugin release, using the lines its body
+names for each label:
 
     CLI pull request: https://github.com/actual-software/actual-cli/pull/123
     Minimum CLI version: 0.17.0
+    Plugin pull request: https://github.com/actual-software/actual-plugin/pull/45
+    Minimum plugin version: 3.5.0
 
-A pull request that meets them but can't merge (it lacks an approval, or it
+When the releases meet every label's conditions, it merges the pull request.
+When they meet one label's conditions but not the other's, it removes the met
+label and comments, so the pull request waits only for the other release. A
+pull request that meets them all but can't merge (it lacks an approval, or it
 conflicts) gets one comment per head commit saying why. Both commands read
-GITHUB_TOKEN or GH_TOKEN; actual-cli is public, so the workflow's own token
-reads it, and writes go only to this repository.
+GITHUB_TOKEN or GH_TOKEN; actual-cli and actual-plugin are public, so the
+workflow's own token reads them, and writes go only to this repository.
 """
 
 from __future__ import annotations
@@ -33,12 +40,38 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cli_reference import read_documented_version, version_key  # noqa: E402
 
 CLI_REPO = "actual-software/actual-cli"
-LABEL = "awaits-cli-release"
+PLUGIN_REPO = "actual-software/actual-plugin"
 COMMENT_MARK = "<!-- cli-release-job: {sha} -->"
 
-CLI_PR_LINE = re.compile(r"^[ \t>*_-]*CLI pull requests?:[ \t]*(.+)$", re.I | re.M)
-MIN_VERSION_LINE = re.compile(r"^[ \t>*_-]*Minimum CLI version:[ \t]*`?v?(\d+\.\d+\.\d+)`?[ \t]*$", re.I | re.M)
-CLI_PR_REF = re.compile(r"(?:github\.com/actual-software/actual-cli/pull/|actual-software/actual-cli#)(\d+)")
+
+@dataclass(frozen=True)
+class Product:
+    """A product a docs pull request can wait for, and how its body names the wait."""
+
+    name: str  # as the job's comments and reasons say it
+    word: str  # the word the body's lines use: "CLI" or "plugin"
+    repo: str
+    label: str
+
+    @property
+    def short(self) -> str:
+        return self.repo.split("/")[1]
+
+    def pr_line(self) -> re.Pattern:
+        return re.compile(rf"^[ \t>*_-]*{self.word} pull requests?:[ \t]*(.+)$", re.I | re.M)
+
+    def min_version_line(self) -> re.Pattern:
+        return re.compile(
+            rf"^[ \t>*_-]*Minimum {self.word} version:[ \t]*`?v?(\d+\.\d+\.\d+)`?[ \t]*$", re.I | re.M
+        )
+
+    def pr_ref(self) -> re.Pattern:
+        return re.compile(rf"(?:github\.com/{self.repo}/pull/|{self.repo}#)(\d+)")
+
+
+CLI = Product("Actual CLI", "CLI", CLI_REPO, "awaits-cli-release")
+PLUGIN = Product("plugin", "plugin", PLUGIN_REPO, "awaits-plugin-release")
+PRODUCTS = (CLI, PLUGIN)
 
 
 class GitHubError(Exception):
@@ -91,53 +124,54 @@ class GitHub:
 
 @dataclass
 class Conditions:
-    cli_prs: list[int] = field(default_factory=list)
+    prs: list[int] = field(default_factory=list)
     min_version: str | None = None
 
     @property
     def empty(self) -> bool:
-        return not self.cli_prs and self.min_version is None
+        return not self.prs and self.min_version is None
 
 
-def parse_conditions(body: str | None) -> Conditions:
+def parse_conditions(body: str | None, product: Product = CLI) -> Conditions:
     body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
     found = Conditions()
-    for line in CLI_PR_LINE.findall(body):
-        for number in CLI_PR_REF.findall(line):
-            if int(number) not in found.cli_prs:
-                found.cli_prs.append(int(number))
-    versions = MIN_VERSION_LINE.findall(body)
+    for line in product.pr_line().findall(body):
+        for number in product.pr_ref().findall(line):
+            if int(number) not in found.prs:
+                found.prs.append(int(number))
+    versions = product.min_version_line().findall(body)
     if versions:
         found.min_version = max(versions, key=version_key)
     return found
 
 
-def release_carries(gh: GitHub, number: int, tag: str) -> tuple[bool, str]:
-    pr = gh.get(f"/repos/{CLI_REPO}/pulls/{number}")
+def release_carries(gh: GitHub, number: int, tag: str, product: Product = CLI) -> tuple[bool, str]:
+    pr = gh.get(f"/repos/{product.repo}/pulls/{number}")
     if not pr.get("merged_at"):
-        return False, f"actual-cli #{number} isn't merged"
+        return False, f"{product.short} #{number} isn't merged"
     sha = pr["merge_commit_sha"]
-    compare = gh.get(f"/repos/{CLI_REPO}/compare/{sha}...{tag}")
+    compare = gh.get(f"/repos/{product.repo}/compare/{sha}...{tag}")
     if compare.get("behind_by") == 0:
-        return True, f"{tag} carries actual-cli #{number}"
-    return False, f"{tag} doesn't carry actual-cli #{number} yet"
+        return True, f"{product.name} {tag} carries {product.short} #{number}"
+    return False, f"{product.name} {tag} doesn't carry {product.short} #{number} yet"
 
 
-def evaluate(gh: GitHub, body: str | None, tag: str) -> tuple[bool, list[str]]:
-    """Whether the release meets every condition the body names, with the reasons."""
-    conditions = parse_conditions(body)
+def evaluate(gh: GitHub, body: str | None, tag: str, product: Product = CLI) -> tuple[bool, list[str]]:
+    """Whether the product's release meets every condition the body names for it, with the reasons."""
+    conditions = parse_conditions(body, product)
     if conditions.empty:
-        return False, ["names no 'CLI pull request:' or 'Minimum CLI version:' line"]
+        w = product.word
+        return False, [f"names no '{w} pull request:' or 'Minimum {w} version:' line"]
     reasons, ready = [], True
-    for number in conditions.cli_prs:
-        ok, reason = release_carries(gh, number, tag)
+    for number in conditions.prs:
+        ok, reason = release_carries(gh, number, tag, product)
         ready = ready and ok
         reasons.append(reason)
     if conditions.min_version:
         ok = version_key(tag.lstrip("v")) >= version_key(conditions.min_version)
         ready = ready and ok
         reasons.append(
-            f"{tag} {'reaches' if ok else 'is below'} the minimum CLI version {conditions.min_version}"
+            f"{product.name} {tag} {'reaches' if ok else 'is below'} the minimum {product.word} version {conditions.min_version}"
         )
     return ready, reasons
 
@@ -148,11 +182,22 @@ def _already_commented(gh: GitHub, repo: str, number: int, sha: str) -> bool:
     return any(mark in (c.get("body") or "") for c in comments)
 
 
-def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> list[dict]:
+def merge_waiting(
+    gh: GitHub, repo: str, tag: str, dry_run: bool = False, plugin_tag: str | None = None
+) -> list[dict]:
+    """Merge the labelled pull requests every release they wait for meets.
+
+    `tag` is the latest Actual CLI release and `plugin_tag` the latest plugin
+    release. A pull request that waits for both, and that one release meets,
+    loses that label and keeps waiting for the other.
+    """
+    tags = {CLI.label: tag, PLUGIN.label: plugin_tag}
     results = []
     pulls = gh.get_all(f"/repos/{repo}/pulls?state=open")
     for pr in pulls:
-        if LABEL not in {label["name"] for label in pr.get("labels", [])}:
+        labels = {label["name"] for label in pr.get("labels", [])}
+        waits = [p for p in PRODUCTS if p.label in labels]
+        if not waits:
             continue
         number, sha = pr["number"], pr["head"]["sha"]
         row = {"number": number, "title": pr["title"], "outcome": "waiting", "reasons": []}
@@ -160,14 +205,24 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
         if pr.get("draft"):
             row["reasons"] = ["is a draft"]
             continue
+        met, unmet = [], []
         try:
-            ready, reasons = evaluate(gh, pr.get("body"), tag)
+            for product in waits:
+                if not tags[product.label]:
+                    ready, reasons = False, [f"no {product.name} release to check against"]
+                else:
+                    ready, reasons = evaluate(gh, pr.get("body"), tags[product.label], product)
+                (met if ready else unmet).append((product, reasons))
+                row["reasons"] += reasons
         except GitHubError as err:
             row["outcome"], row["reasons"] = "unknown", [f"couldn't read its conditions: {err}"]
             continue
-        row["reasons"] = list(reasons)
-        if not ready:
+        if unmet and met:
+            _drop_met_labels(gh, repo, number, met, unmet, row, dry_run)
             continue
+        if unmet:
+            continue
+        reasons = row["reasons"]
         if dry_run:
             row["outcome"] = "would merge"
             continue
@@ -176,7 +231,7 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
             row["outcome"] = "merged"
         except GitHubError as err:
             row["outcome"] = "not merged"
-            row["reasons"].append(err.message)
+            row["reasons"] = reasons + [err.message]
             try:
                 if not _already_commented(gh, repo, number, sha):
                     gh.request(
@@ -184,7 +239,7 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
                         f"/repos/{repo}/issues/{number}/comments",
                         {
                             "body": (
-                                f"Actual CLI {tag} meets this pull request's conditions "
+                                f"The latest releases meet this pull request's conditions "
                                 f"({'; '.join(reasons)}), but the release job couldn't merge it: {err.message}. "
                                 "Approve its latest commit or resolve the conflict, and the next run merges it.\n\n"
                                 + COMMENT_MARK.format(sha=sha)
@@ -196,8 +251,42 @@ def merge_waiting(gh: GitHub, repo: str, tag: str, dry_run: bool = False) -> lis
     return results
 
 
-def summary_table(tag: str, results: list[dict]) -> str:
-    lines = [f"### Pull requests labelled `{LABEL}`, against Actual CLI {tag}", ""]
+def _drop_met_labels(gh: GitHub, repo: str, number: int, met, unmet, row: dict, dry_run: bool) -> None:
+    """Remove the labels whose release has come, so the pull request waits only for the rest."""
+    names = [product.label for product, _ in met]
+    if dry_run:
+        row["outcome"] = "would remove " + ", ".join(names)
+        return
+    try:
+        for name in names:
+            gh.request("DELETE", f"/repos/{repo}/issues/{number}/labels/{name}")
+    except GitHubError as err:
+        row["outcome"] = "label not removed"
+        row["reasons"].append(err.message)
+        return
+    row["outcome"] = "removed " + ", ".join(names)
+    met_text = "; ".join(r for _, reasons in met for r in reasons)
+    still = " and ".join(f"a {product.name} release" for product, _ in unmet)
+    still_reasons = "; ".join(r for _, reasons in unmet for r in reasons)
+    try:
+        gh.request(
+            "POST",
+            f"/repos/{repo}/issues/{number}/comments",
+            {
+                "body": (
+                    f"{met_text}, so the release job removed `{'`, `'.join(names)}`. "
+                    f"This pull request still waits for {still} ({still_reasons}), "
+                    "and the job merges it once that release meets its lines too."
+                )
+            },
+        )
+    except GitHubError as comment_err:
+        row["reasons"].append(f"couldn't comment: {comment_err.message}")
+
+
+def summary_table(tag: str, results: list[dict], plugin_tag: str | None = None) -> str:
+    against = f"Actual CLI {tag}" + (f" and plugin {plugin_tag}" if plugin_tag else "")
+    lines = [f"### Pull requests labelled `{CLI.label}` or `{PLUGIN.label}`, against {against}", ""]
     if not results:
         return "\n".join(lines + ["None open."])
     lines += ["| Pull request | Outcome | Why |", "| --- | --- | --- |"]
@@ -239,8 +328,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--tag", default="", help="a release tag to document instead of the latest")
     f.add_argument("--force", action="store_true", help="regenerate even when the pages already describe it")
     f.add_argument("--root", default=".")
-    m = sub.add_parser("merge-waiting", help=f"merge the {LABEL} pull requests the release meets")
+    m = sub.add_parser("merge-waiting", help="merge the labelled pull requests the latest releases meet")
     m.add_argument("--tag", required=True, help="the latest Actual CLI release tag")
+    m.add_argument("--plugin-tag", default="", help="the latest plugin release tag (default: read it from GitHub)")
     m.add_argument("--dry-run", action="store_true", help="report without merging or commenting")
     args = parser.parse_args(argv)
 
@@ -253,8 +343,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{key}={value}")
         return 0
 
-    results = merge_waiting(gh, repo, args.tag, args.dry_run)
-    table = summary_table(args.tag, results)
+    plugin_tag = args.plugin_tag or gh.get(f"/repos/{PLUGIN_REPO}/releases/latest")["tag_name"]
+    results = merge_waiting(gh, repo, args.tag, args.dry_run, plugin_tag)
+    table = summary_table(args.tag, results, plugin_tag)
     print(table)
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if step_summary:
