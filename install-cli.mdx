@@ -102,7 +102,7 @@ actual --version
 actual version
 ```
 
-`actual version` prints the running version, how this copy was installed and the command that upgrades it, with no network request. Add `--check` to ask the npm registry for the latest version (one HTTPS request, at most 3 seconds), or `--json` for one object with `current_version`, `latest_version`, `update_available`, `channel`, `upgrade_command` and `release_url`. `channel` is `homebrew`, `npm` or `other`.
+`actual version` prints the running version, how this copy was installed and the command that upgrades it, with no network request. Add `--check` to ask the npm registry for the latest version (one HTTPS request, at most 3 seconds), or `--json` for one object with `current_version`, `latest_version`, `update_available`, `channel`, `upgrade_command` and `release_url`. `channel` is `homebrew`, `npm` or `other`, and from CLI 0.19.2 also `bun` or `pnpm`.
 
 ## Updates by install method
 
@@ -112,10 +112,12 @@ The CLI and plugin update in the background at session start and after terminal 
 |---|---|
 | Homebrew | `brew update && brew upgrade actual-software/actual/actual` |
 | npm | `npm install -g @actualai/actual@latest` |
+| bun | `bun add -g @actualai/actual@latest` |
+| pnpm | `pnpm add -g '@actualai/actual@>=<your version>'` (pnpm 11 holds back releases under a day old, so `@latest` can pick an older one on a release day) |
 | A release download | `actual self-update` |
 | A build from source | `cargo install -f --git https://github.com/actual-software/actual-cli actual-cli` |
 
-Homebrew and npm keep ownership of their files. From 0.19.0, `actual self-update` runs their upgrade for you after you confirm, or with `--yes`. A source build gets the `cargo install` command wherever it sits, because it may target a system the release builds don't support.
+Homebrew, npm, bun and pnpm keep ownership of their files. From 0.19.0, `actual self-update` runs Homebrew's and npm's upgrade for you after you confirm, or with `--yes`, and from 0.19.2 bun's and pnpm's too. Before 0.19.2 it calls a bun or pnpm install npm and refuses it, so upgrade those with the command above. A source build gets the `cargo install` command wherever it sits, because it may target a system the release builds don't support.
 
 ### The update notice
 
@@ -145,7 +147,7 @@ The plugin's hooks pass their version in `ACTUAL_PLUGIN_VERSION`. From CLI 0.19.
 
 From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code or Codex starts a session, and once a day after a successful terminal command's registry lookup.
 
-1. It upgrades the CLI as `actual self-update --yes` does: through Homebrew or npm for their installs, or a signed release for a downloaded binary. It won't try a release more than once a day. During npm's install, a hook in an open session may briefly find no `actual`.
+1. It upgrades the CLI as `actual self-update --yes` does: through Homebrew, npm, bun or pnpm for their installs, or a signed release for a downloaded binary. From CLI 0.19.2 it asks the npm registry for the latest release each time a session starts, so a release published since your last session is picked up at once; within an hour of a lookup that got no answer it doesn't ask. Before 0.19.2 it used a lookup up to a day old. It tries each release once a day, an hour after a try that failed (as when Homebrew's tap or the registry doesn't offer it yet), and at the next session after one that was refused. During the package manager's install, a hook in an open session may briefly find no `actual`.
 2. It updates the installed plugin in Claude Code and Codex at most once a day each, and straight away after a CLI upgrade. Restart Claude Code to load its new plugin.
 3. For Codex, it keeps a copy of the plugin in `~/.actualai/actual/codex-plugin/` and adds its hooks after your own entries in `~/.codex/hooks.json` (or under `CODEX_HOME`). In a new thread, choose **Trust all and continue**. Later versions reuse those entries, so Codex won't ask again unless the hooks themselves change.
 
@@ -166,20 +168,20 @@ Any non-empty `ACTUAL_NO_UPDATE_CHECK` value disables them (even `0`). A config 
 
 ### Self-update
 
-`actual self-update` upgrades a downloaded binary, and from CLI 0.19.0 a Homebrew or npm install:
+`actual self-update` upgrades a downloaded binary, from CLI 0.19.0 a Homebrew or npm install, and from 0.19.2 a bun or pnpm install:
 
 ```bash
 actual self-update
 actual self-update --yes   # run a package manager without asking
 ```
 
-For Homebrew or npm, it looks up the latest version, shows the commands and asks once; Enter alone declines (exit 4). Homebrew runs `brew update` then `brew upgrade actual-software/actual/actual` (using the Homebrew prefix that owns this copy). npm runs `npm install -g --prefix <prefix> @actualai/actual@latest` for this copy's prefix.
+For Homebrew or npm (and from 0.19.2 bun or pnpm), it looks up the latest version, shows the commands and asks once; Enter alone declines (exit 4). Homebrew runs `brew update` then `brew upgrade actual-software/actual/actual` (using the Homebrew prefix that owns this copy). npm runs `npm install -g --prefix <prefix> @actualai/actual@latest` for this copy's prefix. From 0.19.2, bun runs `bun add -g '@actualai/actual@>CURRENT <=LATEST'` and pnpm `pnpm add -g` with the same range, from the folder that holds this copy: it never picks a release older than yours, and a minimum release age you set (or pnpm 11's default) still applies, so until the release is old enough bun or pnpm reports that no version matches yet and `actual` stays as it is; `actual update --auto` tries again an hour later. bun saves that range in its global `package.json`, so `bun update -g` keeps `actual` within it; `actual self-update` or `bun add -g @actualai/actual@latest` moves it past. On a Mac, a bun upgrade also lists and runs `bun pm -g trust @actualai/actual-darwin-<arch>` when bun lists that package as untrusted, so its install script can sign the binary ad hoc; the CLI runs without it. pnpm 9 through 12 are recognized, including pnpm 11's global virtual store.
 
-Before an npm upgrade, close every Claude Code and Codex session that uses this CLI, since npm removes the old files before installing the new ones and a hook in an open session may briefly find no `actual`.
+Before an npm, bun or pnpm upgrade, close every Claude Code and Codex session that uses this CLI, since the package manager removes the old files while it installs the new ones and a hook in an open session may briefly find no `actual`.
 
-It never uses `sudo`. Homebrew and npm run directly with your terminal attached. With no terminal on stdin and stderr, it needs `--yes` or refuses with exit 2 and prints the package manager's command. `actual version --json` reports that command as `upgrade_command`, so scripts can use it without a confirmation prompt. For a downloaded release it reports `actual self-update`; for a source build it reports `null`.
+It never uses `sudo`. Homebrew, npm, bun and pnpm run directly with your terminal attached. With no terminal on stdin and stderr, it needs `--yes` or refuses with exit 2 and prints the package manager's command. `actual version --json` reports that command as `upgrade_command`, so scripts can use it without a confirmation prompt; for bun and pnpm it reports `actual self-update --yes`, which picks a release newer than yours where their `@latest` may not. For a downloaded release it reports `actual self-update`; for a source build it reports `null`.
 
-Only a global Homebrew or npm install qualifies: `<prefix>/bin/actual` must link to this copy, so you can't use it for project-local npm, npx cache, pnpm or bun installs. A prefix owned by someone else is refused too; use the package manager as its owner or install your own copy in a directory you own.
+Only a global install qualifies: for Homebrew and npm, `<prefix>/bin/actual` must link to this copy; for bun, the `actual` in `bun pm bin -g` must; for pnpm, an `@actualai/actual` in `pnpm root -g` must lead to this copy (pnpm 9 through 12). You can't use it for a project's own `node_modules` or for npx's, bunx's or pnpm dlx's cache. When `bun` or `pnpm` doesn't run, it says so and prints that tool's command. A prefix owned by someone else is refused too; use the package manager as its owner or install your own copy in a directory you own.
 
 For a downloaded binary, it asks npm for the latest version and gets that release's `SHA256SUMS` and `SHA256SUMS.minisig` from the [actual-releases mirror](https://github.com/actual-software/actual-releases/releases). It verifies the signature with its built-in release keys and checks the signed tag and archive checksum before replacing anything. It renames the new binary over the old one in one step. You can't install a release awaiting its signature until signing finishes.
 
