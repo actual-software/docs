@@ -38,7 +38,9 @@ actual impl-check [OPTIONS]
 {/* Hand-written below this line. The release job keeps it. */}
 ## Large diffs
 
-`impl-check` judges at most 160 KiB of diff. When a diff is larger, it leaves out whole files, the largest first, until the rest fits, and judges what is left. It names the files it left out:
+`impl-check` judges a diff over 160 KiB in parts of up to 160 KiB, keeping each file's changes together, and reports a conflict found in any part. With the default `--max-rules 60` it judges up to 4 parts (640 KiB); a larger `--max-rules` judges fewer (one part at 200), a smaller one more, up to 1 MiB. A change judged in parts takes longer and uses about one check's worth of your runner's usage per part.
+
+It leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and, past the parts it judges, the largest files until the rest fits. It names the files it left out:
 
 - after the panel, and inside it when every changed file was left out;
 - in the hook's notice, beside a conflict too;

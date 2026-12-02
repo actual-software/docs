@@ -92,7 +92,7 @@ Apart from the cases above, only an explicit deny from `plan-check` or `impl-che
 - **No rule files.** No hook checks or blocks. In Claude Code, the first prompt of a session tells your agent when the CLI isn't installed.
 - **The CLI crashes, times out or fails.** You get a message, never a block.
 - **No runner, a failed judge call, or no plan or diff to read.** A notice says the work wasn't checked.
-- **A change too large to check.** Past 160 KiB of diff, the check leaves out whole files, the largest first, judges the rest, and names the files it left out so you can review them yourself. When every changed file is left out, nothing is judged and the notice names them all.
+- **A large change.** A diff over 160 KiB is judged in parts of up to 160 KiB, up to 4 parts (640 KiB), and a conflict in any part blocks; it takes longer and uses more of your runner's usage. The check leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and past 4 parts the largest files, judges the rest, and names the files it left out so you can review them yourself. When every changed file is left out, nothing is judged and the notice names them all.
 - **Too many rules for one check.** Past about 60 selected rules, a prioritized part of them is judged, and the notice says how many of how many were checked.
 - **A rule that stays unresolved.** It stops blocking after 3 denied rounds per session. `ACTUAL_PLAN_CHECK_MAX_ROUNDS` and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` change the limit; see [Environment variables](/cli/environment-variables).
 - **Briefing.** It never blocks anything.
