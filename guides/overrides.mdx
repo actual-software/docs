@@ -21,12 +21,14 @@ When a gate denies, a transcript row names the decision the work breaks and wher
 ADR conflict
 Your changes break an architecture decision: "API calls go through the shared http client".
   ✗ MUST NOT: Code under src/ calls fetch() directly. (R-961C2B52-001)  src/api/invoices.ts:2
+    Why: Direct fetch bypasses the shared client and its retries.
+docs/adr/0042-shared-http-client.md
 What should happen?
 1. Fix it: Claude changes the code to follow your ADRs (Recommended)
 2. Keep my changes: record an exception for this session
 ```
 
-The question names each decision by its title, each rule with its level and where the check found it, and, when your checkout is connected to Actual AI, a link to the decision. For a plan the choices read **Fix it: Claude revises the plan to follow your ADRs** and **Keep my plan**.
+The question names each decision by its title and each rule with its level and where the check found it. When the check supplied an explanation, a one-line **Why** shows it; older sessions or checks that supplied no explanation omit it. The check asks the judge to explain the underlying choice and consequence using only evidence in the checked material. Each decision shown has a link when its location is known: signed in to a connected repository, its page in Actual AI at `app.actual.ai` (or the app you signed in to); signed out or local-only, its matching file under `docs/adr/`, if present. The same explanation and links reach your coding agent. For a plan the choices read **Fix it: Claude revises the plan to follow your ADRs** and **Keep my plan**.
 
 - **Fix it**, the recommended choice, sends the agent back to follow the decision.
 - **Keep my changes** (or **Keep my plan**) records an exception for every rule that gate is blocking now, never a rule only the other gate is denying.
