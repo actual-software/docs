@@ -64,7 +64,7 @@ From CLI 0.19.0, `--scope` given only as exclusions, such as `--scope '!services
 
 ## Check decision files
 
-`actual adr check` runs Actual AI's save check on decision files and lists likely duplicates. It needs no sign-in. Each file is compared with every other decision doc under `docs/adr/`, including ADRs with no ADR header, as `actual adr discover` reads them, so checking a new file alone still finds the ADR it repeats.
+`actual adr check` runs Actual AI's save check on decision files and lists likely duplicates. It needs no sign-in. Each file is compared with every other decision doc under `docs/adr/`, including ADRs with no ADR header, as `actual adr discover` reads them, so checking a new file alone still finds the ADR it repeats. A file under `docs/adr/drafts/` takes part only as one of the files being checked.
 
 ```bash
 actual adr check                       # every file under docs/adr/ that carries a decision header

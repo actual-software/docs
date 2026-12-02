@@ -352,6 +352,16 @@ actual adr create "Use Postgres for storage" \
 
 Leave `--scope` out to govern everything. If you add positive paths, the decision won't apply outside them; exclusions then remove paths from that set. These rules also apply when you edit a decision with `actual adr update`, as [Write and draft decisions](/guides/write-and-draft-decisions#policies-that-check-well) describes.
 
+## Work in progress under docs/adr/drafts/
+
+The commands that read decision files leave out `docs/adr/drafts/`, the folder for decisions still being written. `actual adr refresh` writes no rule file from a file there. Signed out, `list`, `show`, `update`, `publish` and `delete` skip it, and `create --all`, `discover` and `normalize` skip it too.
+
+- `actual adr discover` doesn't list a file there, so a draft without an ADR header isn't reported as `unmanaged`. A rule file whose decision has its only doc there is listed as `orphan-rule`.
+- `actual adr normalize --all` neither converts nor re-indexes a file there, and with `--dry-run` doesn't report one. Naming a file there, as in `actual adr normalize docs/adr/drafts/<file>.md`, is an argument error (exit 2) that says to move it into `docs/adr/` first.
+- `actual adr check` compares the files it checks with each other and with the decision docs `discover` reads, so a file there takes part only as one of the files being checked.
+
+When a draft is ready, move it into `docs/adr/`, then normalize it there.
+
 ## Publishing a grouped draft
 
 From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
