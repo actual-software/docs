@@ -74,7 +74,7 @@ Your prompts don't pass through Actual's servers. Turning telemetry off doesn't 
 | Command | Prompt content |
 |---|---|
 | `plan-check` | The plan's full text, and each judged rule's slug, id, level and statement |
-| `impl-check` | The diff, including new files git doesn't ignore, and the same rule fields. Rules whose declared paths match changed files see those files' diff sections; other rules see the whole diff. Over 160 KiB, whole files are left out, largest first, until the diff fits. Their content goes in no prompt; their paths appear only in the report and hook notice |
+| `impl-check` | The diff, including new files git doesn't ignore, and the same rule fields. Rules whose declared paths match changed files see those files' diff sections; other rules see the whole diff. Over 160 KiB, the diff goes in parts of up to 160 KiB, each in its own prompts and told which files the other parts change. A file whose own changes are over 160 KiB is left out, and so are the largest files past 4 parts (640 KiB) with the default 60 rules, or up to 1 MiB with a smaller `--max-rules`. Their content goes in no prompt; their paths appear only in the report and hook notice |
 | `rules select` | The plan (or a change check's diff), the paths it names or `--file` adds, and each candidate rule's title (its slug when it has none), scope and up to four path patterns, sent only when more rules match than the limit keeps |
 | `adr-bot` | The decisions being tailored, the detected project, your existing `CLAUDE.md`, `AGENTS.md` or Cursor rules file, a file tree of up to 200 names, and key files such as manifests and entry points, each cut at 200 lines and 32 KB in all |
 
