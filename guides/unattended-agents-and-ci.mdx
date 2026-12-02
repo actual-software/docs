@@ -77,19 +77,16 @@ jobs:
 
 ## Signed-in commands without a browser
 
-The commands that act on Actual AI, `actual advisor` and the signed-in `actual adr` commands, use the sign-in that `actual login` stores. A person completes that sign-in in a browser; an agent can't.
+The commands that act on Actual AI, `actual advisor` and the signed-in `actual adr` commands, need a sign-in. On a computer with a browser, `actual login` stores one. A machine with no browser, such as a CI runner or an unattended agent's sandbox, signs in from a personal access token in `ACTUAL_TOKEN` instead; [Personal access tokens](#personal-access-tokens) shows how to make one.
 
 - `actual login --no-browser` prints the sign-in URL instead of opening a browser, which helps over SSH.
-- The CLI renews the stored sign-in as it uses it.
-- `actual whoami --check` asks the server whether the sign-in still works, renewing it first when it's about to expire. It exits 2 when someone needs to run `actual login` again, and 3 when the server can't be reached, so an unattended run can check first and stop with a clear message.
+- The CLI renews the stored sign-in as it uses it. A personal access token isn't renewed: it lasts 90 days, and then you make a new one.
+- `actual whoami --check` asks the server whether the sign-in still works. It exits 2 when the sign-in or token no longer works, and 3 when the server can't be reached, so an unattended run can check first and stop with a clear message.
 
 ## Tokens for headless callers
 
 Two commands mint an Actual AI access token for a caller that has no browser: `actual mint-token` from a service-account key, and `actual auth create-token` from your own sign-in.
 
-<Note>
-The CLI's own signed-in commands read the sign-in that `actual login` stores, whichever token you mint. `actual auth create-token` suggests passing its token as `ACTUAL_TOKEN`, but no released version reads that variable.
-</Note>
 
 ### Service-account tokens
 
@@ -129,17 +126,29 @@ Treat the private key as more sensitive than any token: a leaked token is revoke
 
 ### Personal access tokens
 
-<Warning>
-`actual auth create-token` is a prototype. The server endpoint it calls isn't final, so its path and payload may change.
-</Warning>
-
-`actual auth create-token` mints a scoped personal access token from the sign-in `actual login` stored, so it needs that sign-in first:
+`actual auth create-token` mints a personal access token from the sign-in `actual login` stored, so run it on a computer where you've signed in:
 
 ```bash
-actual auth create-token --name deploy-bot --scopes adr:query,adr:review
+actual auth create-token --name ci --scopes adr:query,adr:review
 ```
 
-`--name` labels the token and the agent that uses it, and `--scopes` takes a comma- or space-separated list. The token is printed once, on its own line on standard output, and then kept in your OS keychain. Where no keychain is available, set `ACTUAL_TOKEN_PASSPHRASE` and it's kept in an encrypted file under the CLI's config directory instead; `ACTUAL_TOKEN_STORE` picks the store (`auto`, the default, `keyring` or `file`).
+`--name` labels the token and the agent that uses it, and `--scopes` takes a comma- or space-separated list, up to the scopes your own sign-in has. The token acts as you in the organization you're signed in to and lasts 90 days. It's printed once, alone on standard output, and the CLI keeps no copy; standard error names its organization and expiry.
+
+Set it as `ACTUAL_TOKEN` in the environment where the agent or CI job runs, through that environment's secret store, and start the agent or job again so it reads the new value. Then check the sign-in:
+
+```bash
+actual whoami          # Signed in to Actual AI with ACTUAL_TOKEN (ci)
+actual whoami --check  # asks Actual AI now; exits 2 if the token was revoked or expired
+```
+
+With `ACTUAL_TOKEN` set:
+
+- The CLI sends the token only to Actual AI's API. It refuses a command's `--api-url`, and an `ACTUAL_API_URL` that names another server, with exit 2; unset `ACTUAL_TOKEN` to use another server.
+- A token Actual AI refuses, or a value that isn't an `actl_pat_` token, exits 2 with how to make a new one. `actual adr` never falls back to running signed out.
+- `actual auth create-token` refuses to run, so make new tokens from a computer signed in with `actual login`.
+- The CLI asks Actual AI who the token belongs to at most once a day and keeps the answer in `token-identity.yaml` beside `config.yaml`, readable only by you and holding no token. `actual logout` removes it.
+
+To stop a token, revoke it in Actual AI under User Settings → Access tokens. An organization admin who revokes the Actual CLI under Connected apps ends every member's tokens along with their sign-ins.
 
 ### Keep tokens away from the agent
 

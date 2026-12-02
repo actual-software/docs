@@ -19,8 +19,7 @@ The plugin's own switches, such as `ACTUAL_UNATTENDED` and `ACTUAL_RULES_DIR`, a
 | Variable | What it does | Values and default |
 | --- | --- | --- |
 | `ACTUAL_AUTH_URL` | The sign-in server `actual login` and `actual mint-token` use when their own flag (`--api-url`, `--issuer`) isn't given. | A URL. Unset: `https://app.actual.ai`. |
-| `ACTUAL_TOKEN_STORE` | Where `actual auth create-token` keeps the token it mints. | `auto` (the default) tries the OS keychain, then the encrypted file when `ACTUAL_TOKEN_PASSPHRASE` is set; `keyring` and `file` use one store only. |
-| `ACTUAL_TOKEN_PASSPHRASE` | The passphrase that seals the encrypted-file store. Reading or writing that store needs it. | A long random string, kept as secret as the token itself. No default. |
+| `ACTUAL_TOKEN` | Signs the CLI in from a personal access token that `actual auth create-token` made, in place of the sign-in `actual login` stores. Every command that needs a sign-in uses it, and `actual login` and `actual logout` leave it alone. | An `actl_pat_` token. Sent only to Actual AI's API: with it set, `ACTUAL_API_URL` must be unset or name Actual AI, and `--api-url` is refused. Unset: the stored sign-in. |
 | `ACTUAL_SERVICE_ACCOUNT_ID` | `actual mint-token --service-account-id`: the service account's id. | A UUID. |
 | `ACTUAL_SERVICE_ACCOUNT_KID` | `actual mint-token --kid`: the id of the key registered for that account. | A key id. |
 | `ACTUAL_SERVICE_ACCOUNT_KEY_FILE` | `actual mint-token --key`: the path of the account's private key in PEM. | A path. An EC key must be PKCS#8. |
