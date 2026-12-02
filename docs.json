@@ -10,7 +10,7 @@
   },
   "favicon": "/favicon.png",
   "logo": {
-    "light": "/logo/light.png",
+    "light": "/images/actual-logo.png",
     "dark": "/logo/dark.png",
     "href": "https://actual.ai"
   },
@@ -181,7 +181,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Open Actual AI",
+      "label": "Login",
       "href": "https://app.actual.ai"
     }
   },
@@ -209,7 +209,16 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/actual-software"
+      "github": "https://github.com/actual-software",
+      "website": "https://actual.ai"
+    }
+  },
+  "banner": {
+    "content": "🚀 The **Actual.AI Plugin** is live on Product Hunt: architectural guardrails for your coding agents. [Support the launch →](https://www.producthunt.com/products/actual-ai-2)",
+    "dismissible": true,
+    "color": {
+      "light": "#C2410C",
+      "dark": "#9A3412"
     }
   }
 }
