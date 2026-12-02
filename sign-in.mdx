@@ -63,4 +63,4 @@ While you're signed in, the telemetry the CLI sends carries your sign-in. [Priva
 
 ## Sign-in for CI and headless agents
 
-A CI job or an unattended agent has no browser to sign in with. `actual auth create-token` mints a scoped token from your own sign-in, and `actual mint-token` gets one from a service-account key with no person involved. The CLI's own signed-in commands read the sign-in that `actual login` stores, whichever token you mint. `actual auth create-token` suggests passing its token as `ACTUAL_TOKEN`, but no released version reads that variable. [Unattended agents and CI](/guides/unattended-agents-and-ci) walks through each.
+A CI job or an unattended agent has no browser to sign in with. `actual auth create-token` mints a scoped token from your own sign-in, and `actual mint-token` gets one from a service-account key with no person involved. Set a token from `actual auth create-token` as `ACTUAL_TOKEN` and every signed-in command uses it in place of a stored sign-in. [Unattended agents and CI](/guides/unattended-agents-and-ci) walks through each.
