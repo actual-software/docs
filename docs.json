@@ -97,6 +97,7 @@
             "pages": [
               "cli/rules",
               "cli/adr",
+              "cli/repo",
               "cli/adr-bot",
               "cli/advisor"
             ]
