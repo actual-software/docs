@@ -31,6 +31,7 @@ In a repository without rule files under `.actual/rules/`, the plugin runs no ch
 - **No Actual CLI.** The plugin does nothing without it. Install it with `npm install -g @actualai/actual` or `brew install actual-software/actual/actual`, or ask your agent to.
 - **No rule files yet.** Add a decision: signed out, `actual adr new` writes it under `docs/adr/` with its rule file. Signed in, `actual adr refresh`, which the plugin's hooks run, writes the rule files of the repository's accepted decisions in Actual AI. See [Write and draft decisions](/guides/write-and-draft-decisions).
 - **Rule files in a subfolder.** The checks read only the `.md` files directly under `.actual/rules/`, and skip a subfolder without a word.
+- **Rule files that are symlinks.** The checks skip a symlink under `.actual/rules/`, as they do a subfolder. Put the file itself there instead.
 - **Decisions that don't govern.** A decision whose status is `draft`, `deferred`, `rejected` or similar is read by no check.
 - **Rules in another directory.** In a monorepo subproject, point the plugin at the right directory with `ACTUAL_RULES_DIR`. See [Settings](/plugin/settings).
 - **Checks turned off.** A row under `/plugin` turned off ("Hooks: run Actual's hooks", "Hooks: check plans" or "Hooks: check each turn's changes"), or `ACTUAL_HOOKS=off`, `ACTUAL_PLAN_GATE=off`, `ACTUAL_PLAN_CHECK=off` or `ACTUAL_IMPL_CHECK=off` in the agent's environment. See [Settings](/plugin/settings).
