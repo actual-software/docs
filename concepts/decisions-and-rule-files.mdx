@@ -70,7 +70,7 @@ Scope: applies to `packages/api/src/handlers/**`.
 
 When the header declares paths, a file outside the decision's root is never governed by it, and a file that matches an exclude never gets that decision. A rule's id, joined to its file's name, is what you name when you override it: `cross-cutting-api-handlers-validate-input-2f9d::R-APIH-001`.
 
-A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only `.md` files directly under `.actual/rules/` count; the CLI skips subdirectories.
+A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only regular `.md` files directly under `.actual/rules/` count: the CLI skips subdirectories, and `actual rules ls` lists a symlinked rule file as not loaded instead of following it.
 
 ## Accepted or draft
 
