@@ -49,7 +49,7 @@ Signed out, every decision `create` writes is accepted, whether you run it at a 
 
 Signed in, `create` saves an accepted decision when you run it at a terminal and a draft when standard input isn't a terminal, so an agent never publishes a governing decision in Actual AI on its own. `--status accepted` or `--status draft` sets either one yourself. `create --all` takes no `--status`: each file keeps its own status, so a file marked accepted is published whether you or your agent runs it, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
 
-A file already in another status still lists and shows: one written by hand or by another tool. `actual adr publish <id>` accepts it once it passes the check an accepted decision has to pass, and writes its rule file.
+A file already in another status still lists and shows: one written by hand or by another tool. `actual adr publish <id>` accepts it once it passes the check an accepted decision has to pass, and writes its rule file. A superseded, deprecated or rejected decision is one your team set aside, so `publish` refuses it (exit 3) and leaves it as it is, rather than enforce it beside the decision that replaced it (CLI newer than 0.20.1). To bring one back, change `status:` in its header to `draft`, then publish it.
 
 ## Policies that check well
 
@@ -82,7 +82,7 @@ Signed out, `list`, `show`, `update`, `publish` and `delete` work on the decisio
 actual adr list                    # files with an ADR header
 actual adr show <id>               # one file, with its rule ids
 actual adr update <id> --level R-0B6F2A1E-002=SHOULD
-actual adr publish <id>            # accept a file in another status
+actual adr publish <id>            # accept a draft or proposed file
 actual adr delete <id>             # remove the file and its rule file
 ```
 
@@ -91,10 +91,10 @@ actual adr delete <id>             # remove the file and its rule file
 | `list` | Lists the files that carry an ADR header, with each one's id and state. `--state active` or `--state draft` narrows it, `--limit` and `--offset` page through it, and it says how many files it left out for having no ADR header |
 | `show <id>` | Shows the file, giving each policy the rule id its rule file prints, such as `R-0B6F2A1E-001` |
 | `update <id>` | Changes an accepted file's title, context, policies, levels or scope, with the flags it takes signed in and those rule ids in place of policy ids |
-| `publish <id>` | Sets the file's status to accepted, once it passes the check an accepted decision has to pass |
+| `publish <id>` | Sets the file's status to accepted, once it passes the check an accepted decision has to pass; refuses a superseded, deprecated or rejected file |
 | `delete <id>` | Removes the file and its rule file. For a file git tracks, `git restore <file>` brings it back while the deletion is uncommitted |
 
-Each change brings the decision's rule file in step before the command returns and names the rule file it wrote, rewrote or removed, so `plan-check` and `impl-check` read the change on their next run. `update` writes the whole file back, so it refuses a file with text or header fields outside the layout `create` writes rather than drop them; edit such a file yourself. It also refuses a file whose status doesn't govern (exit 3) until `publish` accepts it.
+Each change brings the decision's rule file in step before the command returns and names the rule file it wrote, rewrote or removed, so `plan-check` and `impl-check` read the change on their next run. `update` writes the whole file back, so it refuses a file with text or header fields outside the layout `create` writes rather than drop them; edit such a file yourself. It also refuses a file whose status doesn't govern (exit 3): a draft until `publish` accepts it, and a superseded, deprecated or rejected file, which it names for you to edit yourself.
 
 `unpublish` is refused signed out, since a draft lives in Actual AI, and `delete` removes a file that shouldn't govern. `restore`, `accept` and `reject` act on what only Actual AI keeps, its archive and its suggestions, so signed out they're refused too, each with what to do instead. Every refusal exits 2.
 
@@ -212,7 +212,7 @@ Every `actual adr` command takes `--json`, which prints its result as JSON on st
 | 0 | Done. `actual adr refresh` always exits 0 |
 | 1 | A decision failed a check: the local save check, a `--policy` or `--level` that doesn't parse, a blank `update --title` or policy statement, Actual AI's refusal of its content, `adr check`, `create`'s duplicate refusal, or a file `create --all` didn't save |
 | 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out, or `create --all` signed in where the repository isn't in Actual AI; a sign-in without access to the decision; a checkout that matches several repositories in Actual AI with no `--repo`; or an argument the command can't use, such as a value refused as the command line is read or a file `normalize` is given that isn't a markdown file under `docs/adr/` (reported as an argument error) |
-| 3 | Actual AI couldn't be reached or answered with another error; no decision, or signed out no decision file, has that id; the decision can't take the change, such as a signed-out `update` of a file whose status doesn't govern; or a `create` whose outcome is unknown |
+| 3 | Actual AI couldn't be reached or answered with another error; no decision, or signed out no decision file, has that id; the decision can't take the change, such as a signed-out `update` of a file whose status doesn't govern or `publish` of a superseded, deprecated or rejected one; or a `create` whose outcome is unknown |
 | 5 | A local file couldn't be read or written |
 
 [actual adr](/cli/adr) lists every subcommand with its flags.
