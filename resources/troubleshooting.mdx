@@ -20,6 +20,12 @@ actual --version
 
 `actual version` names how your copy was installed and the command that upgrades it. See [Install the CLI](/install-cli).
 
+## npm stops with EBADPLATFORM
+
+`npm install -g @actualai/actual` fails with `EBADPLATFORM` on Windows, because the CLI runs only on macOS and Linux. Install it in WSL 2 and run your agent there too, as [Platforms](/install-cli#platforms) describes.
+
+If you see it inside WSL, your shell is running Windows' npm. `which npm` and `which node` print paths under `/mnt/c/` when that happens. Install Node.js inside WSL, with your distribution's package manager or [nvm](https://github.com/nvm-sh/nvm), then install the CLI again.
+
 ## The install can't find the plugin
 
 `claude plugin install actual@actual-ai` fails with `Plugin "actual" not found in marketplace "actual-ai"` when no `actual-ai` marketplace is registered.
