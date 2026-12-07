@@ -33,9 +33,10 @@ The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list
 | `SessionStart` | When a thread starts, has the CLI check for a new version of itself and the plugin, waiting at most 20 seconds. Tells you what to install or run when the CLI is missing or too old. After a compaction or a clear, lets decisions be briefed again |
 | `UserPromptSubmit` | Records the commit the turn starts from, hands the agent the conflicts the last turn stopped on, and records an `actual override` you typed |
 | `PreToolUse` on a patch | Briefs the files the patch adds or updates |
+| `PermissionRequest` on `Bash` | Lets your agent's answer to which decisions it used, `actual rules report-use`, run outside the sandbox without asking you, for this session and repository only |
 | `PostToolUse` on `Bash` | Briefs the files a read-only shell command names |
 | `PostToolUse` on `request_user_input` | Records your answer to a picker |
-| `Stop` | Checks the plan a Plan-mode turn proposed, checks the turn's changes, and shows the session summary line |
+| `Stop` | Checks the plan a Plan-mode turn proposed, checks the turn's changes, and shows the session summary line. After a turn that changed files, and only while telemetry is on, it also asks the agent which decisions it used |
 
 [Hooks](/plugin/hooks) compares them with the Claude Code hooks.
 
