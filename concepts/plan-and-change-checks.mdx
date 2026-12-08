@@ -33,7 +33,7 @@ flowchart LR
 
 ### The scope index
 
-The CLI indexes every `.md` file directly under `.actual/rules/` and caches the index in your config directory, under `~/.actualai/actual/scope-index/`, never in the repository. The cache is keyed by a SHA-256 of every rule file's bytes, so any edit, addition or removal rebuilds it. Building an index over 425 rule files takes about 130 ms, and a query against it is sub-millisecond. A decision whose status doesn't govern, such as `draft`, is left out of the index, so no check ever sees it. `actual rules index` shows the index, `--rebuild` on either check rebuilds it first, and `actual rules index --clear` removes every cached index.
+The CLI indexes every regular `.md` file directly under `.actual/rules/` and caches the index in your config directory, under `~/.actualai/actual/scope-index/`, never in the repository. The cache is keyed by a SHA-256 of every rule file's bytes, so any edit, addition or removal rebuilds it. Building an index over 425 rule files takes about 130 ms, and a query against it is sub-millisecond. A decision whose status doesn't govern, such as `draft`, is left out of the index, so no check ever sees it. `actual rules index` shows the index, `--rebuild` on either check rebuilds it first, and `actual rules index --clear` removes every cached index.
 
 ### Stage 1: the prefilter
 
