@@ -9,8 +9,8 @@ description: How actual plan-check and actual impl-check choose the rules that a
 
 | | `actual plan-check` | `actual impl-check` |
 |---|---|---|
-| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included; or a diff on stdin or in `--diff-file` |
-| In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed during the turn counts |
+| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included, or every file git doesn't ignore before the repository's first commit; or a diff on stdin or in `--diff-file` |
+| In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed during the turn counts. In a repository with no commit yet, every file git doesn't ignore counts, a first commit made during the turn included |
 | In Codex | When a Plan-mode turn ends | When any other turn ends |
 | Round limit setting | `--max-rounds`, or `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `--max-rounds`, or `ACTUAL_IMPL_CHECK_MAX_ROUNDS` |
 
