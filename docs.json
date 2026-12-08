@@ -97,6 +97,7 @@
             "pages": [
               "cli/rules",
               "cli/adr",
+              "cli/repo",
               "cli/adr-bot",
               "cli/advisor"
             ]
@@ -127,6 +128,7 @@
           {
             "group": "Other commands",
             "pages": [
+              "cli/report-bug",
               "cli/plugin"
             ]
           },
