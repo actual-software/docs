@@ -30,7 +30,7 @@ flowchart LR
 | `PermissionRequest` | `ExitPlanMode` | `plan-approval.sh` | With unattended mode on, approves a plan the check passed or couldn't check, so nobody has to answer the plan dialog. Silent otherwise. | `actual adr refresh` only |
 | `PostToolUse` | `Read` | `rules-brief.sh` | Briefs the rules governing a file the agent read, before its first edit. Stands down where the mod loads, since the mod briefs reads itself. | `actual rules brief --claude-hook` |
 | `Stop` | every turn | `impl-gate.sh` | Checks the turn's changes: tracked edits plus new files git doesn't ignore, against the commit the turn started from, or every file git doesn't ignore when the repository had no commit yet. A conflict sends the agent back to fix it; where the mod loads, you're asked first. After a turn that changed files, and only while telemetry is on, it also asks the agent which decisions it used. While the CLI can't govern the repository, sends the agent back once to tell you, then lets the turn end. | `actual impl-check --claude-hook` |
-| `SessionEnd` | every end | `session-end.sh` | Hands the session's end to the CLI, which queues the session-end telemetry event and starts its uploader. No install, version check or network wait. | an internal CLI command |
+| `SessionEnd` | every end | `session-end.sh` | Hands the session's end to the CLI, which queues the session-end telemetry event and starts its uploader. No install, version check or network wait. Signed in, the CLI also sends the session's token totals per model, read from its transcript. | an internal CLI command |
 
 The plan check and the change check each have 180 seconds, and show a status line while they judge, such as "Checking plan against architecture rules...".
 
@@ -49,8 +49,9 @@ In Codex the hooks aren't part of the plugin: `actual plugin update` (CLI 0.19.0
 | `Stop` | every turn | `plan-gate.sh` | Checks the plan a Plan-mode turn proposed, once the turn ends. A conflict ends the turn and asks you, or sends the agent back in an unattended run. | `actual plan-check --codex-hook` |
 | `Stop` | every turn | `impl-gate.sh` | Checks the turn's changes. After a turn that changed files, and only while telemetry is on, it also asks the agent which decisions it used. While the CLI can't govern the repository, sends the agent back once to tell you, then lets the turn end. | `actual impl-check --codex-hook` |
 | `Stop` | every turn | `session-summary.sh` | Shows the session summary line when it has changed since it was last shown. | `actual session summary --codex-hook` |
+| `SessionEnd` | every end | `session-end.sh` | Hands the session's end to the CLI, which queues the session-end telemetry event and starts its uploader, within the hook's 1-second timeout. Codex gives every end the reason `other`. Signed in, the CLI also sends the session's token totals per model, read from its rollout. | an internal CLI command |
 
-Codex has no session-end hook, so a Codex session sends no session-end event. [Codex](/guides/codex) covers what governance looks like there.
+Codex runs `SessionEnd` from version 0.166, so an older Codex sends no session-end event. [Codex](/guides/codex) covers what governance looks like there.
 
 ## The rule file refresh
 
