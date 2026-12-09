@@ -33,7 +33,7 @@ The question names each decision by its title and each rule with its level and w
 - **Fix it**, the recommended choice, sends the agent back to follow the decision.
 - **Keep my changes** (or **Keep my plan**) records an exception for every rule that gate is blocking now, never a rule only the other gate is denying.
 
-After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something.** and type `accepted`; anything else you type there is kept as your reason. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
+After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something.** and type `accepted`; anything else you type there is kept as your reason. The question also says who can read what you type: signed out, it stays in a log on your machine; signed in, your organization's admins can see it too. When the plugin can't tell whether you're signed in, it says your admins can see it if you're signed in to Actual AI. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
 
 A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn the round limit let through adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
 
