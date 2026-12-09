@@ -61,7 +61,8 @@
             "pages": [
               "plugin/skills/actual",
               "plugin/skills/adr-draft",
-              "plugin/skills/adr-bootstrap"
+              "plugin/skills/adr-bootstrap",
+              "plugin/skills/report-bug"
             ]
           },
           {
@@ -108,7 +109,8 @@
               "cli/logout",
               "cli/whoami",
               "cli/auth",
-              "cli/mint-token"
+              "cli/mint-token",
+              "cli/report-bug"
             ]
           },
           {
