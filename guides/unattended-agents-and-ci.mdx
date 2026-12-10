@@ -12,6 +12,7 @@ Claude Code holds a plan that passes the check at its approval dialog until some
 - The plan check still runs first. A conflicting plan is denied and revised as before.
 - A plan that passes, or that couldn't be checked, is approved, and the session goes back to the permission mode it had before planning.
 - The denial dialog is off too, so the agent revises on its own.
+- After a turn that changed files, the agent ends by giving its answer again, so `claude -p` prints that answer and not its reply to the decisions question. `claude -p` gets this without unattended mode; `ACTUAL_PRINT_MODE=off` turns it off.
 - While it's on, it approves plans in every repository, with rules or without.
 
 It's off by default. Leave it off wherever a person reviews plans, because it approves on their behalf. `ACTUAL_UNATTENDED=on` or `=off` wins over the `/plugin` row, and `ACTUAL_HOOKS=off` turns it off along with every other hook. With only the plan check switched off, it approves every plan unchecked.
