@@ -24,3 +24,7 @@ actual mint-token [OPTIONS] --service-account-id <UUID> --kid <KID>
 | `--json` |  | Print the full token response as one line of JSON instead of just the raw access token |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+<Warning>
+Actual AI doesn't issue service-account tokens yet, so `actual mint-token` can't get a token. Make a [personal access token](/guides/unattended-agents-and-ci#personal-access-tokens) with `actual auth create-token` instead.
+</Warning>

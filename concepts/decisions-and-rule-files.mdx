@@ -70,7 +70,7 @@ Scope: applies to `packages/api/src/handlers/**`.
 
 When the header declares paths, a file outside the decision's root is never governed by it, and a file that matches an exclude never gets that decision. A rule's id, joined to its file's name, is what you name when you override it: `cross-cutting-api-handlers-validate-input-2f9d::R-APIH-001`.
 
-A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only `.md` files directly under `.actual/rules/` count; the CLI skips subdirectories.
+A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only regular `.md` files directly under `.actual/rules/` count: the CLI skips subdirectories, and `actual rules ls` lists a symlinked rule file as not loaded instead of following it.
 
 ## Accepted or draft
 
@@ -80,7 +80,7 @@ The checks leave out a decision whose status is `draft`, `deleted`, `archived-dr
 
 Signed out, `actual adr create` writes only accepted decisions, from a terminal, a coding agent's shell, a script or CI alike, and `update`, `publish` and `delete` never leave a file under `docs/adr/` in another status: a draft lives in Actual AI. An agent's decision file therefore governs the checks in that working tree at once, and you review it before you commit it. Signed in, `create` saves an accepted decision when you run it at a terminal and a draft when no person is at one, so an agent never publishes a governing decision in Actual AI on its own. `--status accepted` or `--status draft` sets it explicitly. `actual adr create --all` keeps each file's own status instead, so a file marked accepted is published whoever runs it; see [Send every decision file to Actual AI](/guides/write-and-draft-decisions#send-every-decision-file-to-actual-ai).
 
-`actual adr normalize` is the one command that writes a draft under `docs/adr/`. When you answer one of its questions with draft, or let `--yes` settle it, the decision is written as a draft, with no rule file, so no check reads it until a signed-out `actual adr publish` accepts it and writes one. `publish` accepts any file in another status the same way.
+`actual adr normalize` is the one command that writes a draft under `docs/adr/`. When you answer one of its questions with draft, or let `--yes` settle it, the decision is written as a draft, with no rule file, so no check reads it until a signed-out `actual adr publish` accepts it and writes one. `publish` accepts a file in another status the same way, except a superseded, deprecated or rejected one, which it leaves as it is (CLI newer than 0.20.1).
 
 ## Where decisions come from
 

@@ -25,7 +25,7 @@ The plugin's own switches, such as `ACTUAL_UNATTENDED` and `ACTUAL_RULES_DIR`, a
 | `ACTUAL_SERVICE_ACCOUNT_KEY_FILE` | `actual mint-token --key`: the path of the account's private key in PEM. | A path. An EC key must be PKCS#8. |
 | `ACTUAL_SERVICE_ACCOUNT_KEY` | The same private key as PEM text, so it never touches disk. A key file wins when both are set. | PEM text, best supplied by a secret store. |
 
-[Unattended agents and CI](/guides/unattended-agents-and-ci) shows how to mint a token with the service-account variables.
+`actual mint-token` reads the service-account variables, but Actual AI doesn't issue service-account tokens yet. Use a [personal access token](/guides/unattended-agents-and-ci#personal-access-tokens) in `ACTUAL_TOKEN` instead.
 
 ## Checks
 

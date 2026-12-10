@@ -9,8 +9,8 @@ description: How actual plan-check and actual impl-check choose the rules that a
 
 | | `actual plan-check` | `actual impl-check` |
 |---|---|---|
-| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included; or a diff on stdin or in `--diff-file` |
-| In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed during the turn counts |
+| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included, or every file git doesn't ignore before the repository's first commit; or a diff on stdin or in `--diff-file` |
+| In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed during the turn counts. In a repository with no commit yet, every file git doesn't ignore counts, a first commit made during the turn included |
 | In Codex | When a Plan-mode turn ends | When any other turn ends |
 | Round limit setting | `--max-rounds`, or `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `--max-rounds`, or `ACTUAL_IMPL_CHECK_MAX_ROUNDS` |
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ### The scope index
 
-The CLI indexes every `.md` file directly under `.actual/rules/` and caches the index in your config directory, under `~/.actualai/actual/scope-index/`, never in the repository. The cache is keyed by a SHA-256 of every rule file's bytes, so any edit, addition or removal rebuilds it. Building an index over 425 rule files takes about 130 ms, and a query against it is sub-millisecond. A decision whose status doesn't govern, such as `draft`, is left out of the index, so no check ever sees it. `actual rules index` shows the index, `--rebuild` on either check rebuilds it first, and `actual rules index --clear` removes every cached index.
+The CLI indexes every regular `.md` file directly under `.actual/rules/` and caches the index in your config directory, under `~/.actualai/actual/scope-index/`, never in the repository. The cache is keyed by a SHA-256 of every rule file's bytes, so any edit, addition or removal rebuilds it. Building an index over 425 rule files takes about 130 ms, and a query against it is sub-millisecond. A decision whose status doesn't govern, such as `draft`, is left out of the index, so no check ever sees it. `actual rules index` shows the index, `--rebuild` on either check rebuilds it first, and `actual rules index --clear` removes every cached index.
 
 ### Stage 1: the prefilter
 

@@ -1,0 +1,52 @@
+---
+title: "The report-bug skill"
+description: "The plugin's report-bug skill reports a bug in the Actual CLI, the plugin's hooks or a check's verdict to Actual. It shows you the exact report and sends it only once you agree."
+---
+
+The `report-bug` skill lets your coding agent report a bug in Actual's own tools to Actual: a crash in the Actual CLI, a hook that fails or blocks when it shouldn't, or a verdict from `plan-check` or `impl-check` that you agree is wrong. Your agent writes the report, shows it to you in full, and sends it with [`actual report-bug`](/cli/report-bug) only after you say yes. Ask for one in plain words, or call it with `/actual:report-bug` in Claude Code or `$report-bug` in Codex. It needs Actual CLI 0.21.0 or later.
+
+## When your agent offers it
+
+Your agent offers a report, once per problem in a session, when:
+
+- the Actual CLI crashes, panics, or fails with an error your setup doesn't explain;
+- one of the plugin's hooks fails, hangs, or blocks for no reason;
+- you agree that a plan or change check got a rule wrong: the rule doesn't apply, or the verdict contradicts the plan or diff;
+- `actual login`, `actual whoami` or a sync fails, and it isn't your network.
+
+It doesn't offer one for a bug in your own code, for a rule that correctly flags your change, for a CLI that's only out of date (it offers the upgrade instead), or when nobody is there to say yes, such as a headless run or CI.
+
+For a wrong verdict, your agent first tells you how to [override the rule](/guides/overrides), so you aren't blocked. Sending a report doesn't clear the block.
+
+## The steps
+
+<Steps>
+  <Step title="Check the CLI">
+    Your agent runs `actual report-bug --help`. When the Actual CLI is older than 0.21.0, it offers the upgrade and sends nothing.
+  </Step>
+  <Step title="Show the report">
+    Your agent runs `actual report-bug` with a summary in its own words, the error, the failing `actual` command, the rules involved and the exit code. Without `--send` this sends nothing. It prints the report exactly as it would go, with an id made from its content, and your agent shows you all of it.
+  </Step>
+  <Step title="Ask you">
+    Your agent asks whether to send it. In Claude Code it uses a question; in Codex it asks in its reply and waits for your answer. If you want a change, it changes the report and shows it again.
+  </Step>
+  <Step title="Send it">
+    Once you say yes, your agent runs the same command with `--send` and the report's id. The CLI sends the report only if nothing changed since you saw it, and prints the report id Actual gives it, which you can quote if you contact Actual about it.
+  </Step>
+</Steps>
+
+## What a report holds
+
+- your agent's description of what went wrong, and the error the CLI printed;
+- the `actual` command that failed, cut to its subcommand and flag names, never their values or paths;
+- the rules involved, as rule ids, never their text;
+- the exit code, the CLI version, your operating system and the coding agent;
+- your signed-in organization.
+
+Before the report is shown to you, the CLI replaces anything that looks like a secret, a token or an email address with `[redacted]` and your home directory with `~`. It reads no file. Your agent never puts your code, a diff, file contents, or the quoted parts of a verdict in the report. Read it before you agree: redaction matches patterns, so it can miss something in an unusual shape.
+
+Actual records the report under a random analytics id, never your email or IP address, and Actual's team is notified without the report's text. See [`actual report-bug`](/cli/report-bug) for the details.
+
+## Signed out
+
+Your agent can still show you a report signed out, but it can't be sent. Sign in with `actual login`, and your agent shows the report again, now with your organization, before sending it.
