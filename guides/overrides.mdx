@@ -30,14 +30,14 @@ What should happen?
 
 The question names each decision by its title and each rule with its level and where the check found it. When the check supplied an explanation, a one-line **Why** shows it; older sessions or checks that supplied no explanation omit it. The check asks the judge to explain the underlying choice and consequence using only evidence in the checked material. Each decision shown has a link when its location is known: signed in, with the repository in Actual AI, its page in Actual AI at `app.actual.ai` (or the app you signed in to); signed out or local-only, its matching file under `docs/adr/`, if present. The same explanation and links reach your coding agent. For a plan the choices read **Fix it: Claude revises the plan to follow your ADRs** and **Keep my plan**.
 
-- **Fix it**, the recommended choice, sends the agent back to follow the decision.
+- **Fix it**, the recommended choice, sends the agent back to follow the decision, even if you told it earlier in the session to build exactly what you asked. If the agent isn't sure the answer came from you, it asks you before it ends the turn.
 - **Keep my changes** (or **Keep my plan**) records an exception for every rule that gate is blocking now, never a rule only the other gate is denying.
 
 After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something.** and type `accepted`; anything else you type there is kept as your reason. The question also says who can read what you type: signed out, it stays in a log on your machine; signed in, your organization's admins can see it too. When the plugin can't tell whether you're signed in, it says your admins can see it if you're signed in to Actual AI. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
 
 A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn the round limit let through adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
 
-Anything you type under **Other** in the first question goes to the agent as your answer. If you dismiss either question, nothing is overridden and the agent relays the denial.
+Anything you type under **Other** in the first question goes to the agent as your answer, and it replaces anything you said earlier about these rules. If you dismiss either question, nothing is overridden and the agent relays the denial.
 
 The dialog needs the plugin's mod, which loads on Claude Code 2.1.287 or later. To let the agent revise on its own without asking, turn off **Governance: ask how to handle a denial** under `/plugin`, or set `ACTUAL_OVERRIDE_DIALOG=off`. The [unattended setting](/guides/unattended-agents-and-ci) turns the dialog off too.
 
