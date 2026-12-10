@@ -42,7 +42,7 @@ CHANGELOG_TAG = "Actual CLI"
 NAV_GROUPS = [
     ("Checks", ["plan-check", "impl-check", "check-override", "stats"]),
     ("Rules and decisions", ["rules", "adr", "repo", "adr-bot", "advisor"]),
-    ("Account", ["login", "logout", "whoami", "auth", "mint-token"]),
+    ("Account", ["login", "logout", "whoami", "auth", "mint-token", "report-bug"]),
     ("Setup and upkeep", ["config", "runners", "models", "cache", "status", "session", "version", "self-update"]),
 ]
 OVERVIEW_GROUP = "Overview"

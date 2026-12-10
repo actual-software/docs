@@ -85,10 +85,14 @@ The commands that act on Actual AI, `actual advisor` and the signed-in `actual a
 
 ## Tokens for headless callers
 
-Two commands mint an Actual AI access token for a caller that has no browser: `actual mint-token` from a service-account key, and `actual auth create-token` from your own sign-in.
+`actual auth create-token` mints an Actual AI access token for a caller that has no browser, from your own sign-in.
 
 
 ### Service-account tokens
+
+<Warning>
+Actual AI doesn't issue service-account tokens yet, so `actual mint-token` can't get a token. Make a [personal access token](#personal-access-tokens) with `actual auth create-token` instead.
+</Warning>
 
 `actual mint-token` needs no sign-in. It signs a short-lived assertion with a service-account private key whose public half is registered with Actual AI, and trades it for an access token through the [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523) jwt-bearer grant:
 
