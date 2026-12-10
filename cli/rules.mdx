@@ -170,3 +170,7 @@ actual rules report-use [OPTIONS] --claude-session <ID> --turn <TOKEN>
 ## Rule files that aren't loaded
 
 `actual rules ls` loads only regular `.md` files directly under `.actual/rules/`. It never reads a symlink, a folder or any other entry named `*.md`, and lists each one under **Not loaded** with what to do: for a symlink, replace the link with a copy of the file it points to. In `--json` these entries appear in `errors` with `kind` `not_regular_file` and count in `summary.errors`. `rules ls` still exits 0.
+
+## When report-use can't save the answer
+
+`actual rules report-use` keeps the answer in the CLI's configuration directory (`~/.actualai/actual` by default). When it can't write there, as in Codex's default sandbox, it records nothing and exits 5 with "couldn't save this answer in `<directory>`, so nothing was recorded". Run the same command again outside the sandbox. In Codex, the question already tells the agent to run it with `sandbox_permissions` set to `"require_escalated"`, and the plugin approves that without asking you ([Hooks](/plugin/hooks#codex)).
