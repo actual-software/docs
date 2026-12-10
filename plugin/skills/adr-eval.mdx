@@ -1,0 +1,115 @@
+---
+title: "The adr-eval skill"
+description: "The plugin's adr-eval skill runs one coding task twice with Claude Code, with two ADR sets or with ADRs and without, and reports which run used fewer tokens and turns, how long each took and what each cost."
+---
+
+The `adr-eval` skill runs an A/B eval of your ADRs on one task. Claude Code does the task twice, once per arm, each time in its own scratch copy of your repository with the Actual CLI signed out. Each arm gets the ADRs you pick for it: this repository's, another folder of rule files, or none. The skill shows the estimated cost and asks before anything runs, then reports which arm did better on tokens and turns, with each arm's time and cost, and saves the report in your repository under `.actual/evals/`. Ask for it in plain words, or call it with `/actual:adr-eval` in Claude Code or `$adr-eval` in Codex.
+
+## Calling the skill
+
+Name the task when you ask, as a prompt or a ticket:
+
+```text
+/actual:adr-eval add a rate limit to POST /orders, using the shared middleware
+Do our ADRs help with this issue? https://github.com/acme/storefront/issues/412
+Compare .actual/rules with the rewritten rules in drafts/rules on this task: add paging to the orders list.
+```
+
+Your agent reads a GitHub issue with `gh issue view`. For a ticket from another tracker, it reads the ticket with a tool it already has or asks you to paste it. Keep the task to the outcome you want: a hint from your ADRs in the prompt hands both arms the answer and hides the difference the eval is there to show.
+
+## The steps
+
+<Steps>
+  <Step title="Check the tools">
+    Your agent runs the skill's script with `preflight`. It looks for a git repository with a commit, Claude Code, the plugin's hooks and, for an arm with ADRs, the Actual CLI, and tells you what's missing before anything runs.
+  </Step>
+  <Step title="Take the task">
+    It shows you the prompt both arms will get, word for word.
+  </Step>
+  <Step title="Pick the arms">
+    It asks which ADRs each arm gets: this repository's (`.actual/rules`, the set the plugin checks today), another folder of rule files, or no ADRs. Giving both arms the same set is allowed, and measures how much two runs differ on their own.
+  </Step>
+  <Step title="See the estimate">
+    It shows the whole experiment (the task, each arm, what both arms share, the runs and the estimate) and asks whether to run one pair, run three per arm, or change the arms. Nothing runs before you answer.
+  </Step>
+  <Step title="Watch both arms">
+    Both arms start at once in the background. Every few minutes your agent posts a line per arm with its turns, tokens and time so far.
+  </Step>
+  <Step title="Read the report">
+    The report leads with the verdict and the cost, then a table of tokens, turns, time, tangents and cost for each arm.
+  </Step>
+</Steps>
+
+## What each arm gets
+
+- **A scratch copy** of your repository's last commit, in your system's temporary folder outside the repository. `docs/adr/` and every `.actual/rules/` are removed, so an arm's only ADRs are the ones you picked for it. Agent instruction files such as `CLAUDE.md` stay, the same in both arms, and uncommitted changes aren't copied.
+- **The plugin, set by its own switches.** An arm with ADRs gets a copy of its folder's rule files through `ACTUAL_RULES_DIR`, so the plugin briefs and checks it as it would in your repository. An arm with no ADRs runs with `ACTUAL_HOOKS=off`.
+- **The Actual CLI, signed out.** Each arm has a config folder of its own with no sign-in, no telemetry, no rule-file refresh and no update check, so a run never adds a copy to Actual AI or sends anything there.
+- **Claude Code without your own setup.** Your user settings, hooks, plugins, MCP servers and user `CLAUDE.md` stay out, web and skill tools are off, and the arm runs with permission checks off inside its copy. It uses your Claude sign-in, so the cost lands on your own model account.
+- **A stop.** Each arm stops at half the pair's stop ($7.50 of $15 by default) after the turn that takes it past, so a pair can end a little above its stop. An arm also stops after 40 minutes.
+
+## Reading the report
+
+The report leads with the verdict and the cost. With one run per arm it looks like this:
+
+```text
+Arm A did better: fewer tokens and fewer turns. Tangents aren't counted yet.
+A first read from one run per arm. Cost $11.05 of the $15 stop.
+
+              Arm A             Arm B             A against B
+              .actual/rules     no ADRs
+  Tokens      402,118           633,904           −37%
+  Turns       31                52                −40%
+  Time        8m 12s            12m 47s           −36%
+  Tangents    not counted yet   not counted yet
+  Cost        $4.55             $6.50
+
+T4 shows how directly each arm worked, not whether it got the task right.
+Both diffs are in the report folder for you to read.
+
+  Report   .actual/evals/2026-12-14-1503-rate-limit/report.md
+  Next     run three per arm (about $33.15) before you quote this
+```
+
+An arm did better when it used fewer tokens and fewer turns than the other with no more tangents, each change rounded to a whole percent first. Anything else reads "No clear difference", with what moved each way. "No verdict" means an arm didn't finish, such as one that reached its budget.
+
+| Number | What it counts |
+|---|---|
+| Tokens | Input, output, cache reads and cache writes over the arm's messages, subagents included |
+| Turns | The arm's assistant messages plus its user lines, which are tool results and subagent prompts |
+| Time | Claude Code's own duration for the run |
+| Tangents | The turns a judge model labels a wrong path or a broken convention; not counted yet |
+| Cost | Claude Code's own figure for the run, at API prices |
+
+These are the T4 numbers, counted the way Actual's demo bakeoff counted them, so a result sits beside its published figures. They show how directly each arm worked, not whether it got the task right: read each arm's diff for that. The plugin's checks in an arm with ADRs call a model too. Those calls aren't in the cost, and `report.md` gives how many check rounds ran and how many blocked.
+
+One run per arm is a first read. Agents vary from run to run, so run three per arm before you quote a result; the comparison then uses each arm's medians.
+
+## The run folder
+
+Each run keeps its files in your repository under `.actual/evals/`, in a folder named for its date, time and task, which a `.gitignore` there keeps out of git:
+
+| File | What's in it |
+|---|---|
+| `report.md` | The verdict and the table, the task, and how the run was set up |
+| `results.json` | The same numbers for each arm and each run |
+| `arms/<arm>/diff.patch` | The arm's changes |
+| `arms/<arm>/stream.jsonl` | Claude Code's output for the arm |
+| `arms/<arm>/enforcement.jsonl` | The plugin's check rounds, in an arm with ADRs |
+
+The scratch copies are removed once the report is written. The arms keep running if your session ends, so you can ask your agent for the run's status or its report later.
+
+## Requirements
+
+- **Claude Code**, signed in. It runs both arms, whether you call the skill from Claude Code or from Codex.
+- **The Actual CLI**, for an arm with ADRs: the plugin's checks run it. Check with `actual --version`; [Install the CLI](/install-cli) has the command for each install method.
+- **Python 3.9 or later**, `git` and `tar`, on Linux or macOS.
+
+The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own); its arms still load the plugin's hooks, from the plugin installed in Claude Code.
+
+## Related
+
+- [The adr-draft skill](/plugin/skills/adr-draft): writes one ADR with you, such as a rewording to compare.
+- [The adr-bootstrap skill](/plugin/skills/adr-bootstrap): proposes a repository's foundation set of ADRs.
+- [Hooks](/plugin/hooks): what the plugin's briefs and checks do in an arm with ADRs.
+- [Settings](/plugin/settings): the switches the arms use, such as `ACTUAL_RULES_DIR` and `ACTUAL_HOOKS`.
