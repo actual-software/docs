@@ -31,6 +31,8 @@ Your agent reads a GitHub issue with `gh issue view`. For a ticket from another 
   </Step>
   <Step title="See the estimate">
     It shows the whole experiment (the task, each arm, what both arms share, the runs and the estimate) and asks whether to run one pair, run three per arm, or change the arms. Nothing runs before you answer.
+
+    Each arm's count is the ADRs the Actual CLI reads in its folder, the way the plugin will read them in the arm, and the plan names any rule file the CLI can't read, which the arm runs without. A folder the CLI reads no ADRs from stops the skill there with the CLI's reason, such as rule files whose rule lines carry no ids (`- **MUST**: ...` where the CLI reads `- **R-0001-001** MUST: ...`).
   </Step>
   <Step title="Watch both arms">
     Both arms start at once in the background. Every few minutes your agent posts a line per arm with its turns, tokens and time so far. Once an arm finishes, a judge model reads its transcript, and the arm's line then gives its tangents.
