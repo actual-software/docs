@@ -88,7 +88,7 @@ Codex shows what a hook adds to the agent's context to the agent only, so each b
 
 ## Session summary
 
-The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. It goes away with briefing off for both reads and writes (`ACTUAL_RULES_BRIEF=off`, or `ACTUAL_RULES_BRIEF_READS=off` with `ACTUAL_RULES_BRIEF_WRITES=off`), or with `ACTUAL_HOOKS=off`.
+The summary of what the plugin did this session appears as a line at the end of a turn, only when it has changed since it was last shown, since Codex has no band above the prompt. Like Claude Code's row, it counts how the session's checks went, and a turn whose changes or rule files couldn't be read, or whose changed files were all too large to check, counts as not checked. It goes away with briefing off for both reads and writes (`ACTUAL_RULES_BRIEF=off`, or `ACTUAL_RULES_BRIEF_READS=off` with `ACTUAL_RULES_BRIEF_WRITES=off`), or with `ACTUAL_HOOKS=off`.
 
 ## Settings and runners
 
