@@ -40,7 +40,7 @@ Each check reports one of four outcomes in the `status` field of its `--json` ou
 | `conforming` | Checked, and nothing conflicts | 0 |
 | `conflicting` | At least one rule conflicts | 1 |
 | `requires_decision` | The change deliberately supersedes a rule and needs a person to decide | 0 |
-| `not_checked` | No runner was available, no rule applied, or the judge call failed | 0 |
+| `not_checked` | No runner was available, no rule applied, the judge call failed, or every changed file was left out (see [Large diffs](/cli/impl-check#large-diffs)) | 0 |
 
 Only a conflict exits non-zero, so a job that gates on the exit code alone can't tell "checked and clean" from "couldn't check". Read `status` instead. With `--json`, the report is printed before a conflict exits 1.
 
