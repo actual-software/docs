@@ -50,12 +50,12 @@ In a repository without rule files under `.actual/rules/`, the plugin runs no ch
 
 The plugin shows a notice such as "Actual couldn't check this turn's changes against your ADRs: no AI runner is set up for checks. Nothing was blocked." followed by the step that gets the next check to run, or that the configured runner isn't available, the check took too long, or it didn't finish. The turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
 
-The checks judge your rules with a model, through a runner. This notice means no runner could be used, or the judge's call failed or timed out. The check fails open: the plan or change goes through unchecked, and `--json` reports `status` as `not_checked` with exit code 0, as it does when no rule applies.
+The checks judge your rules with a model, through a runner. This notice means no runner could be used, or the judge's call failed or timed out. In your agent, the check fails open: the plan or change goes through unchecked. Run by hand or in CI, it exits 6, and `--json` reports `status` as `not_checked` with `reason` `no_runner` or `check_failed`.
 
 - `actual runners` lists the five runners and what each one needs. With nothing configured, the checks try `claude-cli`, then `anthropic-api`; inside Codex they try `codex-cli` and `openai-api` first.
 - When the message says "`runner: <name>` in the config pins stage 2 to that backend, so no other was tried", fix that runner or remove the `runner` key from the [config file](/cli/configuration-keys).
 - A call that times out ends with "Runner timed out after …s". For `actual adr-bot`, raise `invocation_timeout_secs`; the checks keep their own, shorter limits.
-- In CI, read `status` from `--json`: exit code 0 alone can't tell "checked and clean" from "could not check".
+- In CI, a check that couldn't run exits 6 and fails the job until the runner works. To let the job pass without a check, allow exit 6 in your script.
 
 ## Runner sign-in problems
 
