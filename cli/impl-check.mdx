@@ -42,6 +42,8 @@ For each rule the diff conflicts with, the panel shows `CONFLICT: <rule id> (<le
 
 When a rule conflicts, `impl-check` then prints an error that names the conflicting rules, such as `implementation does not conform to R-1C57-001`, and exits 1. The reasons stay in the panel, and `--json` gives a script each verdict's reason.
 
+A coding agent that runs `impl-check` in its shell gives it no terminal to measure, so the panel is 80 columns wide there, and Claude Code and Codex fold the output until you expand it (ctrl+o in Claude Code, ctrl+t in Codex). The checks the Actual plugin runs in those agents give each reason in full, in the denial the agent reads and in the question that asks you what to do.
+
 ## Large diffs
 
 `impl-check` judges a diff over 160 KiB in parts of up to 160 KiB, keeping each file's changes together, and reports a conflict found in any part. With the default `--max-rules 60` it judges up to 4 parts (640 KiB); a larger `--max-rules` judges fewer (one part at 200), a smaller one more, up to 1 MiB. A change judged in parts takes longer and uses about one check's worth of your runner's usage per part.

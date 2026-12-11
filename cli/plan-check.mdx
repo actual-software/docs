@@ -47,3 +47,5 @@ actual plan-check [OPTIONS] [PLAN]...
 For each rule the plan conflicts with, the panel shows `CONFLICT: <rule id> (<level>)`, then the rule's statement, the judge's reason and, in quotes, the part of the plan the verdict rests on. Each wraps to your terminal's width. A `DECISION` entry has the same shape and marks a plan that deliberately supersedes the decision; it doesn't change the exit code.
 
 When a rule conflicts, `plan-check` then prints an error that names the conflicting rules, such as `plan does not conform to R-1C57-001`, and exits 1. The reasons stay in the panel, and `--json` gives a script each verdict's reason.
+
+A coding agent that runs `plan-check` in its shell gives it no terminal to measure, so the panel is 80 columns wide there, and Claude Code and Codex fold the output until you expand it (ctrl+o in Claude Code, ctrl+t in Codex). The checks the Actual plugin runs in those agents give each reason in full, in the denial the agent reads and in the question that asks you what to do.
