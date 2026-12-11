@@ -1,9 +1,9 @@
 ---
 title: "The adr-eval skill"
-description: "The plugin's adr-eval skill runs one coding task twice with Claude Code, with two ADR sets or with ADRs and without, and reports which run used fewer tokens and turns, how long each took and what each cost."
+description: "The plugin's adr-eval skill runs one coding task twice with Claude Code, with two ADR sets or with ADRs and without, and reports which run worked more directly by tokens, turns and tangents, how long each took and what each cost."
 ---
 
-The `adr-eval` skill runs an A/B eval of your ADRs on one task. Claude Code does the task twice, once per arm, each time in its own scratch copy of your repository with the Actual CLI signed out. Each arm gets the ADRs you pick for it: this repository's, another folder of rule files, or none. The skill shows the estimated cost and asks before anything runs, then reports which arm did better on tokens and turns, with each arm's time and cost, and saves the report in your repository under `.actual/evals/`. Ask for it in plain words, or call it with `/actual:adr-eval` in Claude Code or `$adr-eval` in Codex.
+The `adr-eval` skill runs an A/B eval of your ADRs on one task. Claude Code does the task twice, once per arm, each time in its own scratch copy of your repository with the Actual CLI signed out. Each arm gets the ADRs you pick for it: this repository's, another folder of rule files, or none. The skill shows the estimated cost and asks before anything runs, then reports which arm did better on tokens, turns and tangents, with each arm's time and cost, and saves the report in your repository under `.actual/evals/`. Ask for it in plain words, or call it with `/actual:adr-eval` in Claude Code or `$adr-eval` in Codex.
 
 ## Calling the skill
 
@@ -33,7 +33,7 @@ Your agent reads a GitHub issue with `gh issue view`. For a ticket from another 
     It shows the whole experiment (the task, each arm, what both arms share, the runs and the estimate) and asks whether to run one pair, run three per arm, or change the arms. Nothing runs before you answer.
   </Step>
   <Step title="Watch both arms">
-    Both arms start at once in the background. Every few minutes your agent posts a line per arm with its turns, tokens and time so far.
+    Both arms start at once in the background. Every few minutes your agent posts a line per arm with its turns, tokens and time so far. Once an arm finishes, a judge model reads its transcript, and the arm's line then gives its tangents.
   </Step>
   <Step title="Read the report">
     The report leads with the verdict and the cost, then a table of tokens, turns, time, tangents and cost for each arm.
@@ -53,22 +53,22 @@ Your agent reads a GitHub issue with `gh issue view`. For a ticket from another 
 The report leads with the verdict and the cost. With one run per arm it looks like this:
 
 ```text
-Arm A did better: fewer tokens and fewer turns. Tangents aren't counted yet.
-A first read from one run per arm. Cost $11.05 of the $15 stop.
+Arm A did better: fewer tokens and fewer turns, with fewer tangents.
+A first read from one run per arm. Cost $11.13 of the $15 stop.
 
               Arm A             Arm B             A against B
               .actual/rules     no ADRs
   Tokens      402,118           633,904           −37%
   Turns       31                52                −40%
   Time        8m 12s            12m 47s           −36%
-  Tangents    not counted yet   not counted yet
+  Tangents    2                 5                 3 fewer
   Cost        $4.55             $6.50
 
 T4 shows how directly each arm worked, not whether it got the task right.
 Both diffs are in the report folder for you to read.
 
   Report   .actual/evals/2026-12-14-1503-rate-limit/report.md
-  Next     run three per arm (about $33.15) before you quote this
+  Next     run three per arm (about $33.39) before you quote this
 ```
 
 An arm did better when it used fewer tokens and fewer turns than the other with no more tangents, each change rounded to a whole percent first. Anything else reads "No clear difference", with what moved each way. "No verdict" means an arm didn't finish, such as one that reached its budget.
@@ -78,10 +78,12 @@ An arm did better when it used fewer tokens and fewer turns than the other with 
 | Tokens | Input, output, cache reads and cache writes over the arm's messages, subagents included |
 | Turns | The arm's assistant messages plus its user lines, which are tool results and subagent prompts |
 | Time | Claude Code's own duration for the run |
-| Tangents | The turns a judge model labels a wrong path or a broken convention; not counted yet |
-| Cost | Claude Code's own figure for the run, at API prices |
+| Tangents | The assistant turns a judge model labels a wrong path or a broken convention |
+| Cost | Claude Code's own figure for the run, at API prices; the total under the verdict adds the judge's calls |
 
 These are the T4 numbers, counted the way Actual's demo bakeoff counted them, so a result sits beside its published figures. They show how directly each arm worked, not whether it got the task right: read each arm's diff for that. The plugin's checks in an arm with ADRs call a model too. Those calls aren't in the cost, and `report.md` gives how many check rounds ran and how many blocked.
+
+Tangents come from the bakeoff's judge. Once an arm finishes, Claude Haiku 4.5 reads its transcript in one call with no tools and labels each assistant turn with the bakeoff's rubric: productive, a wrong path, a convention violation, a clarifying question or other. The judge is told whether the arm had ADRs, because an arm the plugin checks is expected to verify its work once. A wrong path or a convention violation counts as a tangent, and `report.md` lists each one with the judge's reason. The judge costs a few cents an arm.
 
 One run per arm is a first read. Agents vary from run to run, so run three per arm before you quote a result; the comparison then uses each arm's medians.
 
@@ -96,6 +98,7 @@ Each run keeps its files in your repository under `.actual/evals/`, in a folder 
 | `arms/<arm>/diff.patch` | The arm's changes |
 | `arms/<arm>/stream.jsonl` | Claude Code's output for the arm |
 | `arms/<arm>/enforcement.jsonl` | The plugin's check rounds, in an arm with ADRs |
+| `arms/<arm>/judge.json` | The judge's label and reason for each assistant turn, and what the call cost |
 
 The scratch copies are removed once the report is written. The arms keep running if your session ends, so you can ask your agent for the run's status or its report later.
 
