@@ -45,7 +45,8 @@ Your agent reads a GitHub issue with `gh issue view`. For a ticket from another 
 - **A scratch copy** of your repository's last commit, in your system's temporary folder outside the repository. `docs/adr/` and every `.actual/rules/` are removed, so an arm's only ADRs are the ones you picked for it. Agent instruction files such as `CLAUDE.md` stay, the same in both arms, and uncommitted changes aren't copied.
 - **The plugin, set by its own switches.** An arm with ADRs gets a copy of its folder's rule files through `ACTUAL_RULES_DIR`, so the plugin briefs and checks it as it would in your repository. An arm with no ADRs runs with `ACTUAL_HOOKS=off`.
 - **The Actual CLI, signed out.** Each arm has a config folder of its own with no sign-in, no telemetry, no rule-file refresh and no update check, so a run never adds a copy to Actual AI or sends anything there.
-- **Claude Code without your own setup.** Your user settings, hooks, plugins, MCP servers and user `CLAUDE.md` stay out, web and skill tools are off, and the arm runs with permission checks off inside its copy. It uses your Claude sign-in, so the cost lands on your own model account.
+- **Claude Code without your own setup.** Your user settings, hooks, plugins, MCP servers and user `CLAUDE.md` stay out, and web and skill tools are off. It uses your Claude sign-in, so the cost lands on your own model account.
+- **No permission prompts.** Claude Code's permission checks are off in each arm, so it carries out every tool call without asking, commands included. The copy is its working folder, not a sandbox: a command can reach the rest of your machine, so run an eval only on a task you'd let an agent do unattended.
 - **A stop.** Each arm stops at half the pair's stop ($7.50 of $15 by default) after the turn that takes it past, so a pair can end a little above its stop. An arm also stops after 40 minutes.
 
 ## Reading the report
