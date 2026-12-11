@@ -78,7 +78,7 @@ An arm did better when it used fewer tokens and fewer turns than the other with 
 |---|---|
 | Tokens | Input, output, cache reads and cache writes over the arm's messages, subagents included |
 | Turns | The arm's assistant messages plus its user lines, which are tool results and subagent prompts |
-| Time | Claude Code's own duration for the run |
+| Time | The arm's wall clock from start to finish; `results.json` also keeps Claude Code's own duration, which leaves out time the arm spends waiting on a background subagent |
 | Tangents | The assistant turns a judge model labels a wrong path or a broken convention |
 | Cost | Claude Code's own figure for the run, at API prices; the total under the verdict adds the judge's calls |
 
