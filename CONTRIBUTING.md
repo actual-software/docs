@@ -39,13 +39,13 @@ A preview runs the pull request's MDX and scripts. For a pull request from a for
 
 ## Writing conventions
 
-- **Released software only.** A page describes the latest Actual CLI release and the plugin as it installs from actual-plugin `main`. Nothing unreleased goes on the site, and no page carries a roadmap. A change that documents an upcoming CLI release waits for it, as [Changes that wait for a CLI release](#changes-that-wait-for-a-cli-release) describes.
+- **Released software only.** A page describes the latest Actual CLI release and the plugin release people install. Nothing unreleased goes on the site, and no page carries a roadmap. A change that documents an upcoming CLI or plugin release waits for it, as [Changes that wait for a release](#changes-that-wait-for-a-release) describes.
 - **Names.** The Actual.AI Plugin is the whole product; the Actual CLI is the `actual` command; the plugin is what installs in Claude Code and Codex; the skill is the `/actual` skill. Install commands, the plugin id `actual`, the marketplace id `actual-ai` and the repository `actual-software/actual-plugin` stay as written. In Claude Code the plugin's command and skills take the plugin id as a prefix, as in `/actual:override` and `/actual:adr-draft`.
 - **Voice.** Second person, active voice, sentence-case headings, one paragraph per line and code identifiers in backticks.
 - **Pages.** Each page is MDX with a `title` and a `description` in its frontmatter, and a new page needs an entry in `docs.json`. Links between pages use root-relative paths, such as `/install-cli#updates-by-install-method`.
 - **MDX syntax.** MDX is strict: put any `<`, `>`, `{` or `}` in prose inside backticks, and write comments as `{/* ... */}`.
 - **Flags.** Write a command-line flag as a code span, in headings too. Outside code, Mintlify turns `--` into an em dash.
-- **Accuracy.** Check every command, flag, default and version against the released Actual CLI (`actual <command> --help`) and the plugin on actual-plugin `main`.
+- **Accuracy.** Check every command, flag, default and version against the released Actual CLI (`actual <command> --help`) and the plugin release people install (actual-plugin `main` only for a change that waits under `awaits-plugin-release`).
 - **Scope.** Maintainer material, such as distribution, release signing and local development of the CLI, stays in the product repositories.
 
 [AGENTS.md](AGENTS.md) gives coding agents the same rules in short form.
@@ -78,7 +78,7 @@ Every six hours the release job checks each open pull request with either label 
 - **One label met, the other not:** the job removes the met label and comments, so the pull request waits only for the other release.
 - **Neither met, or a draft:** it keeps waiting. A labelled pull request that names none of that label's lines waits until someone adds one.
 
-The plugin installs from actual-plugin `main`, and each user-facing plugin pull request raises its version, so a plugin release follows each such merge.
+The plugin installs the release its marketplace names, not actual-plugin `main`. A plugin release reaches people once a second pull request moves the marketplace to it, shortly after the GitHub Release this job checks.
 
 ## Review and merge
 
