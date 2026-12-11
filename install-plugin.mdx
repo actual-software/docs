@@ -5,7 +5,7 @@ description: Add the Actual.AI Plugin to Claude Code or Codex so its checks, rul
 
 The plugin runs the checks inside your coding agent. It checks a plan before you approve it and the agent's changes at the end of each turn, briefs the agent on the rules for each file it reads, and lets you override a denied rule from the session. The [Actual CLI](/install-cli) does the checking, so you install both. In a repository with no rule files under `.actual/rules/`, the plugin runs no check; it only tells your agent once that no decision governs the repository yet, and offers the adr-bootstrap skill. In Claude Code it also tells your agent once a session when the CLI isn't installed.
 
-The plugin lives in [actual-software/actual-plugin](https://github.com/actual-software/actual-plugin) and installs from its `main` branch. Its plugin id is `actual` and its marketplace id is `actual-ai`.
+The plugin lives in [actual-software/actual-plugin](https://github.com/actual-software/actual-plugin) and installs from its published releases, not its `main` branch. Its plugin id is `actual` and its marketplace id is `actual-ai`.
 
 ## Claude Code
 
