@@ -52,10 +52,10 @@ When a turn makes commits and then pulls with a merge, resets to upstream, rebas
 
 `impl-check` judges a diff over 160 KiB in parts of up to 160 KiB, keeping each file's changes together, and reports a conflict found in any part. With the default `--max-rules 60` it judges up to 4 parts (640 KiB); a larger `--max-rules` judges fewer (one part at 200), a smaller one more, up to 1 MiB. A change judged in parts takes longer and uses about one check's worth of your runner's usage per part.
 
-It leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and, past the parts it judges, the largest files until the rest fits. It names the files it left out:
+It leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and, past the parts it judges, the largest files until the rest fits. It also leaves out a file whose changes aren't valid UTF-8 text, such as one saved as Latin-1, and judges the rest. It names the files it left out, and why:
 
 - after the panel, and inside it when every changed file was left out;
 - in the hook's notice, beside a conflict too;
 - as `skipped_files` in `--json`.
 
-`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review. When every changed file is left out, `status` is `not_checked`.
+`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review; it lists every file left out, whatever the reason. When every changed file is left out, `status` is `not_checked`, `reason` is `files_skipped`, and the check exits 6. A check that left out some files and judged the rest exits as its verdicts say, `--strict` included, so read `skipped_files` for those.

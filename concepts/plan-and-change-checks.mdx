@@ -77,9 +77,9 @@ The check's outcome, the `status` field in `--json`, is one of four:
 | `conforming` | No rule conflicts | 0 |
 | `conflicting` | At least one rule conflicts | 1 |
 | `requires_decision` | A rule needs a person's decision | 0 |
-| `not_checked` | No runner was available, no rule applied, or the judge call failed | 0 |
+| `not_checked` | Nothing was judged: no runner was available, the judge call failed, no rule applied, the diff was empty, every changed file was left out, or the diff wasn't a readable git diff. `reason` in `--json` says which | 6 when the check couldn't run; 0 when no rule applied or the diff was empty |
 
-Only a conflict exits non-zero, so a CI job that gates on the exit status alone can't tell "checked and clean" from "couldn't check". Read `status` from `--json` to tell them apart. [Unattended agents and CI](/guides/unattended-agents-and-ci) has examples.
+A conflict exits 1 and a check that couldn't run exits 6, so a CI job can gate on the exit status. `--strict` also exits 6 when no rule applies, the diff is empty, or only some of the rules that apply were judged. In Claude Code and Codex, the plugin still lets the agent continue when a check can't run. [Unattended agents and CI](/guides/unattended-agents-and-ci) has examples.
 
 ## In a session
 
