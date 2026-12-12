@@ -36,14 +36,26 @@ actual impl-check [OPTIONS]
 0 for conforming, requires_decision, or not_checked (no runner available, no applicable rules, or the judge call itself failed) -- only a real conflict exits nonzero. A CI job that gates on exit code alone cannot distinguish "checked and clean" from "could not check"; read `--json`'s `status` field for that distinction.
 
 {/* Hand-written below this line. The release job keeps it. */}
+## Commits made during a turn
+
+At the end of a turn, the check judges everything the turn changed since it started, including what the agent committed, amended into an earlier commit, squashed with `git reset --soft` and a new commit, or reverted. When the turn started on a commit that was already pushed and the agent runs `git pull --rebase` or `git rebase origin/main` to put its commits on top of upstream work, only the turn's own commits are judged, not the upstream ones.
+
+When a turn makes commits and then pulls with a merge, resets to upstream, rebases commits from before the turn, or squashes or rewords its commits with `git rebase -i`, the check can't tell its commits from the rest. It judges only what is left uncommitted and tells you:
+
+> This turn's commits weren't checked, because the branch's history changed during the turn. To check everything that changed since it started, including any commits pulled in from elsewhere, run `git diff <commit> | actual impl-check`.
+
+`<commit>` is where the turn started. When the turn switched to another branch or commit after making commits, the notice asks you to run the command on the branch that holds them.
+
+`actual session summary` counts such a round as not checked, also when the uncommitted changes passed or no rule applied to them. A turn that pulls without committing anything is checked on its uncommitted changes, with no notice.
+
 ## Large diffs
 
 `impl-check` judges a diff over 160 KiB in parts of up to 160 KiB, keeping each file's changes together, and reports a conflict found in any part. With the default `--max-rules 60` it judges up to 4 parts (640 KiB); a larger `--max-rules` judges fewer (one part at 200), a smaller one more, up to 1 MiB. A change judged in parts takes longer and uses about one check's worth of your runner's usage per part.
 
-It leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and, past the parts it judges, the largest files until the rest fits. It names the files it left out:
+It leaves out a file whose own changes are over 160 KiB, such as a regenerated lockfile, and, past the parts it judges, the largest files until the rest fits. It also leaves out a file whose changes aren't valid UTF-8 text, such as one saved as Latin-1, and judges the rest. It names the files it left out, and why:
 
 - after the panel, and inside it when every changed file was left out;
 - in the hook's notice, beside a conflict too;
 - as `skipped_files` in `--json`.
 
-`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review. When every changed file is left out, `status` is `not_checked`.
+`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review; it lists every file left out, whatever the reason. When every changed file is left out, `status` is `not_checked`, `reason` is `files_skipped`, and the check exits 6. A check that left out some files and judged the rest exits as its verdicts say, `--strict` included, so read `skipped_files` for those.

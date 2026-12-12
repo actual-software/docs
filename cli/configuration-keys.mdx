@@ -36,11 +36,11 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 
 `batch_size`, `concurrency`, `max_turns`, `max_per_framework` and `invocation_timeout_secs` must be at least 1, `max_budget_usd` must be above zero, and `rules_min_score` can't be negative. `config set` refuses a value outside those limits, or one of the wrong type, and leaves the file as it was.
 
-The file also holds state the CLI writes for itself: the per-repository floors that `--repo` sets, ADRs you rejected in `actual adr-bot`, the repository `actual advisor` remembers for each checkout, and `actual adr-bot`'s cached analysis and tailoring. `actual cache clear` clears the caches.
+The file also holds state the CLI writes for itself: the per-repository floors that `--repo` sets, ADRs you rejected in `actual adr-bot`, and the repository `actual advisor` remembers for each checkout. `actual adr-bot` keeps its cached analysis and tailoring in two files beside it, `analysis-cache.yaml` and `tailoring-cache.yaml`, so `actual config show` doesn't print them; `actual cache clear` deletes both.
 
 ## The config file
 
-The file is `~/.actualai/actual/config.yaml`, created on first run and readable by your user only (mode `0600`). `actual config path` prints where it is.
+The file is `~/.actualai/actual/config.yaml`, created on first run and readable by your user only (mode `0600`). `actual config path` prints where it is. It can be up to 1 MiB; a change that would make it larger is refused and leaves the file as it was. The first time the CLI reads a file an earlier version wrote with its caches inside, it removes them and keeps your settings, so a file left over 1 MiB loads again.
 
 Two environment variables move it. `ACTUAL_CONFIG` names the exact file and `ACTUAL_CONFIG_DIR` names the directory that holds `config.yaml`; both take an absolute path, and `ACTUAL_CONFIG` wins when both are set. The same directory holds your Actual AI sign-in (`credentials.yaml`) and the CLI's caches, so moving it moves them too. See [Environment variables](/cli/environment-variables).
 

@@ -64,7 +64,7 @@ From CLI 0.19.0, `--scope` given only as exclusions, such as `--scope '!services
 
 ## Check decision files
 
-`actual adr check` runs Actual AI's save check on decision files and lists likely duplicates. It needs no sign-in. Each file is compared with every other decision doc under `docs/adr/`, including ADRs with no ADR header, as `actual adr discover` reads them, so checking a new file alone still finds the ADR it repeats.
+`actual adr check` runs Actual AI's save check on decision files and lists likely duplicates. It needs no sign-in. Each file is compared with every other decision doc under `docs/adr/`, including ADRs with no ADR header, as `actual adr discover` reads them, so checking a new file alone still finds the ADR it repeats. A file under `docs/adr/drafts/` takes part only as one of the files being checked.
 
 ```bash
 actual adr check                       # every file under docs/adr/ that carries a decision header
@@ -73,6 +73,13 @@ actual adr check --no-cloud            # compare only with the files in this rep
 ```
 
 Signed in, it also compares the files with your decisions in Actual AI: the checkout's repository's decisions, or the whole organization's when the checkout's repository isn't in Actual AI. It exits 1 when a file fails the check. A likely duplicate is reported without failing the run. Two decisions look the same when their titles share at least half their content words, or when a policy of one does with a policy of the other.
+
+It also warns of two kinds of policy that Actual AI saves but no check can enforce, and the file still passes:
+
+- A policy that repeats another policy of the same decision, at the same level or another one. Case, spacing and a closing full stop don't count.
+- A policy that states no requirement, such as a scope or exception item read as a policy: `MUST: All Python modules under backend/activities/`. A statement counts as one when it is a scope or exception label (`In scope:`, `Out of scope:`, `Exceptions:`), ends in a colon, or, once code spans and paths are set aside, has no verb or modal among its words. Say what the code must do, or move the item to the context or the decision's scope.
+
+With `--json`, the warnings are in each file's `warnings`.
 
 ## Change decision files in the repository
 
