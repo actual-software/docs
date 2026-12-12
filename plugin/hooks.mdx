@@ -90,6 +90,8 @@ The messages for a missing, broken or outdated CLI end with `To work here withou
 
 ## Fail-open behavior
 
+Each block from `plan-check` or `impl-check`, each round-limit or partial-coverage notice, and each pass that asks which ADRs were used names the runner that judged it, such as `Checked with claude-cli (claude-sonnet-5-5).` In Codex, the change check may add that a check from a terminal can use another runner ([Settings and runners](/guides/codex#settings-and-runners)).
+
 Apart from the cases above, only an explicit deny from `plan-check` or `impl-check` can block. Everything else lets the plan or the turn through:
 
 - **No rule files.** No hook checks or blocks. In Claude Code, the first prompt of a session tells your agent when the CLI isn't installed.
