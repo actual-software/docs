@@ -101,7 +101,7 @@ On Linux, when the CLI starts `claude` inside a Claude Code session and `CLAUDE_
 | Path | Contents |
 |---|---|
 | `~/.actualai/actual/config.yaml` | Your configuration, `telemetry.enabled` included |
-| `~/.actualai/actual/plan-check-sessions/` | Each session's check state: rounds, blocked and overridden rules, reported decision use, local conflict locations, file-content digests, check counts and the latest outcome. Pruned after 7 days. |
+| `~/.actualai/actual/plan-check-sessions/` | Each session's check state: rounds, blocked and overridden rules, reported decision use, where each blocking rule was found with the line of code the check quoted and its explanation, file-content digests, check counts and the latest outcome. Kept with telemetry on or off, never sent, and pruned after 7 days. |
 | `~/.actualai/actual/plan-check-sessions/` (judged plans) | With telemetry on or in debug mode, the full plan text until the turn's decision-use answer is recorded or the next prompt starts. A session that ends first keeps it until the 7-day prune. |
 | `~/.actualai/actual/plan-check-sessions/*.diff` | The diff an `impl-check` hook round judged when it covered only some applicable rules, kept for a check of the rest. Readable only by you (`0600`); removed at the next prompt, after a round that judges every rule, or by the 7-day prune. Kept only with telemetry on or in debug mode, and never uploaded. |
 | `~/.actualai/actual/session-telemetry/` | The last hook-check result, duplicate-suppression flag and rules directories needed at session end. Files untouched for 7 days are removed on the next state write. Telemetry opt-out prevents recording, except that debug mode still records the directories. |
