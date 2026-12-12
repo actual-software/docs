@@ -33,18 +33,24 @@ In Codex, a run nobody is watching, such as `codex exec`, takes `ACTUAL_UNATTEND
 
 Pass `--runner` on each call, or set it once with `actual config set runner anthropic-api`.
 
-Each check reports one of four outcomes in the `status` field of its `--json` output:
+Each check reports one of four outcomes in the `status` field of its `--json` output, and an exit code a job can gate on:
 
-| `status` | Meaning | Exit code |
-| --- | --- | --- |
-| `conforming` | Checked, and nothing conflicts | 0 |
-| `conflicting` | At least one rule conflicts | 1 |
-| `requires_decision` | The change deliberately supersedes a rule and needs a person to decide | 0 |
-| `not_checked` | No runner was available, no rule applied, the judge call failed, or every changed file was left out (see [Large diffs](/cli/impl-check#large-diffs)) | 0 |
+| `status` | Meaning |
+| --- | --- |
+| `conforming` | Checked, and nothing conflicts |
+| `conflicting` | At least one rule conflicts |
+| `requires_decision` | The change deliberately supersedes a rule and needs a person to decide |
+| `not_checked` | Nothing was judged. `reason` says why: `no_rules_apply`, `empty_diff`, `no_runner`, `check_failed`, `files_skipped` (every changed file was left out, see [Large diffs](/cli/impl-check#large-diffs)) or `diff_unreadable` |
 
-Only a conflict exits non-zero, so a job that gates on the exit code alone can't tell "checked and clean" from "couldn't check". Read `status` instead. With `--json`, the report is printed before a conflict exits 1.
+| Exit code | When |
+| --- | --- |
+| 0 | Checked with no conflict (`conforming` or `requires_decision`), no rule applies, or the diff is empty |
+| 1 | A rule conflicts, even when only some rules were judged |
+| 6 | The check couldn't run: no runner was available, the judge call failed, every changed file was left out, or the diff wasn't a readable git diff |
 
-This GitHub Actions job checks a pull request's changes with the Anthropic API runner:
+`--strict` also exits 6 when no rule applies, the diff is empty, or only some of the rules that apply were judged (`partial` in `--json`). Leave it off in a job that runs on every pull request, because a change no rule applies to would fail it. With `--json`, the report is printed before the check exits 1 or 6. These exit codes need CLI 0.22.0 or later; before that, a check that couldn't run exited 0.
+
+This GitHub Actions job checks a pull request's changes with the Anthropic API runner. It fails when a rule conflicts, when the check couldn't run, and when no report was printed:
 
 ```yaml
 name: Architecture rules
@@ -63,18 +69,27 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          git diff "origin/${{ github.base_ref }}...HEAD" \
-            | actual impl-check --runner anthropic-api --json > impl-check.json || true
-          status=$(jq -r '.status' impl-check.json 2>/dev/null || echo "no report")
-          echo "impl-check status: $status"
-          case "$status" in
-            conforming) ;;
-            conflicting) echo "::error::The change conflicts with an architecture rule."; exit 1 ;;
-            *) echo "::warning::impl-check reported $status." ;;
+          git diff "origin/${{ github.base_ref }}...HEAD" > change.diff
+          code=0
+          actual impl-check --runner anthropic-api --diff-file change.diff --json > impl-check.json || code=$?
+          if ! status=$(jq -er '.status' impl-check.json 2>/dev/null); then
+            echo "::error::impl-check printed no report (exit $code)."
+            exit 1
+          fi
+          reason=$(jq -r '.reason // empty' impl-check.json)
+          echo "impl-check: $status${reason:+ ($reason)}, exit $code"
+          jq -r '.skipped_files[]? | "::warning::Left out of the check, review it yourself: \(.)"' impl-check.json
+          case "$code" in
+            0) ;;
+            1) echo "::error::The change conflicts with an architecture rule."; exit 1 ;;
+            6) echo "::error::The change wasn't checked${reason:+: $reason}."; exit 1 ;;
+            *) echo "::error::impl-check failed with exit $code."; exit 1 ;;
           esac
 ```
 
-`impl-check` checks a diff piped to it or named with `--diff-file`; with nothing piped, it checks the working tree against `HEAD`, untracked files included. To check a plan, run `actual plan-check --plan-file plan.md --json` and read `status` the same way. On Linux, the CLI's prebuilt binary needs glibc 2.39 or newer, which `ubuntu-24.04` has; see [Install the CLI](/install-cli).
+To let the job pass when the check couldn't run, such as on a fork without the API key, change the `6)` line to a `::warning::`.
+
+`impl-check` checks a diff piped to it or named with `--diff-file`; with nothing piped, it checks the working tree against `HEAD`, untracked files included. To check a plan, run `actual plan-check --plan-file plan.md --json` and handle its exit code and `status` the same way; a plan never reports `empty_diff`, `files_skipped` or `diff_unreadable`. On Linux, the CLI's prebuilt binary needs glibc 2.39 or newer, which `ubuntu-24.04` has; see [Install the CLI](/install-cli).
 
 ## Signed-in commands without a browser
 

@@ -46,4 +46,4 @@ It leaves out a file whose own changes are over 160 KiB, such as a regenerated l
 - in the hook's notice, beside a conflict too;
 - as `skipped_files` in `--json`.
 
-`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review; it lists every file left out, whatever the reason. When every changed file is left out, `status` is `not_checked`.
+`status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review; it lists every file left out, whatever the reason. When every changed file is left out, `status` is `not_checked`, `reason` is `files_skipped`, and the check exits 6. A check that left out some files and judged the rest exits as its verdicts say, `--strict` included, so read `skipped_files` for those.
