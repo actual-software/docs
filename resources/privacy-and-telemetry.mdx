@@ -43,7 +43,7 @@ For one process:
 export ACTUAL_NO_TELEMETRY=1
 ```
 
-`telemetry.enabled: false` in `~/.actualai/actual/config.yaml` stops every telemetry event, the plugin's hook runs included. `ACTUAL_NO_TELEMETRY`, with any non-empty value, does the same for one process and the commands it starts, which suits CI. Change the setting while no `actual adr-bot` run is in progress, because a running one can save the old value back when it ends.
+`telemetry.enabled: false` in `~/.actualai/actual/config.yaml` stops every telemetry event, the plugin's hook runs included. `ACTUAL_NO_TELEMETRY`, with any non-empty value, does the same for one process and the commands it starts, which suits CI.
 
 Events queued before you turned telemetry off stay on your machine, unsent, until you turn it back on. An upload already running finishes. With telemetry off, the change check at the end of a Claude Code turn no longer asks your agent which decisions it used (debug mode still asks).
 
@@ -101,6 +101,7 @@ On Linux, when the CLI starts `claude` inside a Claude Code session and `CLAUDE_
 | Path | Contents |
 |---|---|
 | `~/.actualai/actual/config.yaml` | Your configuration, `telemetry.enabled` included |
+| `~/.actualai/actual/analysis-cache.yaml`, `tailoring-cache.yaml` | `actual adr-bot`'s last repository analysis and tailored rules, reused on its next run. Readable only by you (`0600`); `actual cache clear` deletes them. Never uploaded. |
 | `~/.actualai/actual/plan-check-sessions/` | Each session's check state: rounds, blocked and overridden rules, reported decision use, local conflict locations, file-content digests, check counts and the latest outcome. Pruned after 7 days. |
 | `~/.actualai/actual/plan-check-sessions/` (judged plans) | With telemetry on or in debug mode, the full plan text until the turn's decision-use answer is recorded or the next prompt starts. A session that ends first keeps it until the 7-day prune. |
 | `~/.actualai/actual/plan-check-sessions/*.diff` | The diff an `impl-check` hook round judged when it covered only some applicable rules, kept for a check of the rest. Readable only by you (`0600`); removed at the next prompt, after a round that judges every rule, or by the 7-day prune. Kept only with telemetry on or in debug mode, and never uploaded. |
