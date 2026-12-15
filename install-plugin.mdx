@@ -209,6 +209,17 @@ gh attestation verify "actual-plugin-v$VERSION.tar.gz" --repo actual-software/ac
 
 It passes only when actual-plugin's release workflow built that exact file from the commit tagged `v$VERSION`. Leave none of the flags out: without them, a file any workflow in the repository built would pass too. The **Source code** archives GitHub adds to every release aren't attested.
 
+From 3.7.11 on, a release also carries `SHA256SUMS.minisig`, a signature on `SHA256SUMS` from the plugin's release key. It shows that Actual published that list of checksums, even if the release page was changed later. With [minisign](https://jedisct1.github.io/minisign/), check the signature with the plugin's public key, then the archive against the list:
+
+```bash
+gh release download "v$VERSION" --repo actual-software/actual-plugin --pattern SHA256SUMS --pattern SHA256SUMS.minisig
+curl -fsSLO https://raw.githubusercontent.com/actual-software/actual-cli/main/release-keys/plugin/primary.pub
+minisign -Vm SHA256SUMS -p primary.pub
+sha256sum --check SHA256SUMS   # on macOS: shasum -a 256 --check SHA256SUMS
+```
+
+`minisign` prints `Signature and comment signature verified` and a trusted comment ending in `tag:v$VERSION`; check that it names the release you downloaded. The plugin's keys are in actual-cli's [`release-keys/plugin/`](https://github.com/actual-software/actual-cli/tree/main/release-keys/plugin). They aren't the keys that sign actual-cli's own releases, so a CLI signature doesn't pass this check.
+
 This checks a file you download, not the plugin Claude Code or Codex installed: they install the release's tagged commit from the repository, not this archive.
 
 ## Requirements
