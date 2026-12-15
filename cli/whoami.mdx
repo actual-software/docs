@@ -22,4 +22,4 @@ Signed out, `whoami` prints a status line on stdout and exits 2, with or without
 Not signed in to Actual AI. Signed out, `actual adr` works on the decision files under docs/adr/ and the checks run as usual; `actual login` signs in.
 ```
 
-Signing out is a supported mode, so this isn't shown as an error. Under `--check`, a sign-in the auth server turns down is still an error, with exit 2.
+Signing out is a supported mode, so this isn't shown as an error. Under `--check`, a sign-in the auth server turns down is still an error, with exit 2. Signed in, `whoami` exits 5 when it can't write its output, as [When writing the output fails](/cli/overview#when-writing-the-output-fails) describes; signed out, it still exits 2.

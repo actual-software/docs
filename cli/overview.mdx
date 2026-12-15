@@ -63,3 +63,7 @@ actual <COMMAND>
 Every command prints its own help with `--help`, and a shorter summary with `-h` where the two differ. `actual --version` prints the version; `actual version` also says how this copy was installed and how to upgrade it.
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## When writing the output fails
+
+`actual version`, `models`, `config`, `runners`, `whoami`, `stats` and `status` exit 5 when they can't write their output: the disk is full, or the program reading it stopped reading, as `head` does. A full disk shows "couldn't write the output: the disk is full"; a program that stopped reading gets no message. Signed out, `actual whoami` still exits 2.
