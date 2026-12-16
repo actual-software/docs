@@ -79,7 +79,9 @@ It also warns of two kinds of policy that Actual AI saves but no check can enfor
 - A policy that repeats another policy of the same decision, at the same level or another one. Case, spacing and a closing full stop don't count.
 - A policy that states no requirement, such as a scope or exception item read as a policy: `MUST: All Python modules under backend/activities/`. A statement counts as one when it is a scope or exception label (`In scope:`, `Out of scope:`, `Exceptions:`), ends in a colon, or, once code spans and paths are set aside, has no verb or modal among its words. Say what the code must do, or move the item to the context or the decision's scope.
 
-With `--json`, the warnings are in each file's `warnings`.
+A glob in a decision's scope that matches no file in the repository gets a warning too, such as `servcies/**` in a repository with `services/`: no check applies the decision to the files that glob was meant to cover. For an accepted decision, the warning gives the `actual adr update` command that fixes it; edit any other file's scope yourself. A superseded, deprecated or rejected decision gets no warning, and an exclusion (`!…`) never warns. Signed out, and signed in with no connected repository, `create` and `update` give the same warning when you pass such a glob, and write the decision all the same, since a scope can name files that come later. When no glob in the scope matches a file, `create` says so instead of saying the checks enforce the decision.
+
+With `--json`, the warnings are in each file's `warnings`. `create` and `update` add a `warnings` list too, but only when there is a warning.
 
 ## Change decision files in the repository
 
