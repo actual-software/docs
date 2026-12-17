@@ -362,6 +362,30 @@ The commands that read decision files leave out `docs/adr/drafts/`, the folder f
 
 When a draft is ready, move it into `docs/adr/`, then normalize it there.
 
+## ADRs in other folders
+
+The CLI reads decision docs only under `docs/adr/`. In CLI releases newer than 0.23.0, `actual adr discover` also looks for ADRs kept anywhere else, so a repository whose decisions sit one folder over doesn't list as having none. It looks in other ADR tools' usual folders, `doc/adr/`, `doc/decisions/`, `adr/`, `adrs/`, `decisions/`, `decision-records/` and `architecture/decisions/`, and in the rest of `docs/`, such as `docs/decision-records/` or `docs/decisions/`. It skips hidden folders and `node_modules`.
+
+A Markdown file there counts as an ADR when any of these holds:
+
+- Its name is numbered the way ADR tools number them, such as `0001-use-postgres.md` or `adr-012-cache.md`. A name that starts with a date, such as `2024-01-15-launch.md`, doesn't count.
+- It has a Status, a Context and a Decision heading, including MADR's "Context and Problem Statement" and "Decision Outcome". A heading in a code block doesn't count.
+- It opens with MADR's front matter: a `status` key, and a `date`, `deciders` or `decision-makers` key.
+
+Indexes, templates and files marked `<!-- actual:ignore -->` are left out, as they are under `docs/adr/`.
+
+Each one is listed after the ADRs under `docs/adr/`, with the state `elsewhere` and a hint to move it into `docs/adr/` and then normalize it:
+
+```text
+ADRs outside docs/adr/, which no check reads until they are moved there
+  elsewhere  docs/decision-records/0007-use-postgres.md  Use Postgres
+      Outside docs/adr/, so no check reads it. Move it there, for example with `git mv docs/decision-records/0007-use-postgres.md docs/adr/0007-use-postgres.md`, then run `actual adr normalize`.
+```
+
+When `docs/adr/` already has a file with that name, the hint asks for another name. With `--json`, each one is an entry with `"state": "elsewhere"`, `"action": "move"` and its `path`, and `counts` has an `elsewhere` count.
+
+`discover` moves and writes nothing. `actual adr normalize` and every other command still read only `docs/adr/`, so a file outside it governs nothing until you move it there.
+
 ## Publishing a grouped draft
 
 From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
