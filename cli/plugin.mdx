@@ -30,5 +30,33 @@ Updates it in each coding agent that has it installed, or only in the one `--age
 | Option | Default | What it does |
 | --- | --- | --- |
 | `--agent <AGENT>` |  | Update the plugin only in this coding agent. One of `claude`, `codex`. |
+| `--wait <SECONDS>` | `300` | While a background actual update holds the lock, wait at most this many seconds for it, then give up |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+### When a background update is running
+
+`actual plugin update` and `actual update --auto` change the same files, so they take turns: while the background update a session start began holds the lock, `actual plugin update` waits for it. It says what that update is doing, then every 10 seconds how long it has waited:
+
+```text
+Waiting for a background actual update to finish: it is running /opt/homebrew/bin/brew update to upgrade actual to 0.24.0.
+Still waiting after 10s: the background update is running /opt/homebrew/bin/brew update to upgrade actual to 0.24.0.
+```
+
+After `--wait` seconds (300 by default) it gives up and exits 1, naming what the background update is still doing:
+
+```text
+Gave up after waiting 5m 00s for a background actual update, which is still running claude plugin update actual@actual-ai to update the Actual plugin in Claude Code.
+```
+
+Run it again once that update finishes, or wait longer with `--wait <SECONDS>`. To stop background updates from starting, set `ACTUAL_NO_UPDATE_CHECK=1` where your coding agent starts (see [Update preferences](/install-cli#update-preferences)).
+
+### Time limits
+
+Each of an agent's plugin commands, such as `claude plugin update`, may run for 5 minutes, and listing an agent's plugins or marketplaces for 1 minute. A command that passes its limit is stopped, and `actual plugin update` exits 1 with its name:
+
+```text
+claude plugin marketplace update actual-ai took longer than 5 minutes and was stopped, so the Actual plugin in Claude Code wasn't updated.
+```
+
+A plugin list that passes its limit counts as unknown, so the update is tried anyway, as when the list can't be read. `actual update --auto` uses the same limits and reports a command it stopped on stderr.
