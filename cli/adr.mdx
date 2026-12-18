@@ -367,3 +367,17 @@ When a draft is ready, move it into `docs/adr/`, then normalize it there.
 From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
 
 Use an id from `actual adr list`. Any policy row id in the group works too. This is the signed-in pathway. A grouped decision still can't be restored with `actual adr restore`.
+
+## When normalize can't write a file
+
+When `actual adr normalize` can't read or write a file, for example a read-only doc or a read-only `.actual/rules` folder, it goes on to the next file and reports every file. A file that failed is marked `failed` and names the path that couldn't be read or written, the doc or its rule file, with the error:
+
+```text
+  x docs/adr/0002-use-kafka.md  failed (accepted)
+      error: couldn't write docs/adr/0002-use-kafka.md: Permission denied (os error 13)
+      Nothing was changed for it. Fix the problem, then run `actual adr normalize` again.
+```
+
+With `--json`, the file's entry has `"outcome": "failed"` and the same message in `write_problem`. A doc that was written without its rule file keeps its `decision_file` and has no `rule_file`, and no check reads it yet. Running `actual adr normalize` again once the problem is fixed writes its rule file. Under `--push` it isn't saved to Actual AI until then.
+
+The files that were written stay written. After the report, the run exits 5, also when `--push` left a file unsaved. The report still names each unsaved push.
