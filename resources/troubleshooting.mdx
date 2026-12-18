@@ -48,12 +48,14 @@ In a repository without rule files under `.actual/rules/`, the plugin runs no ch
 
 ## A check couldn't run
 
-The plugin shows a notice such as "Actual couldn't check this turn's changes against your ADRs: no AI runner is set up for checks. Nothing was blocked." followed by the step that gets the next check to run, or that the configured runner isn't available, the check took too long, or it didn't finish. The turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
+The plugin shows a notice such as "Actual couldn't check this turn's changes against your ADRs: no AI runner is set up for checks. Nothing was blocked." followed by the step that gets the next check to run, or that the configured runner isn't available, the check took too long, your runner has hit its usage limit, or it didn't finish. The turn goes on. Run by hand, the check's panel ends with "Could not check: no runner available (…)."
 
 The checks judge your rules with a model, through a runner. This notice means no runner could be used, or the judge's call failed or timed out. In your agent, the check fails open: the plan or change goes through unchecked. Run by hand or in CI, it exits 6, and `--json` reports `status` as `not_checked` with `reason` `no_runner` or `check_failed`.
 
 - `actual runners` lists the five runners and what each one needs. With nothing configured, the checks try `claude-cli`, then `anthropic-api`; inside Codex they try `codex-cli` and `openai-api` first.
 - When the message says "`runner: <name>` in the config pins stage 2 to that backend, so no other was tried", fix that runner or remove the `runner` key from the [config file](/cli/configuration-keys).
+- "Your runner has hit its usage limit for now" means the runner's provider turned the call down for too many requests, as `codex-cli` can after many checks in a row on a ChatGPT sign-in, or as Claude Code does at its plan's cap ("You've hit your limit"). The check isn't sent again at once, since that would run into the same limit. Checks work again once the limit resets; when the runner says when, the notice gives that time. To check sooner, choose another runner with `actual config set runner <name>`.
+- When a `codex-cli` check fails, its reason in `--json` and after "Could not check:" names Codex's own error after the exit code, such as "Codex CLI exited with code 1: unexpected status 401 Unauthorized". Fix what that error names; a sign-in error needs `codex login` or `OPENAI_API_KEY`.
 - A call that times out ends with "Runner timed out after …s". For `actual adr-bot`, raise `invocation_timeout_secs`; the checks keep their own, shorter limits.
 - In CI, a check that couldn't run exits 6 and fails the job until the runner works. To let the job pass without a check, allow exit 6 in your script.
 
