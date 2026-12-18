@@ -1,0 +1,38 @@
+{
+ "made_at": "2026-12-18T22:46:52.039Z",
+ "shots": [
+  {
+   "name": "plugin-settings",
+   "target": "http://127.0.0.1:3312/plugin/settings#variables-the-cli-reads",
+   "size": "desktop",
+   "scheme": "light",
+   "file": "plugin-settings--desktop--light.png",
+   "viewport": [
+    1440,
+    900
+   ],
+   "page_height": 7877,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  },
+  {
+   "name": "plugin-settings",
+   "target": "http://127.0.0.1:3312/plugin/settings#variables-the-cli-reads",
+   "size": "phone",
+   "scheme": "light",
+   "file": "plugin-settings--phone--light.png",
+   "viewport": [
+    390,
+    844
+   ],
+   "page_height": 10787,
+   "sideways_px": 0,
+   "ok": true,
+   "console_errors": [],
+   "page_errors": []
+  }
+ ],
+ "tool": "shoot-settings.js (Playwright through the ui_shots kit)"
+}
