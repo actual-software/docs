@@ -16,3 +16,18 @@ actual models [OPTIONS]
 | `--no-fetch` |  | Skip live API fetch; show only the hardcoded model list |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+For OpenAI and Claude, `actual models` also asks the provider for its current list, with `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, or with `openai_api_key` or `anthropic_api_key` in your config when the variable isn't set. A model found only that way is marked `+ (live)`. Cursor and Codex CLI show only the built-in list.
+
+The line under each family says where its list came from. In CLI versions newer than 0.23.0:
+
+| Line | What it means | What to do |
+| --- | --- | --- |
+| `(live, fetched just now)` or `(cached, 3h ago)` | The provider's list, fetched now or kept from a check in the last 24 hours. | Nothing. |
+| `(hardcoded — set OPENAI_API_KEY to fetch live list)` | No key is set, or it's empty. | Set the variable, or run `actual config set openai_api_key <key>`. |
+| `(hardcoded — OPENAI_API_KEY was rejected; check the key)` | The provider turned the key down. When the key came from your config, the line names `openai_api_key in your config` instead. | Replace the key. |
+| `(hardcoded — couldn't fetch the live list; try again later)` | The request failed, or the answer couldn't be read. A warning on stderr names the status or the failure. | Run it again later. |
+| `(hardcoded — the provider listed no usable models, checked 3h ago)` | The provider answered with no model the CLI can use. That answer is kept for up to 24 hours. | Nothing. The built-in list still works. |
+| `(hardcoded — pass no --no-fetch to fetch live list)` | You passed `--no-fetch`. | Run it without `--no-fetch` to get the live list. |
+
+The Claude family shows the same lines with `ANTHROPIC_API_KEY` and `anthropic_api_key`. The key itself is never printed.
