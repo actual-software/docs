@@ -86,7 +86,7 @@ Each section on these pages starts with a prompt you can copy into a coding agen
 
 Each step names the page to open, the control to use, the exact value and the result to expect, so a computer-use agent can follow it in a browser. Where the GitHub CLI can make or check a change, the step gives the `gh` command too. In URLs and commands, replace `ORG` with your GitHub organization and `REPO` with the repository's name.
 
-GitHub installs and uninstalls an app only from its web pages, and Actual AI connects GitHub only from its own, so those steps need a browser signed in as an organization owner. An agent that can't drive a browser stops there and tells you what to do.
+GitHub installs and uninstalls an app only from its web pages, and Actual AI connects GitHub only from its own, so those steps need a browser signed in as an organization owner. Before GitHub opens an installation's settings, it can ask that owner to **Confirm access** with a two-factor code, a passkey or a password. An agent that can't drive a browser, or meets that prompt, stops there and tells you what to do.
 
 <Note>
 **For agents reading this page:** every page here is Markdown at its URL plus `.md`, such as `https://docs.actual.ai/analyzer/install.md`, and `https://docs.actual.ai/llms.txt` lists every page on the site. Read a page whole before you act on it, follow its steps in order, and check each step's expected result before the next one.
