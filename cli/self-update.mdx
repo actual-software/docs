@@ -18,3 +18,13 @@ A hand-downloaded copy is replaced once the release's signature checks out again
 | `-y, --yes` |  | Upgrade without asking first, also where no terminal can ask, as in an agent's shell. Every other refusal still applies |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+### Time limits in automatic updates
+
+When `actual update --auto` upgrades actual, as a session start runs it, each package manager command may run for 10 minutes, such as `brew update`. One that passes the limit is stopped, the rest aren't run, and the upgrade is reported on stderr as failed, by name:
+
+```text
+/opt/homebrew/bin/brew update took longer than 10 minutes and was stopped, so actual wasn't upgraded.
+```
+
+The release is tried again an hour later, as after any failed upgrade. `actual self-update` that you run yourself has no limit: its tool's output is in front of you, and you can stop it.

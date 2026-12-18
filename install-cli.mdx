@@ -141,7 +141,7 @@ The supported-version check isn't turned off by your update preferences.
 
 The plugin's hooks pass their version in `ACTUAL_PLUGIN_VERSION`. From CLI 0.19.0, a hook from a plugin older than the CLI supports gets exit status 78 and asks you to run `actual plugin update`. Then restart Claude Code, or start a new Codex thread and choose **Trust all and continue**. You don't need a plugin version for direct commands.
 
-`actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, it can't update one and exits 2; a failed agent command keeps its own exit status.
+`actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, it can't update one and exits 2; a failed agent command keeps its own exit status. While a background `actual update --auto` is running, it waits for that update, saying what it's doing, for at most `--wait` seconds (300 by default), then exits 1; each agent command it runs is stopped after 5 minutes. See [actual plugin update](/cli/plugin#when-a-background-update-is-running).
 
 ### Automatic updates
 
@@ -153,7 +153,7 @@ From CLI 0.19.0, `actual update --auto` runs in the background when Claude Code 
 
 For a new Codex install, run `actual plugin update --agent codex` (once per install) to set up the plugin copy and its stable hook entries, then open a new thread and trust the hooks when Codex asks (or later in `/hooks`). Turning the plugin off or removing it removes these hooks at the next Codex session start; to remove them by hand, delete only the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
-The automatic command doesn't print to stdout, and it always exits 0. It skips `CI`, root, and processes the CLI started itself. `--budget <seconds>` returns after that time while the update carries on (the plugin gives it 20 seconds).
+The automatic command doesn't print to stdout, and it always exits 0. It skips `CI`, root, and processes the CLI started itself. `--budget <seconds>` returns after that time while the update carries on (the plugin gives it 20 seconds). Each command it runs has a time limit: 10 minutes for each package manager command, such as `brew update`, and 5 minutes for each of an agent's plugin commands. One that passes its limit is stopped and reported on stderr by name, and the rest of the update goes on as after any failed step.
 
 ### Update preferences
 
