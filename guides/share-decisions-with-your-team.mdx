@@ -132,12 +132,9 @@ Decisions, the rule files, the web app's Rules and Review pages, and the CLI and
 
 - PR reviews
 - Signals
-- Agent instructions
 - The Dashboard and Insights panels that read GitHub data
-- The sync pull request, which writes the decision and rule files into the repository
 
 For a repository added without GitHub, those places show "Connect GitHub to see your data". An admin sees a **Connect GitHub** button there, for a repository on `github.com` or one with no remote; everyone else sees "Ask an admin to connect GitHub". A repository on GitLab, Bitbucket or another host shows the message without the button.
 
 **Connect GitHub**, on the banner or on the repository's row in **Settings → Repositories**, first installs Actual AI's GitHub app when your organization doesn't have it. The admin then picks the GitHub repository, with the one matching the repository's remote listed first. The repository keeps its id, its decisions and their history. Adding the same `github.com` repository through **Add repository** connects the existing repository the same way, rather than adding a second one.
 
-Connecting turns off the automatic sync pull request for that repository, so none opens by itself.

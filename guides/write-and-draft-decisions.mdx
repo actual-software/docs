@@ -18,7 +18,7 @@ actual adr create "Use Postgres for storage" \
   --scope 'services/**'
 ```
 
-`actual adr new` is the same command, and the title can also come as `--title`. It writes two files, laid out the way Actual AI's repository sync writes them:
+`actual adr new` is the same command, and the title can also come as `--title`. It writes two files, under the names and layout Actual AI gives each decision:
 
 | File | What it holds |
 | --- | --- |
@@ -122,7 +122,7 @@ Signed out, each `actual adr` command that changes a decision file already does 
 - **Signed out**, each accepted decision file under `docs/adr/` gets a rule file, and a file you delete, or whose status stops being accepted, takes its rule file with it. A file that can't be read, such as one with a merge conflict in its header, keeps its rule file until it reads again.
 - **Signed in**, each active decision of the checkout's repository in Actual AI gets a rule file, written from Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) says how the CLI finds that repository. When your organization doesn't have it yet and the checkout has decisions, the refresh adds it first and sends the decision files Actual AI doesn't have in the background; when it doesn't add it, because `CI` is set, an admin removed the repository or the add failed, the refresh works from `docs/adr/` as it does signed out, sends nothing, and says why, naming the command that fixes it, such as `actual repo add` A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the checkout's repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
 
-A rule file is rewritten only when its decision changed after the file was written, so a file from Actual AI's sync pull request stays as it is until its decision next changes. For a repository connected through GitHub, that pull request writes the same folder, so commit or delete the refresh's copies before you pull a sync merge.
+A rule file is rewritten only when its decision changed after the file was written, so a file from an earlier Actual AI sync pull request stays as it is until its decision next changes.
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
@@ -158,7 +158,7 @@ actual adr create "Use Postgres for storage" --policy "MUST: Services store rela
   </Step>
 </Steps>
 
-`--status` picks accepted or draft, as [Accepted or draft](#accepted-or-draft) describes. An accepted decision reaches `.actual/rules/` with the next `actual adr refresh`, which the plugin's hooks run, and, for a repository connected through GitHub, through Actual AI's sync pull request. `--deciders` is refused signed in: a decision saved from flags has no Deciders line, and a file keeps its own.
+`--status` picks accepted or draft, as [Accepted or draft](#accepted-or-draft) describes. An accepted decision reaches `.actual/rules/` with the next `actual adr refresh`, which the plugin's hooks run. `--deciders` is refused signed in: a decision saved from flags has no Deciders line, and a file keeps its own.
 
 ## Send every decision file to Actual AI
 
@@ -193,7 +193,7 @@ Signed in, these commands act on your organization's decisions in Actual AI and 
 
 From CLI 0.19.0, `publish` also handles a draft Actual AI grouped from several policies, using the decision id or any policy row id in the group. It sends the group's accept request and reads the decision back, exiting 3 unless it is active.
 
-A change reaches the repository's rule files with the next `actual adr refresh`, and, for a repository connected through GitHub, through Actual AI's sync pull request.
+A change reaches the repository's rule files with the next `actual adr refresh`.
 
 To change a decision's policies, read their ids with `show`, then give `update` the whole list you want:
 
