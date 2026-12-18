@@ -364,25 +364,29 @@ When a draft is ready, move it into `docs/adr/`, then normalize it there.
 
 ## ADRs in other folders
 
-The CLI reads decision docs only under `docs/adr/`. In CLI releases newer than 0.23.0, `actual adr discover` also looks for ADRs kept anywhere else, so a repository whose decisions sit one folder over doesn't list as having none. It looks in other ADR tools' usual folders, `doc/adr/`, `doc/decisions/`, `adr/`, `adrs/`, `decisions/`, `decision-records/` and `architecture/decisions/`, and in the rest of `docs/`, such as `docs/decision-records/` or `docs/decisions/`. It skips hidden folders and `node_modules`.
+The CLI reads decision docs only under `docs/adr/`. In CLI releases newer than 0.23.0, `actual adr discover` also lists ADRs kept in other folders, so a repository whose decisions sit one folder over doesn't list as having none. It looks in the rest of `docs/`, such as `docs/decision-records/` or `docs/architecture/`, and in the folders other ADR tools use: `doc/adr/`, `doc/decisions/`, `adr/`, `adrs/`, `decisions/`, `decision-records/` and `architecture/decisions/`. It skips `docs/adr-archive/`, hidden folders and `node_modules`.
 
-A Markdown file there counts as an ADR when any of these holds:
+A `.md` file there counts as an ADR when any of these holds:
 
-- Its name is numbered the way ADR tools number them, such as `0001-use-postgres.md` or `adr-012-cache.md`. A name that starts with a date, such as `2024-01-15-launch.md`, doesn't count.
-- It has a Status, a Context and a Decision heading, including MADR's "Context and Problem Statement" and "Decision Outcome". A heading in a code block doesn't count.
+- It has a Status, a Context and a Decision heading, including MADR's "Context and Problem Statement" and "Decision Outcome". A `Status:` line under the title, as MADR 2 writes it (`* Status: accepted`), counts as the Status heading. A heading or line in a code block doesn't count.
 - It opens with MADR's front matter: a `status` key, and a `date`, `deciders` or `decision-makers` key.
+- It sits in another ADR tool's folder (`doc/adr/`, `doc/decisions/`, `docs/adrs/`, `docs/decisions/`, `docs/decision-records/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/`, `adrs/`, `decisions/` or `decision-records/`) and its name is numbered the way ADR tools number them, such as `0001-use-postgres.md` or `adr-012-cache.md`. A name that starts with a date, such as `2024-01-15-launch.md`, doesn't count. Elsewhere in `docs/`, a numbered name alone doesn't count, so numbered guides and release notes aren't listed.
 
 Indexes, templates and files marked `<!-- actual:ignore -->` are left out, as they are under `docs/adr/`.
 
-Each one is listed after the ADRs under `docs/adr/`, with the state `elsewhere` and a hint to move it into `docs/adr/` and then normalize it:
+Each one is listed after the ADRs under `docs/adr/`, with the state `elsewhere` and a hint to move it into `docs/adr/` and then normalize it there:
 
 ```text
+No ADRs under docs/adr/.
+
 ADRs outside docs/adr/, which no check reads until they are moved there
-  elsewhere  docs/decision-records/0007-use-postgres.md  Use Postgres
-      Outside docs/adr/, so no check reads it. Move it there, for example with `git mv docs/decision-records/0007-use-postgres.md docs/adr/0007-use-postgres.md`, then run `actual adr normalize`.
+  elsewhere  docs/decision-records/0001-use-postgres.md  Use Postgres
+      Outside docs/adr/, so no check reads it. Move it there, for example with `mkdir -p docs/adr && git mv docs/decision-records/0001-use-postgres.md docs/adr/0001-use-postgres.md`, then run `actual adr normalize docs/adr/0001-use-postgres.md`.
+
+Move it into docs/adr/, then run `actual adr normalize --all`.
 ```
 
-When `docs/adr/` already has a file with that name, the hint asks for another name. With `--json`, each one is an entry with `"state": "elsewhere"`, `"action": "move"` and its `path`, and `counts` has an `elsewhere` count.
+When `docs/adr/` already has a file with that name, or another file outside `docs/adr/` has the same name, the hint asks you to move it under another name. With `--json`, each one is an entry with `"state": "elsewhere"`, `"action": "move"` and its `path`, and `counts` has an `elsewhere` count.
 
 `discover` moves and writes nothing. `actual adr normalize` and every other command still read only `docs/adr/`, so a file outside it governs nothing until you move it there.
 
