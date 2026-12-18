@@ -88,7 +88,7 @@ actual adr show <id>                        # one decision, with its policies, t
 
 `adr list` uses the checkout's repository in Actual AI, found as [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) describes, or the one `--repo` names by its name, `owner/name` or id, and lists the whole organization when neither names one. `--state` takes `active`, `draft`, `suggested`, `updated` or `archived`, the same lists as the web app's decisions page. `--limit` (1 to 200, default 50) and `--offset` page through a long list, and `--json` prints the result as JSON.
 
-The same decisions are in the web app at [app.actual.ai](https://app.actual.ai). An accepted decision reaches the repository's rule files with the next `actual adr refresh`, which the plugin's hooks run, and, for a repository connected through GitHub, through the pull request Actual AI's sync opens.
+The same decisions are in the web app at [app.actual.ai](https://app.actual.ai). An accepted decision reaches the repository's rule files with the next `actual adr refresh`, which the plugin's hooks run.
 
 ## Duplicates of a new decision
 
