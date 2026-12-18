@@ -22,7 +22,7 @@ actual plugin update
 
 When a thread starts, and once a day after a command you run at a terminal, the CLI checks for a new version of itself and the plugin. A thread waits for it at most 20 seconds, and the new version runs from the next thread. A plugin update asks you to trust the hooks again only when it changes the hooks themselves; the changelog says when. To update by hand, run `actual plugin update`. Set `ACTUAL_NO_UPDATE_CHECK=1`, or `update_check.enabled: false` in the CLI's configuration, to turn the update off ([Update preferences](/install-cli#update-preferences)).
 
-To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or turning off the plugin takes its hooks out of `~/.codex/hooks.json` when your next thread starts. To remove them straight away, delete the entries whose command contains `.actualai/actual/codex-plugin/current`.
+To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or turning off the plugin takes its hooks out of `~/.codex/hooks.json` when your next thread starts. If a plugin update doesn't match the release Actual signed, Actual turns the plugin off in Codex itself and says so after your next `actual` command; run `codex plugin add actual@actual-ai`, then `actual plugin update`, to turn it back on ([How updates are checked](/install-plugin#how-updates-are-checked)). To remove them straight away, delete the entries whose command contains `.actualai/actual/codex-plugin/current`.
 
 The plugin isn't in Codex's public plugin directory, because OpenAI doesn't list plugins that carry hooks there. [Install the plugin](/install-plugin) covers the skill-only installs.
 
