@@ -38,7 +38,7 @@ For example:
 /actual:override R-API-001 not-here the client under src/gen is generated code
 ```
 
-A reason typed without a code is recorded as `other`. On a signed-in run, its text can be sent to Actual: anything that looks like a secret is replaced by `[redacted]`, it's cut to 280 characters, and only your organization's admins see it. A signed-out run sends the code alone. See [Privacy and telemetry](/resources/privacy-and-telemetry).
+A reason typed without a code is recorded as `other`. On a signed-in run, its text can be sent to Actual after the CLI replaces anything that looks like a secret with `[redacted]` and cuts the text to 280 characters. Typed reasons are shown to your organization's owners and admins, and Actual staff when supporting your organization. A signed-out run sends the code alone. See [Privacy and telemetry](/resources/privacy-and-telemetry).
 
 ## The reply
 
