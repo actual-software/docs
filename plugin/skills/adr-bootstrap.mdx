@@ -49,9 +49,7 @@ Step 1 runs before anything else, in every scope. Your agent runs `actual adr di
 - Backstage: the folder a `backstage.io/adr-location` annotation in a `catalog-info.yaml` names.
 - `docs/adrs/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/` and `decisions/`.
 
-It looks in no other folder, so ADRs kept in one such as `docs/decision-records/` aren't found. Move them into `docs/adr/` with `git mv` before you run the skill, and step 1 offers to convert them there.
-
-An ADR in one of these folders is a Markdown file named like `0001-use-postgres.md`, or one with Status, Context, Decision and Consequences headings or MADR's front matter. Indexes and templates, such as `README.md`, `index.md` and `template.md`, aren't ADRs. When there's nothing to convert, the agent goes on to step 3.
+An ADR there is a Markdown file named like `0001-use-postgres.md`, or one with Status, Context, Decision and Consequences headings or MADR's front matter. Indexes and templates, such as `README.md`, `index.md` and `template.md`, aren't ADRs. When there's nothing to convert, the agent goes on to step 3.
 
 Otherwise it previews the files under `docs/adr/` with `actual adr normalize --all --dry-run --no-model`, which writes nothing and runs no model, and asks you one question: **Convert them**, the recommended answer, or **Leave them as they are**. The question says what a yes does: how many files convert as they stand, how many are decisions written as prose whose policies the CLI's own model writes with nobody reading them first, which folders' ADRs move into `docs/adr/` first, and how many have questions left for step 2.
 

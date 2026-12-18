@@ -93,6 +93,8 @@ The four `ACTUAL_RULES_BRIEF_` limits reach the CLI only when you set them, so t
 
 `ACTUAL_HOOK_HOST` and `ACTUAL_CLI_SUBPROCESS` also appear in the hooks. The Codex hook commands set the first, and the CLI sets the second on its own judge subprocess; neither is a switch for you.
 
+`ACTUAL_RULES_DIR` can also point the checks at a separate set of rules kept in a folder of its own, outside the repository's `.actual/rules/`. Give it as an absolute path, since the hooks read a relative one from whichever folder a hook runs in. To check one change against such a set from a terminal, pass the same folder to `actual impl-check --rules-dir <folder>`.
+
 ## Variables the CLI reads
 
 Some variables that change what you see in a session belong to the Actual CLI, which the hooks call:
