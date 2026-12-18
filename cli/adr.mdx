@@ -362,6 +362,10 @@ The commands that read decision files leave out `docs/adr/drafts/`, the folder f
 
 When a draft is ready, move it into `docs/adr/`, then normalize it there.
 
+## Rule files that name no decision
+
+With CLI newer than 0.23.0, `actual adr discover` lists each rule file under `.actual/rules/` whose header names no decision as `orphan-rule`, under its own heading, when the checks load it as a rule file. `actual adr refresh` never updates or removes such a file, yet `plan-check` and `impl-check` enforce its rules like any other. A README or notes file beside the rules isn't listed. A set of them is often left from before the repository's decisions came from `docs/adr/` or Actual AI, and keeps governing until you remove it. Keep a rule file you wrote on purpose, and delete one you don't mean to keep; a tracked one comes back with `git restore`.
+
 ## Publishing a grouped draft
 
 From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
