@@ -215,6 +215,22 @@ From version 3.0.0 the plugin doesn't carry its Codex hooks. `actual plugin upda
 
 Then start a new Codex thread and choose **Trust all and continue**, or trust the hooks in `/hooks` (**Settings → Hooks** in the app). Until you trust them, the hooks don't run.
 
+## Verify a release
+
+Each [release](https://github.com/actual-software/actual-plugin/releases) from 3.7.11 on carries `actual-plugin-vX.Y.Z.tar.gz`, every file in the repository at that version, and a `SHA256SUMS` that lists it. Both come with a GitHub attestation, so you can check that a file is the one the release published. Earlier releases carry neither. With the [GitHub CLI](https://cli.github.com/), download a release's archive and check it against the release's tag:
+
+```bash
+VERSION=3.7.11   # the release you want to check
+gh release download "v$VERSION" --repo actual-software/actual-plugin --pattern "actual-plugin-v$VERSION.tar.gz"
+gh attestation verify "actual-plugin-v$VERSION.tar.gz" --repo actual-software/actual-plugin \
+  --signer-workflow actual-software/actual-plugin/.github/workflows/release.yml \
+  --source-ref "refs/tags/v$VERSION" --deny-self-hosted-runners
+```
+
+It passes only when actual-plugin's release workflow built that exact file from the commit tagged `v$VERSION`. Leave none of the flags out: without them, a file any workflow in the repository built would pass too. The **Source code** archives GitHub adds to every release aren't attested.
+
+This checks a file you download, not the plugin Claude Code or Codex installed: they install the release's tagged commit from the repository, not this archive.
+
 ## Requirements
 
 - **Claude Code or Codex** for the checks, rule briefs and overrides. The skill on its own also runs in ChatGPT, Cursor and OpenCode.
