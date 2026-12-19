@@ -354,7 +354,7 @@ Leave `--scope` out to govern everything. If you add positive paths, the decisio
 
 ## Work in progress under docs/adr/drafts/
 
-The commands that read decision files leave out `docs/adr/drafts/`, the folder for decisions still being written. `actual adr refresh` writes no rule file from a file there. Signed out, `list`, `show`, `update`, `publish` and `delete` skip it, and `create --all`, `discover` and `normalize` skip it too.
+The commands that read decision files leave out `docs/adr/drafts/`, the folder for decisions still being written. `actual adr refresh` writes no rule file from a file there. Signed out, `list`, `show`, `update`, `publish` and `delete` skip it, and `create --all`, `discover` and `normalize` skip it too. `list`, `create`, `discover` and `normalize` say so in their `--help`.
 
 - `actual adr discover` doesn't list a file there, so a draft without an ADR header isn't reported as `unmanaged`. A rule file whose decision has its only doc there is listed as `orphan-rule`.
 - `actual adr normalize --all` neither converts nor re-indexes a file there, and with `--dry-run` doesn't report one. Naming a file there, as in `actual adr normalize docs/adr/drafts/<file>.md`, is an argument error (exit 2) that says to move it into `docs/adr/` first.
