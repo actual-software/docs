@@ -62,6 +62,8 @@ See [Unattended agents and CI](/guides/unattended-agents-and-ci) for the rest of
 
 The hooks and the mod read these variables. Set them in the environment Claude Code or Codex starts from.
 
+To see which of these your shell has set and what each value does, ask your agent to diagnose the plugin. The `actual` skill's `scripts/diagnose.sh` lists them, puts any that turn a check off or approve plans for you first, and says when a value is ignored. It shows a value only when it's a short on/off or number, and it can't see `/plugin` rows.
+
 | Variable | Values | Default | What it does |
 |---|---|---|---|
 | `ACTUAL_HOOKS` | `on`, `off` | on, or the `allHooks` row | `off` turns off every hook: both checks, briefing, the session summary, the rule file refresh, the denial dialog and the version checks. `on` turns them on over the row. |
@@ -80,7 +82,7 @@ The hooks and the mod read these variables. Set them in the environment Claude C
 | `ACTUAL_OVERRIDE_DIALOG` | `on`, `off` | on, or the `overrideDialog` row | `off` stops the dialog a denial opens, so the agent revises on its own; a typed override still works. In Codex, a conflict then sends the agent back instead of ending the turn. Unattended mode turns the dialog off whatever this says. |
 | `ACTUAL_CODEX_PICKER` | `off` | on | Codex only: a conflict always ends the turn with typed choices, even where the agent could show a picker. |
 | `ACTUAL_RULES_BRIEF_NOTICE` | `off` | on | Codex only: drops the one line Codex shows you for each brief, and keeps the briefing. |
-| `ACTUAL_RULES_BRIEF_MAX_SESSION_CHARS` | a number | `48000` | The per-session briefing budget. In Codex the CLI enforces it. |
+| `ACTUAL_RULES_BRIEF_MAX_SESSION_CHARS` | a number | `48000` | The per-session briefing budget. In Codex the CLI enforces it. `0` turns briefing off. |
 | `ACTUAL_RULES_BRIEF_LIMIT` | a number | CLI default (2) | Decisions per brief, passed to `actual rules brief --limit`. |
 | `ACTUAL_RULES_BRIEF_RULES_PER_DECISION` | a number | CLI default (8) | Rules per decision, passed as `--rules-per-decision`. |
 | `ACTUAL_RULES_BRIEF_MAX_CHARS` | a number | CLI default (4000) | Characters per brief, passed as `--max-chars`. |
