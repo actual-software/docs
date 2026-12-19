@@ -55,6 +55,7 @@ The checks judge your rules with a model, through a runner. This notice means no
 - `actual runners` lists the five runners and what each one needs. With nothing configured, the checks try `claude-cli`, then `anthropic-api`; inside Codex they try `codex-cli` and `openai-api` first.
 - When the message says "`runner: <name>` in the config pins stage 2 to that backend, so no other was tried", fix that runner or remove the `runner` key from the [config file](/cli/configuration-keys).
 - A call that times out ends with "Runner timed out after …s". For `actual adr-bot`, raise `invocation_timeout_secs`; the checks keep their own, shorter limits.
+- When the notice says that `ACTUAL_JUDGE_EFFORT` isn't a level checks can use, set `ACTUAL_JUDGE_EFFORT` to `low`, `medium`, `high`, `xhigh` or `max`, or unset it, in the shell that starts your agent, then restart your agent. If checks stopped finishing after you raised it, lower it or unset it. See [Environment variables](/cli/environment-variables#checks).
 - In CI, a check that couldn't run exits 6 and fails the job until the runner works. To let the job pass without a check, allow exit 6 in your script.
 
 ## Runner sign-in problems
