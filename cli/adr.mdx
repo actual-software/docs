@@ -340,6 +340,95 @@ actual adr refresh [OPTIONS]
 | `--json` |  | Print the result as JSON |
 
 {/* Hand-written below this line. The release job keeps it. */}
+## Discovery states
+
+`actual adr discover` gives one of these states to each Markdown file in `docs/adr/` and up to two folders below it, `docs/adr/drafts/` included, and lists each rule file under `.actual/rules/` whose decision has no doc as an `orphan-rule`. Its JSON output spells each state as the table does.
+
+| State | Meaning |
+| --- | --- |
+| `synced` | Actual AI's sync wrote it |
+| `synced-edited` | A synced doc with uncommitted changes, or, when you're signed in, a title or policies that differ from the decision in Actual AI. The next sync overwrites the change |
+| `managed` | This CLI wrote it, and its rule file is up to date. A decision whose status doesn't govern, such as a draft, reads as `managed` too: no check reads it, so it needs no rule file, and `actual adr publish <id>` accepts it |
+| `stale` | This CLI wrote it, and the doc's title, status, scope or policies changed since, or the doc moved |
+| `missing-rule` | The doc has a decision header and a status that governs, but no rule file, so no check reads it |
+| `broken` | The doc had a decision header but no longer reads as a decision, or lost its header |
+| `unmanaged` | An ADR in another format, with no decision header, so nothing enforces it yet |
+| `possible-duplicate` | Like `unmanaged`, but it looks like a decision the repository already has |
+| `legacy` | Written by `actual adr-bot`, with a `.claude/rules/` file beside it |
+| `orphan-rule` | A rule file whose decision has no doc |
+| `ignored` | `README.md`, `index.md`, `toc.md`, `summary.md` or a template (`template.md`, `adr-template.md`, `_template.md`) in any letter case, a name that starts with `0000` followed by something other than a digit, such as `0000-template.md`, or a file holding the [ignore marker](#the-ignore-marker) |
+| `unreadable` | The file couldn't be read, such as one that isn't UTF-8 or is larger than 1 MiB |
+
+`actual adr normalize` treats a file by its state, the same way for a file you name as for one `--all` finds:
+
+- `stale` and `missing-rule`: writes the rule file from the doc.
+- `broken`: converts the doc again, keeping its id.
+- `unmanaged`: converts the doc.
+- `possible-duplicate`: asks first whether to write it at all, as described below.
+- `legacy`: with `--legacy`, converts the doc and keeps its id; otherwise leaves it.
+- `synced`, `synced-edited`, `managed`, `orphan-rule`, `ignored` and `unreadable`: leaves the file as it is. For `synced-edited`, save the change with `actual adr update`, or revert it.
+
+A converted doc gets a rule file when its status governs. A draft gets none until `actual adr publish` accepts it.
+
+A `possible-duplicate` file waits on one question, whether to write it anyway:
+
+- At a terminal, `normalize` asks it, unless you pass `--json`. Otherwise it writes nothing for the file and lists the question.
+- `--answers` takes the answer as `keep_duplicate`, `true` or `false`.
+- `--yes` leaves the file as it is.
+- `--allow-duplicate` writes it without asking.
+
+### The ignore marker
+
+To keep any other Markdown file under `docs/adr/` out of `discover` and `normalize`, such as notes kept beside the ADRs, put this comment anywhere in it, below its front matter if it has any:
+
+```markdown
+<!-- actual:ignore -->
+```
+
+`discover` then reports the file as `ignored`, and `normalize` leaves it even when you name it. The comment has to match exactly, spaces included, and inside the front matter it doesn't count.
+
+`actual adr refresh`, which the plugin's hooks run, doesn't read the marker. It lists every file under `docs/adr/` with no ADR header among the files that aren't normalized, apart from READMEs, indexes, templates and anything under `docs/adr/drafts/`, so a marked file still shows in that list.
+
+## JSON output
+
+### `actual adr refresh --json`
+
+The refresh prints one object and exits 0 whatever happens:
+
+| Key | What it holds |
+| --- | --- |
+| `mode` | `signed-out` (the files under `docs/adr/`) or `signed-in` (your decisions in Actual AI) |
+| `written`, `rewritten`, `removed` | The rule files the refresh wrote, rewrote and removed, as paths from the repository root |
+| `kept` | `true` when a signed-in refresh read none of your decisions in Actual AI and so left every rule file as it was, such as when the read failed or ran out of time, the sign-in was being renewed or no connected repository was found |
+| `unnormalized` | Each file under `docs/adr/` that isn't normalized: its `path`, the `adr_id` its header names when it has one, and its `reasons`. A file `actual adr-bot` wrote also carries `"legacy": true` |
+| `unnormalized_changed` | `true` when that list differs from the one the last refresh of this checkout found |
+| `create_all` | The files under `docs/adr/` that `create --all` would send, listed by a signed-in refresh that read every decision in Actual AI. Absent otherwise |
+| `create_all_changed` | `true` when that list differs from the last one a refresh read from Actual AI |
+| `recommendation` | Set when none of the decisions the refresh read governs, the first time it finds that and again only when that changes: `normalize` when files under `docs/adr/` aren't normalized, so they're converted rather than drafted again, otherwise `adr-bootstrap`, the plugin's skill that drafts a repository's first ADRs. Signed in with no connected repository, it's only ever `normalize`. Absent otherwise |
+| `message` | What a person should hear, such as the rule files that changed, a list that changed or that no decision governs, else `null` |
+| `problems` | What went wrong, such as a read of Actual AI that failed or a record the refresh couldn't save |
+
+[Keep the rule files in step](/guides/write-and-draft-decisions#keep-the-rule-files-in-step) describes what the refresh does on each pathway.
+
+### `actual adr create --all --json`
+
+The run prints one object when it ends, including a run that stopped early or left a file unsaved:
+
+| Key | What it holds |
+| --- | --- |
+| `repo_unique_id` | The connected repository the files went to, once one was chosen |
+| `files` | How many decision files the run found under `docs/adr/`, unreadable ones included and `docs/adr/drafts/` left out |
+| `saved` | Each file saved: its `file` path and what `actual adr create --file --json` prints for it, such as `adr_id`, `status` and `title`, with `already_saved` and `waits_for_merge` when they apply |
+| `merged` | Drafts saved earlier from accepted files that have since reached the default branch, each sent again with that branch's text and accepted. Entries take the same keys as `saved` |
+| `skipped` | Each file the run left alone, with its `file` and `reason` |
+| `not_saved` | Each file that failed the check, that Actual AI refused or that couldn't be read, with its `file` and `reason` |
+| `stopped` | The file the run stopped at, with its `file` and `reason`, when it stopped early |
+| `not_sent` | The files after that one, which the run never sent |
+| `other_files` | Markdown files under `docs/adr/` with no ADR header, which `create` can't send |
+| `record_problem` | Why the run's record under `adr-create-all/` in the CLI's config directory couldn't be saved. The summary shows it as a warning too |
+
+`already_saved` is `true` when the file's path was saved before, from any checkout, so the entry is the decision that first save made. `waits_for_merge` is `true` when a file marked accepted was saved as a draft because no person was at the terminal; a later run publishes it once the file is on the default branch. Both are left out when false. [Send every decision file to Actual AI](/guides/write-and-draft-decisions#send-every-decision-file-to-actual-ai) describes the run.
+
 ## Repository-wide scope with exclusions
 
 From CLI 0.19.0, a scope made only of exclusions governs the whole repository except those paths:
