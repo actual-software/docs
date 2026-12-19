@@ -80,7 +80,7 @@ With skills.sh:
 npx skills add actual-software/actual-plugin
 ```
 
-This installs the plugin's three skills, `actual`, `adr-draft` and `adr-bootstrap`, into the agents you pick.
+This installs the plugin's four skills, `actual`, `adr-draft`, `adr-bootstrap` and `adr-eval`, into the agents you pick. `adr-eval` runs its arms in Claude Code with the plugin's hooks, so it needs the plugin installed there too.
 
 In Codex:
 
@@ -96,6 +96,8 @@ The ADR skills install the same way, one prompt each, and run with `$adr-draft` 
 $skill-installer install the adr-draft skill from actual-software/actual-plugin
 $skill-installer install the adr-bootstrap skill from actual-software/actual-plugin
 ```
+
+`adr-eval` installs the same way, with `$skill-installer install the adr-eval skill from actual-software/actual-plugin`, and runs with `$adr-eval`.
 
 By hand, clone the repository, then link the skill into your agent's global skills directory:
 
