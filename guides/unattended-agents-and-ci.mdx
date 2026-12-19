@@ -92,7 +92,7 @@ jobs:
 
 To let the job pass when the check couldn't run, such as on a fork without the API key, change the `6)` line to a `::warning::`.
 
-From CLI 0.24.0, a pull request that only moves a submodule, such as a Dependabot submodule update, has nothing the check can read, so it reports `files_skipped` and exits 6, and this job fails. `--submodule=short` keeps a submodule in the form the check recognizes, whatever `diff.submodule` the runner's git config sets. To let those pull requests pass with a warning, add this line before `case "$code" in`:
+From CLI 0.25.0, a pull request that only moves a submodule, such as a Dependabot submodule update, has nothing the check can read, so it reports `files_skipped` and exits 6, and this job fails. `--submodule=short` keeps a submodule in the form the check recognizes, whatever `diff.submodule` the runner's git config sets. To let those pull requests pass with a warning, add this line before `case "$code" in`:
 
 ```yaml
           if [ "$code" = 6 ] && jq -e '.reason == "files_skipped" and all(.left_out[]; .reason == "nested_repository")' impl-check.json > /dev/null; then echo "::warning::This change only moves submodules, which the check can't read."; exit 0; fi
