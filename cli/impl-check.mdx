@@ -48,6 +48,8 @@ A coding agent that runs `impl-check` in its shell gives it no terminal to measu
 
 At the end of a turn, the check judges everything the turn changed since it started, including what the agent committed, amended into an earlier commit, squashed with `git reset --soft` and a new commit, or reverted. When the turn started on a commit that was already pushed and the agent runs `git pull --rebase` or `git rebase origin/main` to put its commits on top of upstream work, only the turn's own commits are judged, not the upstream ones.
 
+This holds in a monorepo too: when the agent moves into a subproject with rules of its own and commits there, that subproject's rules judge everything the turn changed since your prompt.
+
 When a turn makes commits and then pulls with a merge, resets to upstream, rebases commits from before the turn, or squashes or rewords its commits with `git rebase -i`, the check can't tell its commits from the rest. It judges only what is left uncommitted and tells you:
 
 > This turn's commits weren't checked, because the branch's history changed during the turn. To check everything that changed since it started, including any commits pulled in from elsewhere, run `git diff <commit> | actual impl-check`.
