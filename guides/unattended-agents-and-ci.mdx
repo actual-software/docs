@@ -91,6 +91,48 @@ To let the job pass when the check couldn't run, such as on a fork without the A
 
 `impl-check` checks a diff piped to it or named with `--diff-file`; with nothing piped, it checks the working tree against `HEAD`, untracked files included. To check a plan, run `actual plan-check --plan-file plan.md --json` and handle its exit code and `status` the same way; a plan never reports `empty_diff`, `files_skipped` or `diff_unreadable`. On Linux, the CLI's prebuilt binary needs glibc 2.39 or newer, which `ubuntu-24.04` has; see [Install the CLI](/install-cli).
 
+### Show the result to the reviewer
+
+`--report <file>` also writes the check's result as a Markdown report, beside the panel or `--json`. It leads with the result, then each conflicting rule with its decision, file and line, the reason and the quoted code, then the rules that need a decision, and it names rules that weren't judged and files left out of the check, with why each was left out. It says what `--json` says, also when the check couldn't run, and the exit code is still the check's. An error that stops the command, such as a rules folder it can't read, leaves no report, just as `--json` prints none. Text from the change can't add HTML, links or mentions to the report on GitHub.
+
+To show it on the job's summary page, write the report outside the checkout, so it never becomes part of a change a later check reads, and append it to `$GITHUB_STEP_SUMMARY` in a step that runs even when the check failed:
+
+```yaml
+      - name: Check the change against the rules
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" > change.diff
+          code=0
+          actual impl-check --runner anthropic-api --diff-file change.diff --json --report "$RUNNER_TEMP/impl-check.md" > impl-check.json || code=$?
+          # ...the same status and exit-code handling as above
+      - name: Show the architecture check
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/impl-check.md" ]; then
+            cat "$RUNNER_TEMP/impl-check.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+```
+
+Each run removes the report it's given before it starts, so a report from an earlier run is never shown as this check's result. If the report can't be written, `impl-check` warns on stderr and the step that shows it finds no file.
+
+The same file can go where reviewers read the pull request. With GitHub's [pull request artifacts](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request), in public preview, give the job `contents: read` and `pull-requests: write` and publish it under one name, which updates it on each push. Each reviewer turns on **Pull Request Artifacts** under **Feature preview** to see the **Artifacts** tab. On a pull request from a fork the token can't publish, so this step runs only for branches of the same repository:
+
+```yaml
+      - name: Publish the architecture check on the pull request
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/impl-check.md" ] || exit 0
+          gh extension install github/gh-pr-artifact
+          gh pr-artifact publish ${{ github.event.pull_request.number }} -R ${{ github.repository }} \
+            "$RUNNER_TEMP/impl-check.md#Architecture check" --commit ${{ github.event.pull_request.head.sha }}
+```
+
+`--commit` ties each version to the commit it checked. On GitLab, post the file as a merge request note instead.
+
+
 ## Signed-in commands without a browser
 
 The commands that act on Actual AI, `actual advisor` and the signed-in `actual adr` commands, need a sign-in. On a computer with a browser, `actual login` stores one. A machine with no browser, such as a CI runner or an unattended agent's sandbox, signs in from a personal access token in `ACTUAL_TOKEN` instead; [Personal access tokens](#personal-access-tokens) shows how to make one.
