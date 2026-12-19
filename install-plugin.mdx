@@ -154,6 +154,26 @@ claude plugin update actual@actual-ai
 
 Then restart Claude Code, or run `/reload-plugins` in a session that's already open. If `claude plugin update` reports that the plugin is already at the latest version, there's no newer version yet.
 
+## How updates are checked
+
+From Actual CLI 0.24.0, `actual plugin update` and the automatic update at session start check each plugin update, from plugin 3.7.11 on, against the release Actual signed. The CLI downloads the release's `SHA256SUMS`, its signature and its archive from `github.com` and `release-assets.githubusercontent.com`, then compares them with the copy Claude Code or Codex installed. No setting skips the check. A plugin older than 3.7.11 carries no signature, so the CLI says it wasn't checked and makes no request for it.
+
+In Codex, the Actual hooks run only from a copy that matches the release. In Claude Code, the plugin runs as Claude Code installed it, so a copy that doesn't match is reported for you to reinstall. The exit status below is `actual plugin update`'s.
+
+| What you see | What to do | Exit status |
+|---|---|---|
+| "It matches the release Actual published." | Nothing | 0 |
+| "The Actual plugin X in Claude Code doesn't match the release Actual published, and Claude Code still runs it. Reinstall it" | Run `claude plugin uninstall actual@actual-ai`, then `claude plugin install actual@actual-ai`, then restart Claude Code. Uninstalling clears the plugin's settings, so set them again with `/plugin configure actual@actual-ai` | 6 |
+| "...so Actual turned it off in Codex: its hooks, skills and commands don't run." | Run `codex plugin add actual@actual-ai`, then `actual plugin update`, then start a new Codex thread | 6 |
+| "...and Actual couldn't turn it off in Codex's config.toml" | Fix `~/.codex/config.toml` if it isn't valid TOML, then run `codex plugin add actual@actual-ai`, then `actual plugin update` | 6 |
+| "...doesn't match the release Actual published. Nothing to do; the next release replaces it." | Nothing. In Codex, the hooks from the last copy that matched keep running | 6 |
+| "Couldn't check the Actual plugin X..." because the hosts couldn't be reached, or the connection to them was intercepted | Run `actual plugin update` from a network that reaches both hosts. Codex keeps the hooks from the last copy that matched and tries again an hour later; Claude Code runs the update unchecked and checks again the next day | 6 in Codex, 0 in Claude Code |
+| "...this version of actual can't check the plugin X." | Update the Actual CLI, then run `actual plugin update` | 6 in Codex, 0 in Claude Code |
+
+When Actual turns the plugin off in Codex, it sets `enabled = false` under `[plugins."actual@actual-ai"]` in `~/.codex/config.toml` (or under `CODEX_HOME`) and changes nothing else in the file. A copy that differs from the release only in Windows line endings still works, so nothing is shown for it and the command exits 0.
+
+You hear about each of these after your next `actual` command at a terminal: once a day while it lasts, or once per version for a check that couldn't run. With a plugin release newer than 3.7.11, your coding agent also tells you as a session starts or resumes, and a Claude Code session also tells you when Actual turned the plugin off in Codex. A signed older release is accepted, so a release can be rolled back.
+
 ## Upgrade from version 1
 
 Version 2.0.0 renamed the plugin and its marketplace: plugin `actual-cli` became `actual`, marketplace `actual-cli-skills` became `actual-ai`, and the repository `actual-software/actual-skill` became `actual-software/actual-plugin`. Claude Code and Codex can't carry an install across a rename, so a plugin installed before 2.0.0 stays on version 1 until you move it. `claude plugin marketplace list` or `codex plugin marketplace list` names `actual-cli-skills` when it's there.

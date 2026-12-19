@@ -109,6 +109,8 @@ To undo an add, an admin removes the repository in **Settings → Repositories**
 
 The plugin's hooks run in Codex only once `actual plugin update` (CLI 0.19.0 or later) has added them to `~/.codex/hooks.json` and you've trusted them. Run `actual plugin update`, then start a new thread and choose **Trust all and continue**. If you skipped that, Codex says the hooks need review each time it starts until you trust them in `/hooks` (**Settings → Hooks** in the app). Hooks turned off in `/hooks` stay off until you turn them on there.
 
+If `actual plugin update` says Actual turned the plugin off in Codex, Codex's copy didn't match the release Actual signed. Run `codex plugin add actual@actual-ai`, then `actual plugin update`, then start a new thread ([How updates are checked](/install-plugin#how-updates-are-checked)).
+
 Governance in Codex also needs CLI 0.19.0 or later. Check with `actual --version`. See [Codex](/guides/codex).
 
 ## A rule keeps blocking
