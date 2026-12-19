@@ -66,11 +66,25 @@ Scope: applies to `packages/api/src/handlers/**`.
 | `metadata.actual.candidate_group_id` | Groups the files of one decision, when Actual AI split it across several |
 | `metadata.scope.root` | The directory the `paths` are written against; `.` is the whole repository |
 | `metadata.scope.paths` | The globs the decision governs, relative to `root`; a `!` prefix excludes |
+| `metadata.scope.languages` | The languages the decision is written for, such as `typescript` or `sql`. Plan checks skip it for a plan in none of them ([Languages](#languages)) |
 | `metadata.actual.source` | On a rule file the CLI wrote from a decision file: that file's path and a digest of its title, status, scope and policies. Actual AI's sync writes none, so the field tells the CLI's rule files from the sync's, and a changed digest shows the decision file changed since |
 
 When the header declares paths, a file outside the decision's root is never governed by it, and a file that matches an exclude never gets that decision. A rule's id, joined to its file's name, is what you name when you override it: `cross-cutting-api-handlers-validate-input-2f9d::R-APIH-001`.
 
 A rule file with no header is still read in the original format, and both kinds can share `.actual/rules/`. Nothing keeps such a file in step with a decision, so `actual adr discover` lists it as `orphan-rule`; see [Rule files that name no decision](/cli/adr#rule-files-that-name-no-decision). A header the CLI can't parse is a warning, not an error: `actual rules ls` reports it and the rest of the file is still read. Only regular `.md` files directly under `.actual/rules/` count: the CLI skips subdirectories, and `actual rules ls` lists a symlinked rule file as not loaded instead of following it.
+
+## Languages
+
+A decision whose header lists `languages` is checked only against plans that touch one of them. Plan review doesn't have the changed files yet, so it takes a plan's languages from two places and uses both:
+
+- The plan's last line, such as `Languages: [typescript, sql]`. While the plan check is on, the Actual plugin asks your agent to write it, naming the languages of the files the plan will create or edit. Check it before you approve the plan.
+- The files the plan names, by extension: naming `db/migrations/001.sql` or `schema.sql` makes it a SQL plan, whatever the line says.
+
+A plan with neither is checked against every decision, and so is a plan whose `Languages:` line can't be read, such as one with its list on the lines below it. The names are `typescript`, `javascript`, `python`, `rust`, `go`, `java`, `kotlin`, `swift`, `ruby`, `php`, `c`, `cpp`, `csharp`, `scala`, `elixir`, `sql`, `shell`, `terraform`, `yaml`, `html`, `css`, `dockerfile`, `markdown`, `json` and `toml`, and common aliases such as `ts`, `bash` or `postgresql` count as them. A decision that lists only names not on this list, such as `graphql`, is checked against every plan, as if it listed none.
+
+Languages go by file extension, so a plan whose only file is a single `.html` file with inline CSS and JavaScript is an HTML plan: the plan check leaves out a decision written only for `css` or `javascript`.
+
+This applies to `actual plan-check`, the plugin's plan check and `actual rules select`. The check at the end of each turn doesn't use a decision's languages: it goes by the files that changed and the paths the decision declares. `plan-check --json`, `--selection-only` and `rules select --json` show what a plan got, under `languages`: `languages` for all of them, `stated` from its line and `from_paths` from the files it names.
 
 ## Accepted or draft
 
