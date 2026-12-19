@@ -7,7 +7,7 @@ The quickest fix is often to ask your agent: "Diagnose why Actual is failing." T
 
 ## The CLI is missing or too old
 
-In a repository with `.actual/rules/`, your prompts are stopped with a message saying what to install or run, such as `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.` The session start shows the same message first. [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks) lists every case.
+In a repository with `.actual/rules/`, plans and edits are stopped with a message saying what to install or run, such as `Actual can't find the actual CLI on this session's PATH. Install it with "brew install actual-software/actual/actual" or "npm install -g @actualai/actual", or add the folder that holds it to the PATH your agent starts with.` The end of a turn is held once so your agent tells you, and the session start shows the same message first. Your prompts still reach the agent, so you can ask it to run the install or upgrade for you; your next prompt after that is checked as usual. When the CLI refuses this plugin's version, or its own, your prompts are stopped too, with the CLI's message saying what to run. [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks) lists every case.
 
 The plugin runs every check through the Actual CLI, which installs separately. The plugin needs CLI 0.20.0 or later.
 
