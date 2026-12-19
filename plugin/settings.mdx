@@ -60,7 +60,7 @@ See [Unattended agents and CI](/guides/unattended-agents-and-ci) for the rest of
 
 ## Environment switches
 
-The hooks and the mod read these variables. Set them in the environment Claude Code or Codex starts from.
+The hooks and the mod read these variables. Set them in the environment Claude Code or Codex starts from. Each on/off switch the plugin reads takes only the exact values listed below, in lower case. Any other value counts as unset, and the plugin warns you once per session which variable and value it ignored and what it used instead. `on` for a switch that only takes `off` is the same as leaving it unset, so it gets no warning.
 
 To see which of these your shell has set and what each value does, ask your agent to diagnose the plugin. The `actual` skill's `scripts/diagnose.sh` lists them, puts any that turn a check off or approve plans for you first, and says when a value is ignored. It shows a value only when it's a short on/off or number, and it can't see `/plugin` rows.
 
