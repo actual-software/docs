@@ -38,6 +38,7 @@ Done when Settings → Integrations lists ORG with a Disconnect button, and Sett
     | You see | Click |
     |---|---|
     | Your GitHub organization with a **Disconnected** tag | **Reconnect** on its row. It keeps the repositories Actual AI already reviews |
+    | Your GitHub organization with a **Disconnect** button, though you [uninstalled the app](/analyzer/uninstall#uninstall-from-the-organization) from it | **Connect another GitHub account**. After an uninstall, Actual AI can go on listing the organization as connected instead of showing the **Disconnected** tag |
     | "No account connected yet." | **Connect GitHub** |
     | Other GitHub accounts, but not this one | **Connect another GitHub account** |
 
@@ -89,7 +90,7 @@ Done when Settings → Integrations lists ORG with a Disconnect button, and Sett
   <Step title="Add the repositories in Actual AI">
     GitHub access alone doesn't make Actual AI review a repository. On **Settings → Integrations**, click **Add repositories**; in a new organization's setup, the **Add repositories** step shows the same list.
 
-    1. The dialog lists the repositories the app can reach that Actual AI doesn't review yet. Check each one to add.
+    1. The dialog lists the repositories the app can reach that Actual AI doesn't review yet. A repository can already be checked when the dialog opens, so uncheck any you don't want, then check each one to add.
     2. Click the button that counts them, such as **Add 1 repository** (in setup, **Add and continue**).
 
        ![The Add repositories dialog with actual-cli checked and Add 1 repository](/images/analyzer/actual-add-repositories.png)
@@ -97,6 +98,8 @@ Done when Settings → Integrations lists ORG with a Disconnect button, and Sett
     3. When each repository shows **Added**, click **Done**.
 
        ![actual-cli marked Added, with the Done button](/images/analyzer/actual-repository-added.png)
+
+    The dialog can also say "GitHub disconnected. Reconnect to add its repositories." right after a working install. It names no account, and it can come from another GitHub account in this Actual AI organization that shows a **Disconnected** tag on **Settings → Integrations**. While your organization shows a **Disconnect** button there, its install worked, and you can add its repositories.
 
     On [app.actual.ai/settings?section=repositories](https://app.actual.ai/settings?section=repositories) (**Settings → Repositories**), each one reads "Not checked yet" until Actual AI first reviews it. One that reads "Decisions only, until GitHub is connected" isn't linked to the installation: check that the installation can reach it, then add it again.
   </Step>
@@ -126,6 +129,8 @@ When the installation uses **Only select repositories**, give it the repository 
     Click **Configure** next to **Actual AI Analyzer**. Other apps can have similar names, such as ones ending in "Staging"; pick the one named exactly **Actual AI Analyzer**.
 
     ![Configure next to Actual AI Analyzer in the installed apps list](/images/analyzer/org-installed-apps-list.png)
+
+    GitHub can first ask you to **Confirm access** with a two-factor code, a passkey or your password, since installation settings need a recent sign-in. A coding agent has to ask you for it.
 
     The page heading reads **Actual AI Analyzer** and lists its permissions.
 
@@ -161,7 +166,7 @@ When the installation uses **Only select repositories**, give it the repository 
 ## Check the install
 
 <Prompt description="**Terminal** · Verify on GitHub" actions={["copy", "cursor"]}>
-Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
+Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s read:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
 </Prompt>
 
 On the repository's page on GitHub, click **Settings**.
@@ -189,7 +194,9 @@ gh api --paginate orgs/ORG/installations \
     | {id, repository_selection}'
 ```
 
-It prints one line with the installation's `id` and its `repository_selection`, `all` or `selected`. No line means the app isn't installed on `ORG`. If GitHub answers `403`, run `gh auth refresh -h github.com -s admin:org` and try again.
+It prints one line with the installation's `id` and its `repository_selection`, `all` or `selected`. No line means the app isn't installed on `ORG`. It needs the `read:org` scope, which `gh auth login` asks for; if GitHub answers `403`, run `gh auth refresh -h github.com -s read:org` and try again.
+
+The installation page is where to read which repositories it reaches. The API that lists them, `user/installations/ID/repositories`, answers `403` to a `gh auth login` token.
 
 The organization's audit log records each change. In your organization's **Settings**, under **Archive**, click **Logs**, then **Audit log**, and search `action:integration_installation`:
 
