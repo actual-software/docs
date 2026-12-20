@@ -53,9 +53,9 @@ The prefilter keeps up to `--candidates` rule files (30 by default; raised to `-
 
 ### Stage 2: the rank
 
-When the prefilter keeps more candidates than `--limit` and there's plan prose to read, a model sorts the candidates into `governs`, `related` and `unrelated`, and the check drops `unrelated`. The model only judges the fixed list: it can't add a rule file or reorder within a verdict, and a rank that keeps nothing counts as failed. Any failure, including no runner or a 90-second deadline passing, falls back to the prefilter's answer.
+When the prefilter keeps more candidates than `--limit` and there's plan prose to read, a model sorts the candidates into `governs`, `related` and `unrelated`, and the check drops `unrelated`. The model only judges the fixed list: it can't add a rule file or reorder within a verdict. A rank that keeps nothing counts as failed, except on a diff where some rules' paths cover a changed file: those rules are judged either way, so when the rank finds every other rule unrelated, the check judges those rules alone. A rule that declares no paths is then left out, as it already is when the rank keeps another rule, so give a rule paths when it should be judged whenever those files change. Any failure falls back to the prefilter's answer, including no runner, a 90-second deadline passing, or a rank that leaves a rule unscored or reads only part of a large diff.
 
-In the agent, the checks skip this stage and use the prefilter alone, keeping their one model call for the judge inside Claude Code's 120-second hook timeout. In a terminal, `--no-rank` skips the stage too, which makes selection offline and exactly reproducible.
+In the agent, the checks rank too, within 35 seconds so the judge keeps the rest of the hook's timeout, and use the prefilter's answer when the rank runs late. `--no-rank` skips the stage in either place, which makes selection offline and exactly reproducible.
 
 To see what a check would select without judging anything, run `actual rules select "<plan>"`, or `actual rules brief --file <path>` for one file.
 
