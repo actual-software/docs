@@ -63,10 +63,10 @@ Each override is recorded with its code, how it was issued (`session_prompt` for
 `actual check-override` records the same override from an ordinary terminal, outside Claude Code:
 
 ```bash
-actual check-override --session <id> --rule <doc-slug>::<rule-id> --reason-code <code> --reason "<why>"
+actual check-override --session <id> --reason-code <code> --reason "<why>"
 ```
 
-It refuses a non-interactive shell and any process carrying `CLAUDECODE` or `CLAUDE_CODE_ENTRYPOINT`, so run it from a separate terminal, not Claude Code's integrated one. The denial message names the session id and the rule key. See [actual check-override](/cli/check-override).
+It refuses a non-interactive shell and any process carrying `CLAUDECODE` or `CLAUDE_CODE_ENTRYPOINT`, so run it from a separate terminal, not Claude Code's integrated one. The denial message names the session id. Without `--rule`, the command lists the rules blocking that session and asks which to override; with `--rule <doc-slug>::<rule-id>` it overrides that one. See [actual check-override](/cli/check-override).
 
 In Codex there are no plugin commands. Type `actual override <rule-id|all> [code] [reason]` as your message instead; see [Codex](/guides/codex).
 
