@@ -35,7 +35,7 @@ The question names each decision by its title and each rule with its level and w
 
 After **Keep**, a second question asks why: the check misread your change, the decision doesn't apply here, the decision is wrong, or it's out of date. To keep it as it is, choose **Type something else** and type `accepted`; anything else you type there is kept as your reason. The question also says who can read what you type: signed out, it stays in a log on your machine; signed in, your organization's admins can see it too. When the plugin can't tell whether you're signed in, it says your admins can see it if you're signed in to Actual AI. The exception is then recorded, an `▌ EXCEPTION` row says what won't block again and why, and the plan goes on to its approval, or for a denied change, the turn ends.
 
-A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn the round limit let through adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
+A check that passes or that you fixed adds a `▌ PASSED` or `▌ FIXED` row with how many rules it checked, and a turn that ended over conflicts without sending the agent back, because of the round limit or because the agent didn't make the change, adds `▌ LET THROUGH`. The row above the prompt counts the session's checks, for example `checks: 1 exception · 2 passed`.
 
 Anything you type under **Other** in the first question goes to the agent as your answer, and it replaces anything you said earlier about these rules. If you dismiss either question, nothing is overridden and the agent relays the denial.
 
