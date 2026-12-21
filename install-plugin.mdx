@@ -70,6 +70,12 @@ To remove the plugin, run `codex plugin remove actual@actual-ai`. Removing or tu
 
 Codex's public plugin directory doesn't list plugins that carry hooks, so you won't find the plugin there.
 
+## Amp
+
+Copy [`amp/actual.ts`](https://github.com/actual-software/actual-plugin/blob/main/amp/actual.ts) from the plugin's repository into `~/.config/amp/plugins/` for every repository, or into `.amp/plugins/` in one. It needs Actual CLI 0.26.0 or later, and a thread's first prompt installs the CLI when it's missing.
+
+Amp then checks each turn's changes when the turn ends and sends your agent back over a conflict, and briefs the rules on the files your agent reads and edits. Amp has no plan check. While the CLI can't check a repository with rule files, Amp refuses edits there and tells you what to fix. To keep a conflict, run the `actual check-override` command Amp shows you in a separate terminal. Turn the checks off for Amp with `actual config set hooks.enabled false`, or start Amp with `ACTUAL_HOOKS=off` (see [Settings](/plugin/settings)).
+
 ## The skill on its own
 
 These installs add the plugin's skills without the checks, rule briefs or overrides, which need the plugin's hooks in Claude Code or Codex. The `actual` skill still runs and troubleshoots the Actual CLI for your agent, and when the CLI isn't on your `PATH` it installs it if you asked it to set up Actual, and otherwise offers to. The [`adr-draft`](/plugin/skills/adr-draft) and [`adr-bootstrap`](/plugin/skills/adr-bootstrap) skills still write ADRs with you.
@@ -220,7 +226,7 @@ Then start a new Codex thread and choose **Trust all and continue**, or trust th
 - **Claude Code or Codex** for the checks, rule briefs and overrides. The skill on its own also runs in ChatGPT, Cursor and OpenCode.
 - **Claude Code 2.1.76 or later** to add the marketplace and load the plugin. `claude --version` shows yours, and `claude update` updates it.
 - **Rule files under `.actual/rules/`** in the repository. From your terminal, `actual adr new` writes a decision and its rule file, and in a session the `adr-draft` and `adr-bootstrap` skills write them with your agent while you're signed out. [Decisions and rule files](/concepts/decisions-and-rule-files) covers the other way in, through Actual AI.
-- **Actual CLI 0.20.0 or later**, from plugin 3.6.0 (0.19.2 before). In a repository with rule files, a missing CLI or one older than the plugin needs stops your prompts with what to install or run; see [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks).
-- **Claude Code 2.1.287 or later** for the override dialog, overrides typed in the session and briefing on shell reads. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
+- **Actual CLI 0.26.0 or later**, from plugin 4.0.0 (0.20.0 from plugin 3.6.0). In a repository with rule files, Actual refuses edits and plans while the CLI is missing or older than the plugin needs, and tells you what to install or run; see [When the plugin blocks](/plugin/hooks#when-the-plugin-blocks).
+- **Claude Code 2.1.287 or later** for the override dialog and overrides typed in the session. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to turn them on.
 
 To upgrade, run the command for how you installed it: `brew update && brew upgrade actual-software/actual/actual`, `npm install -g @actualai/actual@latest`, `bun add -g @actualai/actual@latest` or `pnpm add -g '@actualai/actual@>=<your version>'`. `actual self-update` runs it for you after asking, for Homebrew and npm from 0.19.0 and for bun and pnpm from 0.19.2 (`--yes` skips the question). Check with `actual --version`. [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.

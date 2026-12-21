@@ -9,7 +9,7 @@ A rule brief is the short list of rules that govern one file. The plugin deliver
 
 - **A file the agent reads.** After the agent reads a governed file, the rules that govern it arrive before its next step, which is ahead of its first edit.
 - **A file the agent writes without reading it first**, usually a new one. The brief arrives with the result of the write, after it ran, as a reminder that can prompt a revision.
-- **A file already briefed.** Editing or reading it again adds nothing. Where the mod loads, a `/clear` or a compaction that empties the agent's context lets decisions be briefed again on the next read.
+- **A file already briefed.** Editing or reading it again adds nothing. A `/clear` or a compaction that empties the agent's context lets decisions be briefed again on the next read.
 
 Most reads go through the shell rather than the Read tool: measured across 212 sessions, four in five file reads used `cat`, `head`, `sed -n` or `grep`. The plugin briefs those reads too, as it does reads through the Read tool, edits and writes, and the Actual CLI keeps one budget and one record of what the agent has been told for all of them, so a file read twice is briefed once.
 

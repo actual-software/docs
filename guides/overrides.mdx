@@ -79,7 +79,7 @@ actual check-override --session <session-id> --reason-code accepted --reason "Mi
 | Flag | What it sets |
 | --- | --- |
 | `--session <SESSION_ID>` | The session to override, as the deny message names it |
-| `--rule <DOC_SLUG::RULE_ID>` | A rule to override. Repeatable. Without it, the command lists the rules blocking the session and asks which to override: type their numbers or `all`. Enter cancels and exits 4; a number that isn't listed records nothing and exits 1 |
+| `--rule <DOC_SLUG::RULE_ID>` | A rule to override. Repeatable. Without it (CLI 0.26.0 or later), the command lists the rules blocking the session and asks which to override: type their numbers or `all`. Enter cancels and exits 4; a number that isn't listed records nothing and exits 1 |
 | `--reason-code <CODE>` | One of the five codes |
 | `--reason <TEXT>` | Why. Without `--reason-code`, it's recorded as `other` |
 | `--repo <PATH>`, `--rules-dir <PATH>` | The governed context the denial came from. Run the command from that repository and the defaults match; a monorepo subproject that set `ACTUAL_RULES_DIR` needs the same directory here, written any way: relative to the current directory, absolute, or through a symlink |

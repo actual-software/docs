@@ -3,7 +3,7 @@ title: Use Actual from an MCP client
 description: Run the Actual CLI as a local MCP server, so an agent or app can check changes and read your decisions and rules the way you would at a terminal.
 ---
 
-`actual mcp` runs the Actual CLI as a local MCP server over stdio. An agent or app can then run what you run with the CLI: check a diff or a plan, read the decisions and rules, and see how enforcement went. It doesn't replace the plugin. In Claude Code, Codex and Amp, the plugin's hooks check each plan and turn on their own.
+`actual mcp` runs the Actual CLI as a local MCP server over stdio. An agent or app can then run what you run with the CLI: check a diff or a plan, read the decisions and rules, and see how enforcement went. It needs Actual CLI 0.26.0 or later. It doesn't replace the plugin: in Claude Code and Codex the plugin's hooks check each plan and turn on their own, and in Amp each turn.
 
 Add it to your client as a stdio server that runs `actual mcp`. In Claude Code, for example:
 

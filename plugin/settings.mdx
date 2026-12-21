@@ -26,6 +26,8 @@ Change these under `/plugin` in Claude Code, where each appears as a row with th
 
 An environment variable wins over its row in both directions: the row is your lasting preference, and the variable overrides it for one session.
 
+From CLI 0.26.0, the same switches can live in the CLI's config for every agent at once, including Amp, which has no settings form, such as `actual config set hooks.impl_check false`. See [Configuration keys](/cli/configuration-keys). A variable wins over the config, and the config only turns a check off, so a row saved as off still counts.
+
 | Setting | Variable that wins over it |
 |---|---|
 | `allHooks` | `ACTUAL_HOOKS` |
@@ -86,8 +88,7 @@ To see which of these your shell has set and what each value does, ask your agen
 | `ACTUAL_RULES_BRIEF_RULES_PER_DECISION` | a number | CLI default (8) | Rules per decision, passed as `--rules-per-decision`. |
 | `ACTUAL_RULES_BRIEF_MAX_CHARS` | a number | CLI default (4000) | Characters per brief, passed as `--max-chars`. |
 | `ACTUAL_RULES_BRIEF_MIN_SCORE` | a number | the repository's `rules_min_score` | Minimum rule score, passed as `--min-score`. |
-| `ACTUAL_TURN_START_LOG` | a file path | unset | Appends the turn-start hook's CLI output and exit status to that file, for diagnosing a turn whose start commit never gets recorded. |
-| `ACTUAL_HOOK_CACHE_DIR` | a directory | `$XDG_CACHE_HOME/actual-skill`, else `~/.cache/actual-skill` | Where the hooks cache what the installed CLI can do, when the rule files were last refreshed, and refresh news waiting for the next prompt. |
+| `ACTUAL_HOOK_CACHE_DIR` | a directory | `$XDG_CACHE_HOME/actual-skill`, else `~/.cache/actual-skill` | Where the plugin records its last attempt to install the Actual CLI, so it tries at most once a day. |
 
 The four `ACTUAL_RULES_BRIEF_` limits reach the CLI only when you set them, so the CLI keeps its own defaults. In Codex they're passed only when each is a plain number.
 

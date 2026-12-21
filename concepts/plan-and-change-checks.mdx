@@ -91,7 +91,7 @@ Inside Claude Code or Codex, the plugin runs the checks in their hook modes, whi
 - **Changes the agent didn't make send it back once.** When a turn ends over a diff the turn hasn't changed since it started, such as edits made before the prompt, the agent is sent back once. If the next check finds the diff still unchanged, the turn ends with a notice that names what is still broken and how to fix or keep it. A change made during the turn, in a terminal too, blocks as usual.
 - **A repeated block points to the same place.** While the file a change-check block named hasn't changed, later blocks on that rule, the dialog and the round-limit message name the same line, with the same quoted code and explanation. Once you edit that file, the check names the line it finds then.
 - **Overrides last the session.** An override clears a rule at both checks for the rest of the session. [Overrides](/guides/overrides) covers how to give one.
-- **Failures fail open.** A crashed CLI, a runner that can't be reached or an unreadable hook input lets the agent continue, with a message instead of a block. A missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
+- **Failures fail open.** A runner that can't be reached or an unreadable hook input lets the agent continue, with a message instead of a block. A missing, failing or too-old CLI blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 
 Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`. [Actual stats](/cli/stats) reads both files to report how enforcement went.
 
