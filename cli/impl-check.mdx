@@ -44,6 +44,12 @@ When a rule conflicts, `impl-check` then prints an error that names the conflict
 
 A coding agent that runs `impl-check` in its shell gives it no terminal to measure, so the panel is 80 columns wide there, and Claude Code and Codex fold the output until you expand it (ctrl+o in Claude Code, ctrl+t in Codex). The checks the Actual plugin runs in those agents give each reason in full, in the denial the agent reads and in the question that asks you what to do.
 
+## Checking a whole branch
+
+`actual impl-check --base main` checks everything your branch changed since it parted from `main`: its commits plus what is still uncommitted, compared with the commit `git merge-base main HEAD` names. Commits `main` gained after your branch started are left out, so they aren't read as your branch undoing them. A commit your branch already holds, such as `--base HEAD~3`, checks the changes since that commit.
+
+A `--base` that isn't a branch, tag or commit, or that shares no history with your branch, exits 6 with an error that names it. A shallow clone, such as a CI checkout with `fetch-depth: 1`, can lack the commit where your branch parted: fetch more history first, such as with `git fetch --unshallow`.
+
 ## Commits made during a turn
 
 At the end of a turn, the check judges everything the turn changed since it started, including what the agent committed, amended into an earlier commit, squashed with `git reset --soft` and a new commit, or reverted. When the turn started on a commit that was already pushed and the agent runs `git pull --rebase` or `git rebase origin/main` to put its commits on top of upstream work, only the turn's own commits are judged, not the upstream ones.
