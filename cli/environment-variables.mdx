@@ -34,6 +34,8 @@ The plugin's own switches, such as `ACTUAL_UNATTENDED` and `ACTUAL_RULES_DIR`, a
 | `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `actual plan-check --max-rounds`: how many times the plan check may deny one rule in an agent session before it stops blocking on that rule. Hook mode only. | A whole number of 1 or more. Default `3`. |
 | `ACTUAL_IMPL_CHECK_MAX_ROUNDS` | `actual impl-check --max-rounds`: the same limit for the change check, counted separately, so plan-stage denials don't spend it. | A whole number of 1 or more. Default `3`. |
 | `ACTUAL_ENFORCEMENT_LOG` | Stops new lines in the [local enforcement log](/cli/stats), independently of telemetry. Existing lines stay until you delete the file. | `off` in any case stops writing. Unset or any other value: logging on. |
+| `ACTUAL_SCOPE_CACHE` | Stops the checks writing the scope-index cache in Actual's folder. They still read it, and build the index each run when it's missing. `actual mcp`'s read-only tools set it. | `off` in any case stops writing. Unset or any other value: the cache is written. |
+| `ACTUAL_GIT_OBJECT_DIRECTORY` | A scratch git object store for `actual impl-check`'s diff, whose `info/alternates` names the repository's own, so the git objects the diff writes, such as a new file's empty blob, land there. `actual mcp`'s read-only `impl_check` sets it. | A path. Unset: the repository's own store. |
 
 ## Runners
 

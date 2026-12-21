@@ -45,6 +45,7 @@
               "guides/find-existing-decisions",
               "guides/context-files-with-adr-bot",
               "guides/rule-briefs",
+              "guides/mcp-clients",
               "guides/ask-the-advisor",
               "guides/overrides",
               "guides/unattended-agents-and-ci",
