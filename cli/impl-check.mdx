@@ -46,9 +46,9 @@ A coding agent that runs `impl-check` in its shell gives it no terminal to measu
 
 ## Checking a whole branch
 
-`actual impl-check --base main` checks everything your branch changed since it parted from `main`: its commits plus what is still uncommitted, compared with the commit `git merge-base main HEAD` names. Commits `main` gained after your branch started are left out, so they aren't read as your branch undoing them. A commit your branch already holds, such as `--base HEAD~3`, checks the changes since that commit.
+`actual impl-check --base main` checks everything your branch changed since it parted from `main`: its commits plus what is still uncommitted, compared with the commit `git merge-base main HEAD` names. Commits `main` gained after your branch started are left out, so they aren't read as your branch undoing them. With a commit your branch already holds, such as `--base HEAD~3`, it checks the changes since that commit.
 
-A `--base` that isn't a branch, tag or commit, or that shares no history with your branch, exits 6 with an error that names it. A shallow clone, such as a CI checkout with `fetch-depth: 1`, can lack the commit where your branch parted: fetch more history first, such as with `git fetch --unshallow`.
+A `--base` that isn't a branch, tag or commit, or that shares no history with your branch, exits 6 with an error that names it. In GitHub Actions, the default checkout holds only your branch's last commit and no local `main`, so check out with `fetch-depth: 0` and pass `--base origin/main`.
 
 ## Commits made during a turn
 
