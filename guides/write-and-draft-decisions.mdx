@@ -124,7 +124,13 @@ Signed out, each `actual adr` command that changes a decision file already does 
 - **Signed out**, each accepted decision file under `docs/adr/` gets a rule file, and a file you delete, or whose status stops being accepted, takes its rule file with it. A file that can't be read, such as one with a merge conflict in its header, keeps its rule file until it reads again.
 - **Signed in**, each active decision of the checkout's repository in Actual AI gets a rule file, written from Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) says how the CLI finds that repository. When your organization doesn't have it yet and the checkout has decisions, the refresh adds it first and sends the decision files Actual AI doesn't have in the background; when it doesn't add it, because `CI` is set, an admin removed the repository or the add failed, the refresh works from `docs/adr/` as it does signed out, sends nothing, and says why, naming the command that fixes it, such as `actual repo add` A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the checkout's repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
 
-A rule file is rewritten only when its decision changed after the file was written, so a file from an earlier Actual AI sync pull request stays as it is until its decision next changes.
+A rule file is rewritten only when its decision changed after the file was written, so a file from an earlier Actual AI sync pull request stays as it is until its decision next changes. To bring every rule file in step now, run:
+
+```bash
+actual adr refresh --rewrite
+```
+
+It reads every decision first, then rewrites each rule file under `.actual/rules/` that differs from its decision, whoever wrote the file, and lists each file it rewrote. Signed in, the decision is the one in Actual AI; signed out, the decision file under `docs/adr/`.
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
