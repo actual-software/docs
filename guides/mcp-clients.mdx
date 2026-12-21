@@ -1,9 +1,9 @@
 ---
 title: Use Actual from an MCP client
-description: Run the Actual CLI as a local MCP server for an agent without the plugin, see which of its tools write, and turn off the ones you don't want.
+description: Run the Actual CLI as a local MCP server, so an agent or app can check changes and read your decisions and rules the way you would at a terminal.
 ---
 
-`actual mcp` runs the Actual CLI as a local MCP server over stdio, for an agent or app that has no Actual plugin. Claude Code, Codex and Amp don't need it: the plugin already runs the same checks through its hooks.
+`actual mcp` runs the Actual CLI as a local MCP server over stdio. An agent or app can then run what you run with the CLI: check a diff or a plan, read the decisions and rules, and see how enforcement went. It doesn't replace the plugin. In Claude Code, Codex and Amp, the plugin's hooks check each plan and turn on their own.
 
 Add it to your client as a stdio server that runs `actual mcp`. In Claude Code, for example:
 
@@ -11,51 +11,30 @@ Add it to your client as a stdio server that runs `actual mcp`. In Claude Code, 
 claude mcp add actual -- actual mcp
 ```
 
-The server answers in the folder your client gives as its first root, or in the `cwd` or `repo` a call names. Once `actual plugin update` has put a copy of the plugin on your machine, its skills, such as `adr-draft`, are the server's prompts.
+Each tool works on the repository a call names in `repo`, or else on your client's first root. Once `actual plugin update` has put a copy of the plugin on your machine, its skills, such as `adr-draft`, are the server's prompts.
 
-## Which tools write
+## The tools
 
-The server has two kinds of tools. The first seven are the plugin's hooks: they govern a session, so they keep its record, and your agent calls them at the same points the plugin would. The last five only answer questions and write nothing.
-
-| Tool | What it does | What it writes |
+| Tool | What it does | Same as |
 | --- | --- | --- |
-| `session_start` | Says whether Actual governs the repository | The rule files under `.actual/rules/`, refreshed from `docs/adr/` and, signed in, Actual AI |
-| `turn_start` | Marks where a turn starts, so `turn_end` checks only the turn's changes | The session's record in Actual's folder, and the rule refresh |
-| `before_tool` | Briefs the rules for a file about to change, or checks a plan | What the session was briefed; for a plan, the check's outcome in the session's record, the [local enforcement log](/cli/stats) and telemetry; the rule refresh |
-| `after_tool` | Briefs the rules for a file the agent read | What the session was briefed, telemetry, and the rule refresh |
-| `turn_end` | Checks the turn's changes against the rules | The check's outcome in the session's record, the local enforcement log, telemetry, and the rule refresh |
-| `permission_request` | Approves a plan when Actual runs unattended | Only the rule refresh |
-| `session_end` | Reports that the session ended | With telemetry on, that the session ended |
-| `impl_check` | Checks the working tree's changes since `HEAD`, or since a `base` such as `main` | Nothing |
-| `plan_check` | Checks plan text | Nothing |
-| `rules_list` | Lists the rule files, and which aren't committed | Nothing |
-| `adr_list` | Lists the decisions under `docs/adr/`, and which a rule file enforces now | Nothing |
-| `stats` | Reports how enforcement went on this machine | Nothing |
-
-The two checks and the hook tools that check send the plan or diff to the model Actual is [configured to use](/cli/runners), which may keep its own record of the request. Otherwise only the rule refresh, which reads from Actual AI when you're signed in, and [telemetry](/resources/privacy-and-telemetry), which `ACTUAL_NO_TELEMETRY=1` turns off, leave your machine. The five tools that write nothing send no telemetry.
+| `impl_check` | Checks the working tree's changes since `HEAD`, or since a `base` such as `main` | `actual impl-check --json` |
+| `plan_check` | Checks plan text | `actual plan-check --json` |
+| `rules_list` | Lists the rule files, and which aren't committed | `actual rules ls --json` |
+| `adr_list` | Lists the decisions under `docs/adr/`, and which a rule file enforces now | `actual adr list --json`, signed out |
+| `adr_show` | Shows one decision with its policies | `actual adr show <id> --json` |
+| `adr_check` | Checks the decision files against Actual AI's save rules and lists likely duplicates | `actual adr check --json` |
+| `adr_discover` | Sorts the ADRs by state and finds ADRs outside `docs/adr/` | `actual adr discover --json` |
+| `rules_brief` | Gives the rules that govern one file | `actual rules brief --file <file>` |
+| `stats` | Reports how enforcement went on this machine | `actual stats --json` |
+| `doctor` | Checks this machine's setup for Actual | `actual doctor` |
 
 A check whose answer says `checked: false`, or that starts with `NOT CHECKED`, didn't run. It is never a pass.
 
-## Turn off the tools you don't want
+## Every tool only reads
 
-Each tool's description says what it writes, and your client lists each tool by name, so you can turn off any of them. For answers only, keep the last five and turn off the seven hook tools.
+Each tool is marked read-only for your client, and its description says it writes nothing. The tools write no session record, [enforcement log](/cli/stats) line, cache or telemetry, and nothing in your repository, its git store included. Two things are outside Actual's control:
 
-In Claude Code, deny a tool in your settings by its full name, `mcp__actual__<tool>`:
+- `impl_check` and `plan_check` send the diff or plan to the model Actual is [configured to use](/cli/runners), which may keep its own record of the request.
+- Signed in, the tools that read Actual AI (`adr_show`, `adr_check`, `adr_discover` and `doctor`) may renew your stored sign-in when it has expired.
 
-```json
-{
-  "permissions": {
-    "deny": [
-      "mcp__actual__session_start",
-      "mcp__actual__turn_start",
-      "mcp__actual__before_tool",
-      "mcp__actual__after_tool",
-      "mcp__actual__turn_end",
-      "mcp__actual__permission_request",
-      "mcp__actual__session_end"
-    ]
-  }
-}
-```
-
-No tool creates, publishes, accepts or deletes a decision, or overrides a rule. A person does those with the Actual CLI.
+No tool creates, publishes, accepts, updates or deletes a decision, refreshes the rule files, or overrides a rule. You do those with the Actual CLI. Your client can still turn off any tool by name; in Claude Code, add `mcp__actual__<tool>` to `permissions.deny` in your settings.
