@@ -98,6 +98,7 @@
             "pages": [
               "cli/rules",
               "cli/adr",
+              "cli/repo",
               "cli/adr-bot",
               "cli/advisor"
             ]
@@ -129,6 +130,9 @@
           {
             "group": "Other commands",
             "pages": [
+              "cli/doctor",
+              "cli/hook",
+              "cli/mcp",
               "cli/plugin"
             ]
           },
