@@ -36,6 +36,10 @@ actual impl-check [OPTIONS]
 0 for conforming, requires_decision, or not_checked (no runner available, no applicable rules, or the judge call itself failed) -- only a real conflict exits nonzero. A CI job that gates on exit code alone cannot distinguish "checked and clean" from "could not check"; read `--json`'s `status` field for that distinction.
 
 {/* Hand-written below this line. The release job keeps it. */}
+## Where the diff comes from
+
+`actual impl-check` reads the diff from `--diff-file`, `--base`, or a piped stdin (read until it closes); if none of those is given, it checks your uncommitted working-tree changes. When stdin is an open pipe with nothing arriving, `impl-check` prints a note on stderr after 3 seconds showing how to add `< /dev/null` to check your uncommitted changes instead. If stdin closes empty while your working tree has uncommitted changes, it prints a warning on stderr with the same `< /dev/null` tip. An empty pipe still counts as nothing to check and exits `0`, or `6` when `--strict` is set.
+
 ## Reading the result
 
 For each rule the diff conflicts with, the panel shows `CONFLICT: <rule id> (<level>)`, then the rule's statement, the judge's reason and, in quotes, the part of the diff the verdict rests on. Each wraps to your terminal's width. A `DECISION` entry has the same shape and marks a change that deliberately supersedes the decision; it doesn't change the exit code.
