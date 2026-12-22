@@ -40,7 +40,7 @@ Each check reports one of four outcomes in the `status` field of its `--json` ou
 | `conforming` | Checked, and nothing conflicts |
 | `conflicting` | At least one rule conflicts |
 | `requires_decision` | The change deliberately supersedes a rule and needs a person to decide |
-| `not_checked` | Nothing was judged. `reason` says why: `no_rules_apply`, `empty_diff`, `no_runner`, `check_failed`, `files_skipped` (every changed file or folder was left out, see [Large diffs](/cli/impl-check#large-diffs)) or `diff_unreadable` |
+| `not_checked` | Nothing was judged. `reason` says why: `no_rules_apply`, `empty_diff`, `no_runner`, `check_failed`, `files_skipped` (every changed file or folder was left out, such as a change that only moves a submodule; see [Large diffs](/cli/impl-check#large-diffs)) or `diff_unreadable` |
 
 | Exit code | When |
 | --- | --- |
@@ -72,7 +72,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          git diff "origin/${{ github.base_ref }}...HEAD" > change.diff
+          git diff --submodule=short "origin/${{ github.base_ref }}...HEAD" > change.diff
           code=0
           actual impl-check --runner anthropic-api --diff-file change.diff --json > impl-check.json || code=$?
           if ! status=$(jq -er '.status' impl-check.json 2>/dev/null); then
@@ -91,6 +91,12 @@ jobs:
 ```
 
 To let the job pass when the check couldn't run, such as on a fork without the API key, change the `6)` line to a `::warning::`.
+
+From CLI 0.25.0, a pull request that only moves a submodule, such as a Dependabot submodule update, has nothing the check can read, so it reports `files_skipped` and exits 6, and this job fails. `--submodule=short` keeps a submodule in the form the check recognizes, whatever `diff.submodule` the runner's git config sets. To let those pull requests pass with a warning, add this line before `case "$code" in`:
+
+```yaml
+          if [ "$code" = 6 ] && jq -e '.reason == "files_skipped" and all(.left_out[]; .reason == "nested_repository")' impl-check.json > /dev/null; then echo "::warning::This change only moves submodules, which the check can't read."; exit 0; fi
+```
 
 `impl-check` checks a diff piped to it or named with `--diff-file`; with nothing piped, it checks the working tree against `HEAD`, untracked files included. To check a plan, run `actual plan-check --plan-file plan.md --json` and handle its exit code and `status` the same way; a plan never reports `empty_diff`, `files_skipped` or `diff_unreadable`. On Linux, the CLI's prebuilt binary needs glibc 2.39 or newer, which `ubuntu-24.04` has; see [Install the CLI](/install-cli).
 
