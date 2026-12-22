@@ -57,6 +57,8 @@ When the prefilter keeps more candidates than `--limit` and there's plan prose t
 
 In the agent, the checks skip this stage and use the prefilter alone, keeping their one model call for the judge inside Claude Code's 120-second hook timeout. In a terminal, `--no-rank` skips the stage too, which makes selection offline and exactly reproducible.
 
+One failure doesn't fall back: if the rank hits your runner's usage limit, the check stops immediately with the usage-limit notice, since the judge would hit the same limit.
+
 To see what a check would select without judging anything, run `actual rules select "<plan>"`, or `actual rules brief --file <path>` for one file.
 
 ## The judge
