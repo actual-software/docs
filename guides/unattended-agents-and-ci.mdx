@@ -93,7 +93,7 @@ To let the job pass when the check couldn't run, such as on a fork without the A
 
 ### Show the result to the reviewer
 
-`--report <file>` also writes the check's result as a Markdown report, beside the panel or `--json`. It leads with the result, then each conflicting rule with its decision, file and line, the reason and the quoted code, then the rules that need a decision, and it names rules that weren't judged and files left out of the check, with why each was left out. It says what `--json` says, also when the check couldn't run, and the exit code is still the check's. An error that stops the command, such as a rules folder it can't read, leaves no report, just as `--json` prints none. Text from the change can't add HTML, links or mentions to the report on GitHub.
+`--report <file>` also writes the check's result as a Markdown report, beside the panel or `--json`. It leads with the result, then each conflicting rule with its decision, file and line, the reason and the quoted code, then the rules that need a decision, and it names rules that weren't judged and files left out of the check, with why each was left out. It says what `--json` says, also when the check couldn't run, and the exit code is still the check's. An error that stops the command, such as a `--diff-file` it can't read, leaves no report, just as `--json` prints none. Text from the change can't add HTML, links or mentions to the report on GitHub.
 
 To show it on the job's summary page, write the report outside the checkout, so it never becomes part of a change a later check reads, and append it to `$GITHUB_STEP_SUMMARY` in a step that runs even when the check failed:
 
