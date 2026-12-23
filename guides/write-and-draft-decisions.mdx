@@ -82,7 +82,9 @@ It also warns of two kinds of policy that Actual AI saves but no check can enfor
 - A policy that repeats another policy of the same decision, at the same level or another one. Case, spacing and a closing full stop don't count.
 - A policy that states no requirement, such as a scope or exception item read as a policy: `MUST: All Python modules under backend/activities/`. A statement counts as one when it is a scope or exception label (`In scope:`, `Out of scope:`, `Exceptions:`), ends in a colon, or, once code spans and paths are set aside, has no verb or modal among its words. Say what the code must do, or move the item to the context or the decision's scope.
 
-With `--json`, the warnings are in each file's `warnings`.
+A glob in a decision's scope that matches no file in the repository gets a warning too, such as `servcies/**` in a repository with `services/`: no check applies the decision to the files that glob was meant to cover. For an accepted decision, the warning gives the `actual adr update` command that fixes it; edit any other file's scope yourself. A superseded, deprecated or rejected decision gets no warning, and an exclusion (`!…`) never warns. Signed out, and signed in with no connected repository, `create` and `update` give the same warning when you pass such a glob, and write the decision all the same, since a scope can name files that come later. When no glob in the scope matches a file, `create` says so instead of saying the checks enforce the decision.
+
+With `--json`, the warnings are in each file's `warnings`. `create` and `update` add a `warnings` list too, but only when there is a warning.
 
 ## Change decision files in the repository
 
@@ -122,7 +124,13 @@ Signed out, each `actual adr` command that changes a decision file already does 
 - **Signed out**, each accepted decision file under `docs/adr/` gets a rule file, and a file you delete, or whose status stops being accepted, takes its rule file with it. A file that can't be read, such as one with a merge conflict in its header, keeps its rule file until it reads again.
 - **Signed in**, each active decision of the checkout's repository in Actual AI gets a rule file, written from Actual AI. [Share decisions with your team](/guides/share-decisions-with-your-team#how-the-cli-finds-a-repository) says how the CLI finds that repository. When your organization doesn't have it yet and the checkout has decisions, the refresh adds it first and sends the decision files Actual AI doesn't have in the background; when it doesn't add it, because `CI` is set, an admin removed the repository or the add failed, the refresh works from `docs/adr/` as it does signed out, sends nothing, and says why, naming the command that fixes it, such as `actual repo add` A draft, a suggestion, an archived decision or one that's gone takes its rule file with it. The read waits up to `--timeout-ms` (1,000 by default), and when Actual AI is slower or can't be reached, every rule file stays as it is until the next refresh. After its first read, a refresh asks Actual AI only for the decisions that changed since the last one, and reads every decision again every ten minutes, when the checkout's repository changes, or when a rule file it wrote is missing. A decision deleted outright loses its rule file at that next full read. When the time box cuts off a full read, the refresh finishes it in the background for up to a minute, so a repository too large to read in the time box still follows its decisions; what that background read changes isn't reported.
 
-A rule file is rewritten only when its decision changed after the file was written, so a file from an earlier Actual AI sync pull request stays as it is until its decision next changes.
+A rule file is rewritten only when its decision changed after the file was written, so a file from an earlier Actual AI sync pull request stays as it is until its decision next changes. To bring every rule file in step now, run:
+
+```bash
+actual adr refresh --rewrite
+```
+
+It reads every decision first, then rewrites each rule file under `.actual/rules/` that differs from its decision, whoever wrote the file, and lists each file it rewrote. Signed in, the decision is the one in Actual AI; signed out, the decision file under `docs/adr/`.
 
 The refresh also tells you what needs a person, the first time it sees it and again only when that changes:
 
@@ -223,6 +231,6 @@ Every `actual adr` command takes `--json`, which prints its result as JSON on st
 | 1 | A decision failed a check: the local save check, a `--policy` or `--level` that doesn't parse, a blank `update --title` or policy statement, Actual AI's refusal of its content, `adr check`, `create`'s duplicate refusal, or a file `create --all` didn't save |
 | 2 | A command or flag the pathway can't take, such as `unpublish`, `accept` or `create --all` signed out, or `create --all` signed in where the repository isn't in Actual AI; a sign-in without access to the decision; a checkout that matches several repositories in Actual AI with no `--repo`; or an argument the command can't use, such as a value refused as the command line is read or a file `normalize` is given that isn't a markdown file under `docs/adr/` (reported as an argument error) |
 | 3 | Actual AI couldn't be reached or answered with another error; no decision, or signed out no decision file, has that id; the decision can't take the change, such as a signed-out `update` of a file whose status doesn't govern or `publish` of one your team set aside; or a `create` whose outcome is unknown |
-| 5 | A local file couldn't be read or written |
+| 5 | A local file couldn't be read or written. `actual adr normalize` keeps going past each one and exits 5 after its report, which names every failed file (CLI newer than 0.23.0) |
 
 [actual adr](/cli/adr) lists every subcommand with its flags.

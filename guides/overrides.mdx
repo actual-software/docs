@@ -82,7 +82,7 @@ actual check-override --session <session-id> --rule <doc-slug>::<rule-id> --reas
 | `--rule <DOC_SLUG::RULE_ID>` | A rule to override, as the deny message prints it. Repeatable |
 | `--reason-code <CODE>` | One of the five codes |
 | `--reason <TEXT>` | Why. Without `--reason-code`, it's recorded as `other` |
-| `--repo <PATH>`, `--rules-dir <PATH>` | The governed context the denial came from. Run the command from that repository and the defaults match; a monorepo subproject that set `ACTUAL_RULES_DIR` needs the same directory here |
+| `--repo <PATH>`, `--rules-dir <PATH>` | The governed context the denial came from. Run the command from that repository and the defaults match; a monorepo subproject that set `ACTUAL_RULES_DIR` needs the same directory here, written any way: relative to the current directory, absolute, or through a symlink |
 
 The command runs only with a person at it: standard input has to be a real terminal, and the process can't carry Claude Code's `CLAUDECODE` or `CLAUDE_CODE_ENTRYPOINT` markers. A command refused from Claude Code's integrated terminal works from a separate terminal.
 

@@ -35,3 +35,13 @@ actual session summary [OPTIONS]
 | `--json` |  | Print the counts, the decisions added, the areas with no ADR and the line as JSON, in direct mode |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## When the rules can't be read
+
+When the rules folder can't be read, for example when `.actual/rules` is a file or its permissions don't let Actual list it, `plan-check` and `impl-check` count each round as not checked. The summary still shows those rounds:
+
+> Actual AI: couldn't read the rules · checks: 2 not checked
+
+The line leaves out the ADR count and the areas with no ADR, since both are measured against the rules. The hooks show it once a check is counted, or when the session already found an area with no ADR, and again whenever it changes. Otherwise they print nothing.
+
+In direct mode, `actual session summary --session <ID>` prints that line, prints the read error on stderr as `warning: …`, and exits 0, so a script checks `--json`, which writes nothing to stderr: `x` and `y` are 0, and `rules_error` gives the read error, such as `I/O error: Failed to read rules directory …: Permission denied (os error 13)`.

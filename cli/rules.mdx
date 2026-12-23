@@ -174,3 +174,7 @@ actual rules report-use [OPTIONS] --claude-session <ID> --turn <TOKEN>
 ## When report-use can't save the answer
 
 `actual rules report-use` keeps the answer in the CLI's configuration directory (`~/.actualai/actual` by default). When it can't write there, as in Codex's default sandbox, it records nothing and exits 5 with "couldn't save this answer in `<directory>`, so nothing was recorded". Run the same command again outside the sandbox. In Codex, the question already tells the agent to run it with `sandbox_permissions` set to `"require_escalated"`, and the plugin approves that without asking you ([Hooks](/plugin/hooks#codex)).
+
+## When writing the output fails
+
+Every `actual rules` command exits 5 when it can't write its output: the disk is full, or the program reading it stopped reading, as `head` does. A full disk shows "couldn't write the output: the disk is full"; a program that stopped reading gets no message. `actual rules brief` counts a decision as briefed only once its reply is written, so a reply that couldn't be written is sent again on the next read. `actual rules report-use` saves its answer before it prints, so an answer whose output couldn't be written is still recorded. This needs CLI 0.25.0 or later; before that, these commands crashed with exit 101.

@@ -40,15 +40,18 @@ Each check reports one of four outcomes in the `status` field of its `--json` ou
 | `conforming` | Checked, and nothing conflicts |
 | `conflicting` | At least one rule conflicts |
 | `requires_decision` | The change deliberately supersedes a rule and needs a person to decide |
-| `not_checked` | Nothing was judged. `reason` says why: `no_rules_apply`, `empty_diff`, `no_runner`, `check_failed`, `files_skipped` (every changed file was left out, see [Large diffs](/cli/impl-check#large-diffs)) or `diff_unreadable` |
+| `not_checked` | Nothing was judged. `reason` says why: `no_rules_apply`, `empty_diff`, `no_runner`, `check_failed`, `files_skipped` (every changed file or folder was left out, see [Large diffs](/cli/impl-check#large-diffs)) or `diff_unreadable` |
 
 | Exit code | When |
 | --- | --- |
 | 0 | Checked with no conflict (`conforming` or `requires_decision`), no rule applies, or the diff is empty |
 | 1 | A rule conflicts, even when only some rules were judged |
-| 6 | The check couldn't run: no runner was available, the judge call failed, every changed file was left out, or the diff wasn't a readable git diff |
+| 5 | A file couldn't be read or written: the `--diff-file` or `--plan-file` couldn't be read, or a check that would have exited 0 couldn't write its report, because the disk is full or the program reading it stopped reading |
+| 6 | The check couldn't run: no runner was available, the judge call failed, every changed file or folder was left out, or the diff wasn't a readable git diff |
 
 `--strict` also exits 6 when no rule applies, the diff is empty, or only some of the rules that apply were judged (`partial` in `--json`). Leave it off in a job that runs on every pull request, because a change no rule applies to would fail it. With `--json`, the report is printed before the check exits 1 or 6. These exit codes need CLI 0.22.0 or later; before that, a check that couldn't run exited 0.
+
+A report that can't be written doesn't change a conflict's 1 or a check's 6, so a job never reads a lost report as clean; a full disk also prints `couldn't write the output: the disk is full` on stderr. This needs CLI 0.25.0 or later; before that, a check whose report couldn't be written crashed with exit 101.
 
 This GitHub Actions job checks a pull request's changes with the Anthropic API runner. It fails when a rule conflicts, when the check couldn't run, and when no report was printed:
 

@@ -32,3 +32,12 @@ Updates it in each coding agent that has it installed, or only in the one `--age
 | `--agent <AGENT>` |  | Update the plugin only in this coding agent. One of `claude`, `codex`. |
 
 {/* Hand-written below this line. The release job keeps it. */}
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Every agent updated, and each update matched its release, was older than 3.7.11, or, in Claude Code only, couldn't be checked |
+| 2 | Neither agent has the plugin installed |
+| 6 | From CLI 0.24.0: an update didn't match the release Actual signed, Codex's update couldn't be checked, or Actual has the plugin turned off in Codex. See [How updates are checked](/install-plugin#how-updates-are-checked) |
+| other | An agent's own plugin command failed, with that command's status |
