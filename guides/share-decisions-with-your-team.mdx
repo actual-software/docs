@@ -26,13 +26,13 @@ A repository is never added on its own:
 
 ## Remove a repository
 
-An admin removes a repository in Actual AI under **Settings → Repositories**. Its decisions are deleted with it, and the removal holds for your whole organization: no one's CLI or plugin adds that repository again on its own. In their checkouts the rule files come from the decision files under `docs/adr/`, nothing is sent to Actual AI, and the CLI says:
+An admin removes a repository in Actual AI under **Settings → Repositories**. Its decisions are kept and come back if you add the repository again. To delete them for good, select **Also delete its decisions** when you confirm. The removal holds for your whole organization: no one's CLI or plugin adds that repository again on its own. In their checkouts the rule files come from the decision files under `docs/adr/`, nothing is sent to Actual AI, and the CLI says:
 
 ```text
 An admin removed this repository from Acme. Run `actual repo add` to add it again.
 ```
 
-Your agent passes that on and leaves adding it again to you. Running `actual repo add`, or adding the repository in the web app, brings it back as a new repository and ends the removal.
+Your agent passes that on and leaves adding it again to you. Running `actual repo add`, or adding the repository in the web app, ends the removal and brings the repository back with any decisions that were kept.
 
 ## Add a repository yourself
 
