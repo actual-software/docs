@@ -9,7 +9,7 @@ description: How actual plan-check and actual impl-check choose the rules that a
 
 | | `actual plan-check` | `actual impl-check` |
 |---|---|---|
-| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included, or every file git doesn't ignore before the repository's first commit; or a diff on stdin or in `--diff-file` |
+| Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included, or every file git doesn't ignore before the repository's first commit; with `--base <REV>`, the working tree against where your branch parted from `REV` (see [Checking a whole branch](/cli/impl-check#checking-a-whole-branch)); or a diff on stdin or in `--diff-file` |
 | In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed or amended during the turn counts (see [Commits made during a turn](/cli/impl-check#commits-made-during-a-turn)). In a repository with no commit yet, every file git doesn't ignore counts, a first commit made during the turn included |
 | In Codex | When a Plan-mode turn ends | When any other turn ends |
 | Round limit setting | `--max-rounds`, or `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `--max-rounds`, or `ACTUAL_IMPL_CHECK_MAX_ROUNDS` |
@@ -77,7 +77,7 @@ The check's outcome, the `status` field in `--json`, is one of four:
 | `conforming` | No rule conflicts | 0 |
 | `conflicting` | At least one rule conflicts | 1 |
 | `requires_decision` | A rule needs a person's decision | 0 |
-| `not_checked` | Nothing was judged: no runner was available, the judge call failed, no rule applied, the diff was empty, every changed file or folder was left out, or the diff wasn't a readable git diff. `reason` in `--json` says which | 6 when the check couldn't run; 0 when no rule applied or the diff was empty |
+| `not_checked` | Nothing was judged: no runner was available, the judge call failed, no rule applied, the diff was empty, every changed file or folder was left out, the diff wasn't a readable git diff, or `--base` named no commit or one with no history shared with your branch. `reason` in `--json` says which | 6 when the check couldn't run; 0 when no rule applied or the diff was empty |
 
 A conflict exits 1 and a check that couldn't run exits 6, so a CI job can gate on the exit status. `--strict` also exits 6 when no rule applies, the diff is empty, or only some of the rules that apply were judged. In Claude Code and Codex, the plugin still lets the agent continue when a check can't run. [Unattended agents and CI](/guides/unattended-agents-and-ci) has examples.
 
@@ -102,7 +102,7 @@ From inside the repository:
 ```bash
 actual plan-check --plan-file plan.md --json
 actual impl-check --json                 # the working tree against HEAD, untracked files included
-git diff main...HEAD | actual impl-check  # a branch's changes, from stdin
+actual impl-check --base main            # a branch's changes since it parted from main, uncommitted ones included
 ```
 
 The checks need a runner, the Claude Code CLI by default; `actual runners` lists the others and [Configuration keys](/cli/configuration-keys) shows how to choose one. They need no Actual AI account.
