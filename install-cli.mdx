@@ -3,7 +3,7 @@ title: Install the CLI
 description: Install the Actual CLI with Homebrew, npm or a signed release download, check the install and keep it up to date.
 ---
 
-The Actual CLI, `actual`, runs the plan and change checks. When you ask your agent to install the plugin, it installs the CLI or offers to, and the plugin's `actual` skill offers to install it the first time you run `/actual`. Install it yourself to choose the method, or to run the checks in CI.
+The Actual CLI, `actual`, runs the plan and change checks. From plugin 4.0.0, when a session starts and the CLI isn't installed, the plugin installs it for you ([see below](#when-the-plugin-installs-it)). When you ask your agent to install the plugin, it installs the CLI or offers to, and the plugin's `actual` skill offers to install it the first time you run `/actual`. Install it yourself to choose the method, or to run the checks in CI.
 
 ## Platforms
 
@@ -62,6 +62,16 @@ xattr -dr com.apple.quarantine ~/.local/bin/actual
 ```
 
 [Check the download's signature](#check-a-download) before you run it.
+
+### When the plugin installs it
+
+From plugin 4.0.0, when a Claude Code session starts and the plugin can't find `actual` on the session's PATH, in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, it installs the CLI before the session begins. In Amp, the plugin does the same on a thread's first prompt in a repository with rules:
+
+- **When `~/.local/bin` is on your PATH**, it downloads a release Actual signed and puts it there, as in [Download](#download). The plugin carries that release's checksums, so a file that isn't the release Actual signed is never run or installed.
+- **Otherwise, when npm's global folder is on your PATH and you can write to it without `sudo`**, it runs `npm install -g @actualai/actual`.
+- **Otherwise**, it downloads the signed release into `~/.local/bin` and tells you to add that folder to your PATH. The plugin's hooks find it there already, and so do your agent's commands in Claude Code.
+
+You see one line saying where the CLI went, or why it couldn't be installed and how to install it yourself. After that the CLI keeps itself up to date ([Automatic updates](#automatic-updates)). The plugin tries at most once a day and gives up after 18 seconds. It doesn't install under `CI`, as root, on a system with no build (see [Platforms](#platforms)), or when `ACTUAL_CLI_INSTALL=off` is set. Codex runs the plugin's hooks only once the CLI has set them up, so in Codex install the CLI yourself.
 
 ### Build from source
 

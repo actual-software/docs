@@ -69,6 +69,7 @@ To see which of these your shell has set and what each value does, ask your agen
 |---|---|---|---|
 | `ACTUAL_HOOKS` | `on`, `off` | on, or the `allHooks` row | `off` turns off every hook: both checks, briefing, the session summary, the rule file refresh, the denial dialog and the version checks. `on` turns them on over the row. |
 | `ACTUAL_PLAN_GATE` | `off` | on | The old name of `ACTUAL_HOOKS=off`, and still works. |
+| `ACTUAL_CLI_INSTALL` | `off` | on | `off` stops the plugin from installing the Actual CLI when a session starts without it ([When the plugin installs it](/install-cli#when-the-plugin-installs-it)). From plugin 4.0.0. |
 | `ACTUAL_PLAN_CHECK` | `on`, `off` | on, or the `planCheck` row | `off` turns off the plan check alone; the change check and briefing keep running. |
 | `ACTUAL_IMPL_CHECK` | `on`, `off` | on, or the `implCheck` row | `off` turns off the check of each turn's changes alone; the plan check and briefing keep running. |
 | `ACTUAL_RULES_BRIEF_READS` | `on`, `off` | on, or the `briefReads` row | `off` turns off briefing when the agent reads a file, including shell reads; writes are still briefed. |
