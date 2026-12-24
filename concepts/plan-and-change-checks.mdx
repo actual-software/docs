@@ -47,7 +47,7 @@ The prefilter ranks every rule file against the plan or diff with no model and n
 | `title` | The file's `#` heading | 1.0 |
 | `slug` | The topic part of the file name | 0.5 |
 
-A word scores by how rare it is across your rule files (inverse document frequency), so a word every file shares counts for nothing, and by how often the rule file uses it, with a cap so repetition can't buy rank. Paths match by depth: a rule for the exact directory a change touches outranks one for the whole tree. A decision's `!` excludes are a hard limit, applied before any scoring, and so is its root when its header declares paths. For a diff, the paths come from the diff's file headers.
+A word scores by how rare it is across your rule files (inverse document frequency), so a word every file shares counts for nothing, and by how often the rule file uses it, with a cap so repetition can't buy rank. Paths match by depth: a rule for the exact directory a change touches outranks one for the whole tree. A decision's `!` excludes are a hard limit, applied before any scoring, and so is its root when its header declares paths. For a plan, so are the decision's [languages](/concepts/decisions-and-rule-files#languages). For a diff, the paths come from the diff's file headers.
 
 The prefilter keeps up to `--candidates` rule files (30 by default; raised to `--limit` when smaller).
 
