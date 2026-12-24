@@ -6,7 +6,7 @@ description: Add a GitHub ruleset that blocks merges to the default branch until
 
 The Enforce Checks ruleset requires the **Actual ADR Enforce** check, reported by Actual AI Analyzer, on every change to the repository's default branch. It turns on nothing else, so it sits beside any rulesets or branch protection the repository already has.
 
-Add it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI: once the ruleset is **Active**, a pull request can't merge without the check, and only the app reports it. You need to be an admin of the repository. Repeat this page for each repository, or [add it with the GitHub CLI](/analyzer/adr-enforce-ruleset-cli) instead.
+Add it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI: once the ruleset is **Active**, a pull request can't merge without the check, and only the app reports it. You need to be an admin of the repository. Repeat this page for each repository, or [add it with the GitHub CLI](/analyzer/adr-enforce-ruleset-cli) instead. The check fails only after you choose what fails it in [ADR Enforcement settings](/analyzer/adr-enforcement-settings); until then it never blocks a merge.
 
 ## The settings
 

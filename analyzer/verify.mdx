@@ -42,11 +42,11 @@ Report the comment's Status and Results, and the Actual ADR Enforce check's resu
     ![The ADR Enforce comment from actual-ai-analyzer](/images/analyzer/verify-comment.png)
   </Step>
   <Step title="Read the check">
-    In the checks box at the bottom of the pull request, **Actual ADR Enforce** passes with "No breach open" and a **Required** badge. The badge means the Enforce Checks ruleset applies.
+    In the checks box at the bottom of the pull request, **Actual ADR Enforce** has a **Required** badge, which means the Enforce Checks ruleset applies. It reads "No breach open · this check doesn't block" until you [choose what fails it](/analyzer/adr-enforcement-settings), and passes with "No breach open" after.
 
-    ![Actual ADR Enforce passed, with the Required badge](/images/analyzer/verify-check-required.png)
+    ![Actual ADR Enforce passed, with the Required badge, after choosing what fails it](/images/analyzer/verify-check-required.png)
 
-    On the **Checks** tab, under **Actual AI Analyzer**, **Actual ADR Enforce** reads "succeeded" and "No breach open". **View more details on Actual AI Analyzer** opens the review in Actual AI.
+    On the **Checks** tab, under **Actual AI Analyzer**, **Actual ADR Enforce** reads "No breach open", and "succeeded" once you've chosen what fails it. **View more details on Actual AI Analyzer** opens the review in Actual AI.
 
     ![The Actual ADR Enforce check details on the Checks tab](/images/analyzer/verify-check-details.png)
 
@@ -56,7 +56,7 @@ Report the comment's Status and Results, and the Actual ADR Enforce check's resu
     gh pr checks --required
     ```
 
-    Run it once the comment has appeared. It lists `Actual ADR Enforce` with `pass` and exits `0`. While the check is still running it lists `pending` and exits `8`; add `--watch` to wait for it to finish.
+    Run it once the comment has appeared. It lists `Actual ADR Enforce` with `skipping` until you choose what fails the check, `pass` after, and exits `0`. While the check is still running it lists `pending` and exits `8`; add `--watch` to wait for it to finish.
   </Step>
   <Step title="Clean up">
     Close the pull request and delete its branch:
@@ -89,4 +89,4 @@ To unblock merges while you look, [turn off the ruleset](/analyzer/uninstall#tur
 The Actual ADR Enforce check failed on pull request NUMBER in ORG/REPO. Following "When the check fails" in `https://docs.actual.ai/analyzer/verify.md`, read the actual-ai-analyzer "ADR Enforce" comment with `gh pr view NUMBER --comments`. For each breach, name its decision, policy and file, then change the code so it follows the decision, and push. Don't change the decision or turn off the ruleset to make the check pass; if you think the decision is wrong, tell me instead.
 </Prompt>
 
-**Actual ADR Enforce** fails when the pull request breaches one of the repository's decisions at or above the repository's **Severity**. The **ADR Enforce** comment lists each breach with its severity, decision, policy and file. Change the code to follow the decision, or update the decision in Actual AI if it no longer holds, then push again; the check runs on each new commit.
+**Actual ADR Enforce** fails when the pull request breaches one of the repository's decisions that its **Fail the Actual ADR Enforce check on** setting covers: **MUST rules**, or **MUST and SHOULD rules**. Set to **Never**, the default, it never fails. The **ADR Enforce** comment lists each breach with its severity, decision, policy and file. Change the code to follow the decision, or update the decision in Actual AI if it no longer holds, then push again; the check runs on each new commit.
