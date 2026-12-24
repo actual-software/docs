@@ -9,21 +9,21 @@ A rule brief is the short list of rules that govern one file. The plugin deliver
 
 - **A file the agent reads.** After the agent reads a governed file, the rules that govern it arrive before its next step, which is ahead of its first edit.
 - **A file the agent writes without reading it first**, usually a new one. The brief arrives with the result of the write, after it ran, as a reminder that can prompt a revision.
-- **A file already briefed.** Editing or reading it again adds nothing. Where the mod loads, a `/clear` or a compaction that empties the agent's context lets decisions be briefed again on the next read.
+- **A file already briefed.** Editing or reading it again adds nothing. A `/clear` or a compaction that empties the agent's context lets decisions be briefed again on the next read.
 
-Most reads go through the shell rather than the Read tool: measured across 212 sessions, four in five file reads used `cat`, `head`, `sed -n` or `grep`. The plugin's mod briefs those reads too, and where it loads it takes over the Read tool as well, so every read goes through one path with one budget. The mod needs Claude Code 2.1.287 or later; on 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Without the mod, reads through the Read tool are still briefed, with no session cap and no transcript lines.
+Most reads go through the shell rather than the Read tool: measured across 212 sessions, four in five file reads used `cat`, `head`, `sed -n` or `grep`. The plugin briefs those reads too, as it does reads through the Read tool, edits and writes, and the Actual CLI keeps one budget and one record of what the agent has been told for all of them, so a file read twice is briefed once.
 
-Where the mod loads, it caps briefing at 48,000 characters a session by default, and tells your agent once when the cap is reached. It also reports each brief it delivers as one transcript line:
+The CLI caps briefing at 48,000 characters a session by default, and tells your agent once when the cap is reached. Claude Code shows each brief as one line under the tool call:
 
 ```text
-actual: ▌ BRIEFED    2 ADRs · 8 of 35 rules    tokens.ts
+Actual AI: briefed 2 ADRs · 8 rules · tokens.ts
 ```
 
-A read that briefs nothing new, or of a file nothing governs, reports nothing. A spent budget or a CLI that couldn't answer still gets a line. Type `/rules-brief` to list the session's briefing records in order, quiet reads included, with the reason beside each (the last 40 of up to 200). It keeps the records of your 20 most recently used sessions since you started Claude Code, so a `/resume` to an older one shows none. These lines are for you: the model never reads them, and they don't count against the cap. They need a terminal or the desktop app; `claude -p`, the SDK, the VS Code chat panel and cloud sessions show no lines, though briefing still runs there.
+A read that briefs nothing new, or of a file nothing governs, shows nothing. `ACTUAL_RULES_BRIEF_NOTICE=off` drops the line and keeps the briefing. The line is for you: the model never reads it, and it doesn't count against the cap. It needs a terminal or the desktop app; `claude -p`, the SDK, the VS Code chat panel and cloud sessions show no line, though briefing still runs there.
 
 ## Briefing in Codex
 
-Codex has no Read tool, so the plugin briefs the files a read-only shell command names (`cat`, `head`, `sed -n`, `grep`, `rg` and the like) after the command runs, and the files a patch adds or updates before the patch applies. The CLI keeps the same 48,000-character session cap. Codex shows a hook's context to the model only, so each brief is announced to you as one line, such as `Actual AI: briefed 2 ADRs · 7 rules · src/auth/tokens.ts`, which the agent never sees. A read that briefs nothing new shows nothing, and there's no `/rules-brief`. `ACTUAL_RULES_BRIEF_NOTICE=off` drops the line and keeps the briefing. See [Codex](/guides/codex).
+Codex has no Read tool, so the plugin briefs the files a read-only shell command names (`cat`, `head`, `sed -n`, `grep`, `rg` and the like) after the command runs, and the files a patch adds or updates before the patch applies. The CLI keeps the same 48,000-character session cap. Codex shows a hook's context to the model only, so each brief is announced to you as one line, such as `Actual AI: briefed 2 ADRs · 7 rules · src/auth/tokens.ts`, which the agent never sees. A read that briefs nothing new shows nothing. `ACTUAL_RULES_BRIEF_NOTICE=off` drops the line and keeps the briefing. See [Codex](/guides/codex).
 
 ## Brief contents and limits
 
@@ -74,10 +74,9 @@ Each limit has a row under `/plugin` in Claude Code and an environment variable.
 | Rule brief: decisions per brief | `ACTUAL_RULES_BRIEF_LIMIT` | Passed as `--limit` |
 | Rule brief: rules per decision | `ACTUAL_RULES_BRIEF_RULES_PER_DECISION` | Passed as `--rules-per-decision` |
 | Rule brief: minimum rule score | `ACTUAL_RULES_BRIEF_MIN_SCORE` | Passed as `--min-score`. Raise it if briefing feels noisy |
-| Rule brief: log the budget each call | `ACTUAL_HOOK_DEBUG` | Writes a dim transcript line with the characters briefed so far and the session's context use. The variable also adds a note for each read that wasn't briefed |
 
 `ACTUAL_PROMPT_RANK=off` keeps the background rank of your first prompt from running, and leaves briefs ordered by path. To stop briefing on reads or on writes, turn off the "Hooks: brief rules on file reads" or "Hooks: brief rules on file writes" row under `/plugin`, or set `ACTUAL_RULES_BRIEF_READS=off` or `ACTUAL_RULES_BRIEF_WRITES=off`. `ACTUAL_RULES_BRIEF=off` stops both and leaves the checks running. `ACTUAL_HOOKS=off` turns off everything the plugin does. [Settings](/plugin/settings) lists every setting and switch.
 
 ## A brief that doesn't appear
 
-The briefing hook fails silently by design: no rule files, no CLI, an old CLI or an ungoverned file all leave the agent unbriefed with no message. To see why, set `ACTUAL_HOOK_DEBUG=1` and run `claude --debug`. The hook then reports the rules directory, the CLI's exit status, why a reply was dropped, and how much context briefing has used. [Troubleshooting](/resources/troubleshooting) covers the other causes.
+The briefing hook fails silently by design: no rule files, no CLI, an old CLI or an ungoverned file all leave the agent unbriefed with no message. To see why, run `actual doctor` in the repository: it reports the CLI it finds, the switches your shell sets, such as `ACTUAL_RULES_BRIEF=off`, and the git repository. [Troubleshooting](/resources/troubleshooting) covers the other causes.

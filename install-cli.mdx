@@ -141,7 +141,7 @@ The supported-version check isn't turned off by your update preferences.
 
 The plugin's hooks pass their version in `ACTUAL_PLUGIN_VERSION`. From CLI 0.19.0, a hook from a plugin older than the CLI supports gets exit status 78 and asks you to run `actual plugin update`. Then restart Claude Code, or start a new Codex thread and choose **Trust all and continue**. You don't need a plugin version for direct commands.
 
-`actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, it can't update one and exits 2; a failed agent command keeps its own exit status. From CLI 0.24.0, it checks each update against the release Actual signed and, after updating every agent, exits 6 when an update doesn't match that release, when Codex's update couldn't be checked, or while Actual has the plugin turned off in Codex. See [How updates are checked](/install-plugin#how-updates-are-checked).
+`actual plugin update` updates each agent that has the plugin installed. `--agent claude` or `--agent codex` selects one. It uses the agent's plugin commands. If neither agent has the plugin, from CLI 0.26.0 it downloads the latest signed plugin release for `actual mcp`'s prompts and exits 0, or exits 2 when it can't; a failed agent command keeps its own exit status. From CLI 0.24.0, it checks each update against the release Actual signed and, after updating every agent, exits 6 when an update doesn't match that release, when Codex's update couldn't be checked, or while Actual has the plugin turned off in Codex. See [How updates are checked](/install-plugin#how-updates-are-checked).
 
 ### Automatic updates
 

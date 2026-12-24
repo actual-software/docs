@@ -1,0 +1,40 @@
+---
+title: Use Actual from an MCP client
+description: Run the Actual CLI as a local MCP server, so an agent or app can check changes and read your decisions and rules the way you would at a terminal.
+---
+
+`actual mcp` runs the Actual CLI as a local MCP server over stdio. An agent or app can then run what you run with the CLI: check a diff or a plan, read the decisions and rules, and see how enforcement went. It needs Actual CLI 0.26.0 or later. It doesn't replace the plugin: in Claude Code and Codex the plugin's hooks check each plan and turn on their own, and in Amp each turn.
+
+Add it to your client as a stdio server that runs `actual mcp`. In Claude Code, for example:
+
+```bash
+claude mcp add actual -- actual mcp
+```
+
+Each tool works on the repository a call names in `repo`, or else on your client's first root. Once `actual plugin update` has put a copy of the plugin on your machine, its skills, such as `adr-draft`, are the server's prompts.
+
+## The tools
+
+| Tool | What it does | Same as |
+| --- | --- | --- |
+| `impl_check` | Checks the working tree's changes since `HEAD`, or since a `base` such as `main` | `actual impl-check --json` |
+| `plan_check` | Checks plan text | `actual plan-check --json` |
+| `rules_list` | Lists the rule files, and which aren't committed | `actual rules ls --json` |
+| `adr_list` | Lists the decisions under `docs/adr/`, and which a rule file enforces now | `actual adr list --json`, signed out |
+| `adr_show` | Shows one decision with its policies | `actual adr show <id> --json` |
+| `adr_check` | Checks the decision files against Actual AI's save rules and lists likely duplicates | `actual adr check --json` |
+| `adr_discover` | Sorts the ADRs by state and finds ADRs outside `docs/adr/` | `actual adr discover --json` |
+| `rules_brief` | Gives the rules that govern one file | `actual rules brief --file <file>` |
+| `stats` | Reports how enforcement went on this machine | `actual stats --json` |
+| `doctor` | Checks this machine's setup for Actual | `actual doctor` |
+
+A check whose answer says `checked: false`, or that starts with `NOT CHECKED`, didn't run. It is never a pass.
+
+## Every tool only reads
+
+Each tool is marked read-only for your client, and its description says it writes nothing. The tools write no session record, [enforcement log](/cli/stats) line, cache or telemetry, and nothing in your repository, its git store included. Two things are outside Actual's control:
+
+- `impl_check` and `plan_check` send the diff or plan to the model Actual is [configured to use](/cli/runners), which may keep its own record of the request.
+- Signed in, the tools that read Actual AI (`adr_show`, `adr_check`, `adr_discover` and `doctor`) may renew your stored sign-in when it has expired.
+
+No tool creates, publishes, accepts, updates or deletes a decision, refreshes the rule files, or overrides a rule. You do those with the Actual CLI. Your client can still turn off any tool by name; in Claude Code, add `mcp__actual__<tool>` to `permissions.deny` in your settings.

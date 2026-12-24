@@ -85,7 +85,7 @@ Codex has no plugin commands, so there's no `/actual:override`: type `actual ove
 
 Codex has no Read tool. The files a read-only shell command names (`cat`, `head`, `sed -n`, `grep`, `rg` and the like) are briefed after it runs, and the files a patch adds or updates are briefed before it applies. The per-session cap is the same 48,000 characters, kept by the CLI.
 
-Codex shows what a hook adds to the agent's context to the agent only, so each brief is announced as one line, such as `Actual AI: briefed 2 ADRs · 7 rules · src/auth/tokens.ts`. The agent never sees it. A read that briefs nothing new shows nothing, and there's no `/rules-brief`. `ACTUAL_RULES_BRIEF_NOTICE=off` drops the line and keeps the briefing. See [Rule briefs](/guides/rule-briefs).
+Codex shows what a hook adds to the agent's context to the agent only, so each brief is announced as one line, such as `Actual AI: briefed 2 ADRs · 7 rules · src/auth/tokens.ts`. The agent never sees it. A read that briefs nothing new shows nothing. `ACTUAL_RULES_BRIEF_NOTICE=off` drops the line and keeps the briefing. See [Rule briefs](/guides/rule-briefs).
 
 ## Session summary
 

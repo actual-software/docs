@@ -121,7 +121,7 @@ By default a check denies a rule at most three times in a session, then stops bl
 
 When the check is wrong for this change, override the rule instead of waiting it out: choose **Override** in the dialog, type `/actual:override <rule-id|all> [code] [reason]` in Claude Code, or type `actual override <rule-id|all> [code] [reason]` as a message in Codex. See [Overrides](/guides/overrides).
 
-`actual check-override` in a terminal refuses to run inside an agent's shell, or in a terminal Claude Code itself launched: "check-override must be run interactively, from an ordinary terminal — not through a script, an agent's tool call, or a terminal Claude Code itself launched." Run it from a separate, plain terminal window. Every round and override is recorded in `~/.actualai/actual/plan-check-overrides.log`.
+`actual check-override` in a terminal refuses to run inside an agent's shell, or in a terminal your agent launched: "Run this in a separate terminal window, not inside your agent or a terminal it opened. Nothing was overridden." From CLI 0.26.0 this includes Amp's shell. Every round and override is recorded in `~/.actualai/actual/plan-check-overrides.log`.
 
 ## Rule changes don't show up
 
@@ -129,8 +129,7 @@ The checks find the rules for a plan, path or change through a scope index cache
 
 ## Diagnostics to collect
 
-- **Ask your agent to diagnose.** The `actual` skill runs a read-only script that checks the CLI and its version, the runner binaries, the runner's sign-in, which keys are set (never their values), the plugin's `ACTUAL_` switches as your shell sees them and what each value does, the config file, the git repository and `actual status`. Switches that turn a check off or approve plans for you come first. It can't see rows set under `/plugin`.
-- **`ACTUAL_HOOK_DEBUG=1`** with `claude --debug` shows what the plugin's hooks did: the rules directory, the CLI's exit status, why a reply was dropped and how much context briefing has used.
+- **Run `actual doctor`**, or ask your agent to diagnose, which runs it. It's read-only and checks the CLI and where it runs from, the runner binaries, the runner's sign-in, which keys are set (never their values), the config file and the git repository. It also lists each of the plugin's `ACTUAL_` switches as your shell sees them, with what its value does, and puts first any that turn a check off or approve plans for you. Rows under `/plugin` aren't visible to it, and it says so.
 - **`ACTUAL_TELEMETRY_DEBUG=1`**, set before you start Claude Code, logs every telemetry event to `~/.actualai/actual/telemetry-debug/<session id>.jsonl`, and the plan and Stop checks name that file in their message. See [Privacy and telemetry](/resources/privacy-and-telemetry).
 - **The CLI's own reports:** `actual --version`, `actual version`, `actual config show` (keys redacted), `actual runners`, `actual auth` and `actual whoami`.
 
