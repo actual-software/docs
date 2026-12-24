@@ -63,6 +63,7 @@
               "plugin/skills/actual",
               "plugin/skills/adr-draft",
               "plugin/skills/adr-bootstrap",
+              "plugin/skills/adr-eval",
               "plugin/skills/report-bug"
             ]
           },
