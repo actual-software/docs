@@ -35,13 +35,15 @@ flowchart TD
     H -->|conflict| I["You choose: revise or override"]
     I -->|revise| G
     I -->|override| J["Turn ends"]
+    H -->|"conflict, on auto or bypassPermissions"| K["Your agent fixes it, or overrides and tells you"]
+    K --> H
     H -->|passes| J
 ```
 
 - **As the agent reads a file**, the plugin runs `actual rules brief` and puts the rules that govern that file in front of the agent before its first edit. A file the agent writes without reading first, usually a new one, is briefed when it writes it. Briefing is advisory and never blocks. [Rule briefs](/guides/rule-briefs) covers it.
 - **When the agent leaves plan mode**, the plugin runs `actual plan-check` on the plan before you see Claude Code's approval dialog. A plan that conflicts with a rule goes back to the agent with the reason.
 - **At the end of every turn**, the plugin runs `actual impl-check` on the turn's changes, committed ones included. A conflict sends the agent back to fix it, and the turn continues until the check passes.
-- **When a check denies**, Claude Code asks whether the agent should revise or whether you override the rules it denied, and why. With the dialog turned off, or for an unattended agent, the agent revises on its own. You can also type `/actual:override <rule-id|all> [code] [reason]` at any time. Only you can override; the agent can't record one from its shell. [Overrides](/guides/overrides) covers the choices.
+- **When a check denies**, Claude Code asks whether the agent should revise or whether you override the rules it denied, and why. On `auto` or `bypassPermissions`, it doesn't ask about changes: the agent fixes them or overrides the rule itself, and you see each time it does. With the dialog turned off, or for an unattended agent, the agent revises on its own. You can also type `/actual:override <rule-id|all> [code] [reason]` at any time. [Overrides](/guides/overrides) covers the choices.
 
 In Codex the same checks run with a few differences, the main one being that a plan is checked when the Plan-mode turn ends, so you see its first draft. [Codex](/guides/codex) lists them.
 
@@ -62,4 +64,4 @@ git diff HEAD | actual impl-check       # check a diff from stdin
 - In a repository with no rule files under `.actual/rules/`, the plugin runs no check.
 - If the CLI crashes or fails, you get a message, not a block. A missing CLI, or one too old for the plugin, stops your prompts with what to install or run ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)).
 - A rule that stays unresolved stops blocking after three denied rounds in a session.
-- An override clears a rule at both checks for the rest of the session.
+- An override you make clears a rule at both checks for the rest of the session. One your agent makes covers only the files the check found it in.

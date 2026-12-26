@@ -47,6 +47,8 @@ Codex has no plan-approval step, so the plan is checked when the Plan-mode turn 
 
 ## A blocked turn
 
+On automatic review, or with approvals off, a blocked change doesn't stop the turn. It goes back to the agent, which fixes it or [overrides the rule itself](/guides/overrides#when-your-agent-overrides) and tells you. The rest of this section is what happens in every other mode, and for plans in all of them.
+
 When either check blocks, the turn stops with a "Stopped" entry that starts "Actual AI stopped this turn." and names the decision the work breaks, each rule with its level, where the check found it and why. The agent doesn't revise or undo anything first. You choose what happens next:
 
 - **Fix it.** Reply `fix it`, or in your own words. The conflicts reach the agent with your message.
@@ -75,11 +77,11 @@ When a check blocks, the agent then shows the conflict and **Fix it: Codex chang
 
 ### Runs nobody is watching
 
-For a run with nobody to ask, such as `codex exec`, set `ACTUAL_UNATTENDED=on` or `ACTUAL_OVERRIDE_DIALOG=off`. A conflict then sends the agent straight back to revise. See [Unattended agents and CI](/guides/unattended-agents-and-ci).
+For a run with nobody to ask, such as `codex exec`, set `ACTUAL_UNATTENDED=on` or `ACTUAL_OVERRIDE_DIALOG=off`. A conflict then sends the agent straight back to revise. With approvals off, a blocked change goes back without either, and the agent can [override the rule itself](/guides/overrides#when-your-agent-overrides). See [Unattended agents and CI](/guides/unattended-agents-and-ci).
 
 ## Overrides
 
-Codex has no plugin commands, so there's no `/actual:override`: type `actual override <rule-id|all> [code] [reason]` as a message. An override can't come from the agent's own shell, because the CLI refuses one from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
+Codex has no plugin commands, so there's no `/actual:override`: type `actual override <rule-id|all> [code] [reason]` as a message. The CLI refuses an override in your name from any process carrying Codex's `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. `actual check-override` from a terminal outside Codex works too.
 
 ## Briefing
 

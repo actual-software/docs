@@ -128,7 +128,7 @@ On Linux, when the CLI starts `claude` inside a Claude Code session and `CLAUDE_
 | `~/.actualai/actual/plan-check-sessions/*.diff` | The diff an `impl-check` hook round judged when it covered only some applicable rules, kept for a check of the rest. Readable only by you (`0600`); removed at the next prompt, after a round that judges every rule, or by the 7-day prune. Kept only with telemetry on or in debug mode, and never uploaded. |
 | `~/.actualai/actual/session-telemetry/` | The last hook-check result, duplicate-suppression flag and rules directories needed at session end. Files untouched for 7 days are removed on the next state write. Telemetry opt-out prevents recording, except that debug mode still records the directories. |
 | `~/.actualai/actual/task-ranks/` | Rule slugs and scores from session ranking, without the prompt. |
-| `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code |
+| `~/.actualai/actual/plan-check-overrides.log` | Every override and round-limit pass, with its reason and code. For one your agent made, also its permission mode and the files. An agent's reason is never sent to Actual, only its length |
 | `~/.actualai/actual/enforcement.jsonl` and `enforcement.lock` | The [local enforcement log](/cli/stats), one line per check round that reaches a verdict, and its lock file. Never uploaded. |
 | `~/.actualai/actual/adr-create-all/` | For each file `actual adr create --all` saves: its path, a SHA-256 of the text, the outcome and the decision id. The record is never sent. |
 | `~/.actualai/actual/update-check.yaml` | The last update check's answer, including the supported minimum when the registry sets one |

@@ -1,19 +1,73 @@
 ---
 title: Overrides
-description: Clear a rule a check denied for the rest of the session, and record why.
+description: Clear a rule a check denied, see when your agent does it itself, and record why.
 ---
 
-When `plan-check` or `impl-check` denies, the agent goes back to revise. When the denial is wrong, or you're going ahead anyway, you override the rule for the rest of the session and record why. Only you can: the CLI refuses an override that comes from the agent's own shell.
+When `plan-check` or `impl-check` denies, the agent goes back to revise. When the denial is wrong, or you're going ahead anyway, you override the rule for the rest of the session and record why.
+
+Who can override a denied change depends on how you run your agent. Where you approve its actions, only you can. Where nobody does, such as Claude Code on `auto`, [your agent can too](#when-your-agent-overrides), and it says so each time. A denied plan always needs you.
+
+## When your agent overrides
+
+| Mode | Who overrides a denied change |
+| --- | --- |
+| Claude Code on `auto` or `bypassPermissions` | Your agent, or you |
+| Codex on automatic review, or with approvals off | Your agent, or you |
+| Any other mode, and any agent whose mode Actual can't see, such as Amp | Only you |
+
+The agent is told to fix its work first, and to override only when the rule doesn't fit the case or you asked for something that conflicts with it. It overrides by ending its message with a line that names the rule and its reason. Actual then shows you what it did:
+
+```text
+⚠ Your agent overrode "Standard Library Only" (R-D-001), in api/client.py. You didn't approve this. Its reason: you asked for requests here
+```
+
+`claude -p` and `codex exec` don't print that notice, so there the agent's own line is what you see. It ends with "(my decision, not approved by you)".
+
+An agent's override covers less than yours. It holds only for the file the check named, or for the files it checked when it couldn't name one. The same rule still blocks in any other file, and in a covered file once a later turn changes it. It stops counting when you switch to a mode where you approve actions.
+
+To undo one, ask your agent to follow the rule.
+
+### Choose when agents may override
+
+```bash
+actual config set hooks.agent_overrides never
+```
+
+| Value | What it does |
+| --- | --- |
+| `auto` | Follows the mode, as the table above says. The default |
+| `always` | Your agent may override in every mode, in Claude Code and Codex |
+| `never` | Only a person overrides |
+
+`ACTUAL_AGENT_OVERRIDES` takes the same values and wins over the config. To keep the setting at `never` across sessions and users, turn on strict mode.
+
+### Strict mode
+
+Strict mode is off by default. Turn it on to require a person to override a rule on this computer:
+
+```bash
+actual strict on    # and `actual strict off` to turn it off
+```
+
+Both ask for your administrator password, or Touch ID if you've set it up for `sudo`. Turning it on asks too, because anything you could change without being asked, your agent could change as well. Overriding a rule never asks for the password. `actual strict` says whether it's on. It works on macOS and Linux, and needs plugin 4.0.0 or later: an older plugin reads some of the settings that switch checks off itself, before the CLI runs.
+
+With strict mode on, the Actual CLI ignores settings that turn checks off. The [round limit](#denials-and-their-limits) still applies.
+
+Strict mode helps prevent accidental changes to your checks. It relies on your computer’s administrator settings and the checks your plugin runs. Coverage is limited in Amp. Treat strict mode as a guardrail, not a security boundary.
+
+If your computer runs `sudo` without asking, your agent can turn strict mode off too, and `actual strict` warns you. Remove `NOPASSWD` for your account from the `sudo` settings to fix that. Don't run your agent as root.
 
 ## Denials and their limits
 
 In Claude Code, a plan that conflicts with a rule is denied before you see the approval dialog, and changes that conflict are denied at the end of the turn. The conflict goes back to the agent with the rule and the reason, and the turn continues until it's fixed.
 
-Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI fails, you get a message instead of a block; a missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)). The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1.
+Two limits keep governance out of the way of unrelated work. A rule stops blocking after three denied rounds in a session, counted per rule, so a new conflict always gets its own three. When the CLI fails, you get a message instead of a block; a missing CLI, or one too old for the plugin, blocks instead ([When the plugin blocks](/plugin/hooks#when-the-plugin-blocks)). The round limit is set by `ACTUAL_PLAN_CHECK_MAX_ROUNDS` for plans and `ACTUAL_IMPL_CHECK_MAX_ROUNDS` for changes, and must be at least 1. The hooks use 3 when it isn't.
 
 ## The dialog in Claude Code
 
-When a gate denies, a transcript row names the decision the work breaks and where, and Claude Code asks what should happen in its own select dialog:
+Where your agent may override, a denied change goes straight back to it and this dialog doesn't open. A denied plan still opens it. To be asked about changes in every mode, turn on [strict mode](#strict-mode).
+
+Everywhere else, when a gate denies, a transcript row names the decision the work breaks and where, and Claude Code asks what should happen in its own select dialog:
 
 ```text
 ▌ BLOCKED      "API calls go through the shared http client" · src/api/invoices.ts:2
@@ -88,15 +142,15 @@ The command runs only with a person at it: standard input has to be a real termi
 
 ## Override lifetime
 
-An override applies to both gates for the rest of the session, in the governed context it was made for: the session id together with the rules directory. A new session starts with every rule in force again.
+An override you make applies to both gates for the rest of the session, in the governed context it was made for: the session id together with the rules directory. A new session starts with every rule in force again.
 
 ## The override log
 
-Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog`), its code and reason, and which gate was blocking the rule. The CLI keeps both files readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too. [Actual stats](/cli/stats) reads the two logs to report how enforcement went.
+Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog` for yours, `agent` for your agent's, with its mode and the files), its code and reason, and which gate was blocking the rule. Your agent's reason stays on your machine; only its length is sent. The CLI keeps both files readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too. [Actual stats](/cli/stats) reads the two logs to report how enforcement went.
 
-## Overrides stay with a person
+## How Actual labels overrides in the log: yours or your agent’s
 
-The agent can't record an override for itself. The dialog's answer goes to the plugin, never to the agent, and the CLI refuses an in-session override from any process that carries Claude Code's `CLAUDECODE` marker, which every command the agent runs inherits. In Codex, it refuses one from a process carrying `CODEX_THREAD_ID` or `CODEX_SESSION_ID`. These checks raise the cost of an agent overriding itself; they're no cryptographic proof that a person acted.
+An override your agent makes is recorded as the agent's. The dialog's answer goes to the plugin, never to the agent, and the CLI refuses an override typed or chosen as yours from any process that carries a marker Claude Code, Codex, Amp or Cursor sets on the commands its agent runs. These checks raise the cost of an agent passing its override off as yours; they're no cryptographic proof that a person acted.
 
 ## Overrides in Codex
 

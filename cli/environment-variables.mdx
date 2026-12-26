@@ -82,4 +82,4 @@ The CLI never reads `OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_LOGS_EN
 
 ## Markers the agents set
 
-Claude Code and Codex set `CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT`, `CODEX_THREAD_ID` and `CODEX_SESSION_ID` in the shells they start, and you never set them yourself. `actual check-override` refuses to run where any of them is set, so an agent can't override a rule its own check denied. Run it from an ordinary terminal, as [Overrides](/guides/overrides) describes.
+Agents set a variable in the shells they start: `CLAUDECODE` and `CLAUDE_CODE_ENTRYPOINT` in Claude Code, `CODEX_THREAD_ID` and `CODEX_SESSION_ID` in Codex, `AMP_CURRENT_THREAD_ID` in Amp and `CURSOR_AGENT` in Cursor. You never set them yourself. `actual check-override` refuses to run where any of them is set, and `actual config set` refuses to turn a check off there. Run these commands from an ordinary terminal, as [Overrides](/guides/overrides) describes.

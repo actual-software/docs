@@ -40,7 +40,7 @@ CHANGELOG_TAG = "Actual CLI"
 # Sidebar groups of the CLI reference tab, in order. A command a release adds
 # that isn't listed here goes in "Other commands" until someone files it.
 NAV_GROUPS = [
-    ("Checks", ["plan-check", "impl-check", "check-override", "stats", "mcp"]),
+    ("Checks", ["plan-check", "impl-check", "check-override", "strict", "stats", "mcp"]),
     ("Rules and decisions", ["rules", "adr", "repo", "adr-bot", "advisor"]),
     ("Account", ["login", "logout", "whoami", "auth", "mint-token", "report-bug"]),
     ("Setup and upkeep", ["config", "runners", "models", "cache", "status", "doctor", "session", "version", "self-update", "plugin", "hook"]),

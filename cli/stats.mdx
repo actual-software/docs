@@ -43,8 +43,10 @@ A round passes when it doesn't block. Each ADR's row counts the rounds that judg
 | Checks | Rounds that judged the ADR |
 | Breaches | Rounds where one of its rules was judged conflicting |
 | Decisions | Rounds where the judge found the change deliberately sets one of its rules aside, which needs a person to decide. A hook blocks these like a breach; a check you run yourself warns. |
-| Overrides | Times one of its rules was overridden |
+| Overrides | Times one of its rules was overridden, by a person or by your agent |
 | Passed | The share of its checks with no breach |
+
+When your agent [overrode a rule itself](/guides/overrides#when-your-agent-overrides), the overrides line says how many times, such as `Overrides: 3, 2 by your agent (misread 1, other 2)`. `--json` has it as `by_agent`.
 
 ## The local enforcement log
 
