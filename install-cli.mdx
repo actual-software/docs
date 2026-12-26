@@ -71,6 +71,8 @@ From plugin 4.0.0, when a Claude Code session starts and the plugin can't find `
 - **Otherwise, when npm's global folder is on your PATH and you can write to it without `sudo`**, it runs `npm install -g @actualai/actual`.
 - **Otherwise**, it downloads the signed release into `~/.local/bin` and tells you to add that folder to your PATH. The plugin's hooks find it there already, and so do your agent's commands in Claude Code.
 
+The plugin leaves any file, link or folder at `~/.local/bin/actual` alone, even if it appears during the download. If your disk doesn't support hard links, install the CLI yourself with Homebrew or npm.
+
 You see one line saying where the CLI went, or why it couldn't be installed and how to install it yourself. After that the CLI keeps itself up to date ([Automatic updates](#automatic-updates)). The plugin tries at most once a day and gives up after 18 seconds. It doesn't install under `CI`, as root, on a system with no build (see [Platforms](#platforms)), or when `ACTUAL_CLI_INSTALL=off` is set. Codex runs the plugin's hooks only once the CLI has set them up, so in Codex install the CLI yourself.
 
 ### Build from source
