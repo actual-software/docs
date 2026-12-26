@@ -12,7 +12,7 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `runner` | string | unset | Pins every command to one runner: `claude-cli`, `anthropic-api`, `openai-api`, `codex-cli` or `cursor-cli`. `--runner` overrides it for one run. Unset, a configured `model` picks the runners that can serve it; with neither set, the checks try `claude-cli` and then `anthropic-api` (inside Codex, `codex-cli`, `openai-api`, `claude-cli`, then `anthropic-api`), and `actual adr-bot` detects one. |
-| `model` | string | unset | The model every runner uses, such as `sonnet`, `opus`, `haiku` or `gpt-5.2`. `--model` overrides it for one run. Unset, the Claude runners use Sonnet, `openai-api` uses `gpt-5.2`, and `codex-cli` and `cursor-cli` leave the choice to their own CLI. `actual config set` warns about a name `actual models` doesn't list. |
+| `model` | string | unset | The model every runner uses, such as `sonnet`, `opus`, `haiku` or `gpt-5.2`. `--model` overrides it for one run. Unset, the Claude runners use Sonnet, `openai-api` uses `gpt-5.2`, and `codex-cli` and `cursor-cli` leave the choice to their own CLI. `actual config set` warns about a name `actual models` doesn't list but saves it anyway, and the runner uses it as written. |
 | `anthropic_api_key` | string | unset | Anthropic key for `anthropic-api`, used when `ANTHROPIC_API_KEY` isn't set. |
 | `openai_api_key` | string | unset | OpenAI key for `openai-api` and `codex-cli`, used when `OPENAI_API_KEY` isn't set. |
 | `cursor_api_key` | string | unset | Cursor key for `cursor-cli`, used when `CURSOR_API_KEY` isn't set. |
