@@ -61,9 +61,11 @@ See [Unattended agents and CI](/guides/unattended-agents-and-ci) for the rest of
 
 ## Environment switches
 
-The hooks and the mod read these variables. Set them in the environment Claude Code or Codex starts from.
+Set these variables in the environment Claude Code or Codex starts from. Use the exact lowercase values in the table. For example, `ACTUAL_UNATTENDED=ON` won't turn on unattended mode. Use `ACTUAL_UNATTENDED=on` instead. For a switch that lists only `off`, `on` is the same as leaving it unset.
 
-To see which of these your shell has set and what each value does, ask your agent to diagnose the plugin. The `actual` skill's `scripts/diagnose.sh` lists them, puts any that turn a check off or approve plans for you first, and says when a value is ignored. It shows a value only when it's a short on/off or number, and it can't see `/plugin` rows.
+From Actual CLI 0.27.0, the session start hook warns you and your agent once per session about ignored hook settings and says what stayed in effect. For example, `ACTUAL_RULES_BRIEF_LIMIT=ten` leaves the default limit in effect. This warning doesn't cover the installer's `ACTUAL_CLI_INSTALL` or the prompt ranker's `ACTUAL_PROMPT_RANK`. If you turn off hooks with `ACTUAL_HOOKS=off` or `ACTUAL_PLAN_GATE=off`, you won't get a warning.
+
+Run `actual doctor` to see which switches your shell sets, starting with any that disable checks or approve plans for you. It can't see your `/plugin` rows. Both `actual doctor` and the session start hook suggest likely spellings, such as `ACTUAL_UNATTENDED` for `ACTUAL_UNATENDED`. They never show a misspelled variable's value. Warnings about ignored values show only short words or number-like values.
 
 | Variable | Values | Default | What it does |
 |---|---|---|---|
