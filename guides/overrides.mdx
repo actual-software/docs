@@ -27,6 +27,8 @@ An agent's override covers less than yours. It holds only for the file the check
 
 To undo one, ask your agent to follow the rule.
 
+When you’re signed in with telemetry on, Actual receives your agent’s explanation for each override. In **Insights**, your organization’s owners, admins and the Actual staff supporting your organization can read the reason under **Recent agent overrides**. [Privacy and telemetry](/resources/privacy-and-telemetry) explains what the CLI removes before sending it.
+
 ### Choose when agents may override
 
 ```bash
@@ -120,7 +122,7 @@ Like the dialog, the command needs the plugin's mod. [Slash command](/plugin/sla
 | `adr-outdated` | The decision is out of date |
 | `accepted` | The block is right, and you're going ahead anyway |
 
-A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. For an `other` override from a signed-in run, it also sends the typed reason, with anything that looks like a secret replaced by `[redacted]` and cut to 280 characters, and Actual AI shows it only to your organization's admins. Words you type after one of the five codes stay on your machine. Your reason does come back to the agent, though: an exception recorded from a terminal is repeated once, with its reason, in the next turn's check, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
+A reason that doesn't start with one of the five codes is recorded with the code `other`. Telemetry sends the code. When you're signed in with telemetry on, Actual receives the words you type only if the reason code is `other`. Your organization's owners, admins and Actual staff supporting your organization can read them. Your reason does come back to the agent, though: an exception recorded from a terminal is repeated once, with its reason, in the next turn's check, so it can reach the provider running your agent. Keep secrets out of it. [Privacy and telemetry](/resources/privacy-and-telemetry) has the details.
 
 ## Override from a terminal
 
@@ -146,7 +148,7 @@ An override you make applies to both gates for the rest of the session, in the g
 
 ## The override log
 
-Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog` for yours, `agent` for your agent's, with its mode and the files), its code and reason, and which gate was blocking the rule. Your agent's reason stays on your machine; only its length is sent. The CLI keeps both files readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too. [Actual stats](/cli/stats) reads the two logs to report how enforcement went.
+Each round that reaches a verdict is recorded in `~/.actualai/actual/enforcement.jsonl`. Overrides, round-limit passes and partly judged hook rounds go to `~/.actualai/actual/plan-check-overrides.log`, with how each override was issued (`terminal`, `session_prompt` or `session_dialog` for yours, `agent` for your agent's, with its mode and the files), its code and reason, and which gate was blocking the rule. The CLI keeps both files readable only by you. The session's own record, under `~/.actualai/actual/plan-check-sessions/`, holds the reason and code too. [Actual stats](/cli/stats) reads the two logs to report how enforcement went.
 
 ## How Actual labels overrides in the log: yours or your agent’s
 
