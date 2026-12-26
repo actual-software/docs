@@ -53,7 +53,7 @@ Both ask for your administrator password, or Touch ID if you've set it up for `s
 
 With strict mode on, the Actual CLI ignores settings that turn checks off. The [round limit](#denials-and-their-limits) still applies.
 
-Strict mode helps prevent accidental changes to your checks. It relies on your computer’s administrator settings and the checks your plugin runs. Coverage is limited in Amp. Treat strict mode as a guardrail, not a security boundary.
+Strict mode helps prevent accidental changes to your checks. It relies on your computer’s administrator settings and the checks your plugin runs. With plugin 4.0.0, Amp can still skip checks even when strict mode is on. Treat strict mode as a guardrail, not a security boundary.
 
 If your computer runs `sudo` without asking, your agent can turn strict mode off too, and `actual strict` warns you. Remove `NOPASSWD` for your account from the `sudo` settings to fix that. Don't run your agent as root.
 
