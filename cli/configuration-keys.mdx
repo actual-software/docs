@@ -3,7 +3,11 @@ title: Configuration keys
 description: Every key the Actual CLI reads from its config file, with its type, default and effect.
 ---
 
-The Actual CLI reads its settings from one YAML file, which it creates the first time it runs. Every key is optional, and a missing key takes the default below. Most teams never edit it: the plugin runs the CLI with these defaults.
+The Actual CLI keeps your personal settings in a YAML file it creates on first run. Your team can also commit a separate `.actual/config.yaml` at the repository root.
+
+## Repository default for decisions
+
+Set `adr.default_status` to `accepted` (the default) or `draft` in `.actual/config.yaml`. Edit this file directly. `actual config set` changes your personal settings, not this file. `actual adr refresh --json` reports the effective repository value in `default_status`, or `null` with a problem if the file is invalid. See [Accepted or draft](/guides/write-and-draft-decisions#accepted-or-draft).
 
 ## Keys
 

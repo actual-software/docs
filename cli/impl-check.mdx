@@ -40,6 +40,8 @@ actual impl-check [OPTIONS]
 {/* Hand-written below this line. The release job keeps it. */}
 ## Reading the result
 
+The check flags new, changed, staged or ignored files directly in the rules folder. The panel and hook notices name up to five and count the rest. `--json` and `--selection-only` include the repository-relative paths in `uncommitted_rules` only when there’s something to report. A file’s presence on the list doesn’t mean its rules applied to this check.
+
 For each rule the diff conflicts with, the panel shows `CONFLICT: <rule id> (<level>)`, then the rule's statement, the judge's reason and, in quotes, the part of the diff the verdict rests on. Each wraps to your terminal's width. A `DECISION` entry has the same shape and marks a change that deliberately supersedes the decision; it doesn't change the exit code.
 
 When a rule conflicts, `impl-check` then prints an error that names the conflicting rules, such as `implementation does not conform to R-1C57-001`, and exits 1. The reasons stay in the panel, and `--json` gives a script each verdict's reason.
