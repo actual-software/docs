@@ -12,9 +12,16 @@ description: How actual plan-check and actual impl-check choose the rules that a
 | Judges | Plan text, from the argument, `--plan-file` or stdin | A `git diff`: by default the working tree against `HEAD`, untracked files included, or every file git doesn't ignore before the repository's first commit; or a diff on stdin or in `--diff-file` |
 | In Claude Code | When the agent leaves plan mode, before you see the approval dialog | At the end of every turn, against the commit the turn started from, so work the agent committed or amended during the turn counts (see [Commits made during a turn](/cli/impl-check#commits-made-during-a-turn)). In a repository with no commit yet, every file git doesn't ignore counts, a first commit made during the turn included |
 | In Codex | When a Plan-mode turn ends | When any other turn ends |
+| In Amp | No plan check | At the end of a turn, including changes committed during the turn, even if the turn fails or you cancel it |
 | Round limit setting | `--max-rounds`, or `ACTUAL_PLAN_CHECK_MAX_ROUNDS` | `--max-rounds`, or `ACTUAL_IMPL_CHECK_MAX_ROUNDS` |
 
 [actual plan-check](/cli/plan-check) and [actual impl-check](/cli/impl-check) list every flag.
+
+### If an Amp turn stops early
+
+If a turn fails or you cancel it, Actual reports conflicts without restarting the agent. To review the blocking rules, run the `actual check-override` command from the notice in a separate terminal. If Actual can't run the check, you see a warning.
+
+If Amp stops before the check starts, Actual checks the changes when you next send a prompt in the same thread. This works only if the plugin hasn't reloaded. With that next prompt, the agent also gets a summary of any conflicts from the interrupted turn. They may have changed since then.
 
 ## How rules are selected
 
