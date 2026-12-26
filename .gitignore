@@ -1,0 +1,25 @@
+# Python bytecode (from running the release job's scripts and tests)
+__pycache__/
+*.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+
+# Node (mint CLI, local tooling)
+node_modules/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
