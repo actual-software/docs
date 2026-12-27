@@ -56,7 +56,7 @@ Each override is recorded with its code, how it was issued (`session_prompt` for
 ## When it can't record
 
 - **The mod didn't load.** The plugin records in-session overrides through its Claude Code mod, which needs Claude Code 2.1.287 or later. On 2.1.285 and 2.1.286, set `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1` to load it. Without the mod, the command adds no line at all; use `actual check-override` from a terminal.
-- **The agent tries it.** The CLI refuses an in-session override from any process carrying Claude Code's `CLAUDECODE` marker, which every command the agent runs inherits. This raises the cost of an agent overriding its own denial; it isn't a security boundary.
+- **The agent tries it.** The CLI refuses an in-session override from any process carrying a marker Claude Code, Codex, Amp or Cursor sets on the commands its agent runs. This raises the cost of an agent passing its override off as yours; it isn't a security boundary. Where your agent may override, it does so [in its own name](/guides/overrides#when-your-agent-overrides).
 
 ## From a terminal
 

@@ -11,13 +11,13 @@ Claude Code holds a plan that passes the check at its approval dialog until some
 
 - The plan check still runs first. A conflicting plan is denied and revised as before.
 - A plan that passes, or that couldn't be checked, is approved, and the session goes back to the permission mode it had before planning.
-- The denial dialog is off too, so the agent revises on its own.
+- The denial dialog is off too, so the agent revises on its own. On `auto` or `bypassPermissions`, it can also [override a rule itself](/guides/overrides#when-your-agent-overrides) for a change, never for a plan. To rule that out, turn on [strict mode](/guides/overrides#strict-mode).
 - After a turn that changed files, the agent ends by giving its answer again, so `claude -p` prints that answer and not its reply to the decisions question. `claude -p` gets this without unattended mode; `ACTUAL_PRINT_MODE=off` turns it off.
 - While it's on, it approves plans in every repository, with rules or without.
 
 It's off by default. Leave it off wherever a person reviews plans, because it approves on their behalf. `ACTUAL_UNATTENDED=on` or `=off` wins over the `/plugin` row, and `ACTUAL_HOOKS=off` turns it off along with every other hook. With only the plan check switched off, it approves every plan unchecked.
 
-In Codex, a run nobody is watching, such as `codex exec`, takes `ACTUAL_UNATTENDED=on` or `ACTUAL_OVERRIDE_DIALOG=off`. A conflict then sends the agent straight back to revise, instead of ending the turn to ask you. See [Codex](/guides/codex).
+In Codex, a run nobody is watching, such as `codex exec`, takes `ACTUAL_UNATTENDED=on` or `ACTUAL_OVERRIDE_DIALOG=off`. A conflict then sends the agent straight back to revise, instead of ending the turn to ask you. With approvals off or on automatic review, a change does that without either variable, and the agent can also override the rule itself. See [Codex](/guides/codex).
 
 ## Checks in CI
 
