@@ -213,7 +213,7 @@ actual adr update <id> --policy "<policy-id>=MUST: Services store relational dat
 actual adr update <id> --scope 'services/**' --scope '!services/legacy/**'
 ```
 
-With `--policy`, prefix a policy's id and `=` to keep it, write a new policy with no id, and leave a policy out to remove it. `--level` changes one policy's level and can't be combined with `--policy`. `--context` replaces the whole context, and `--clear-scope` applies the decision to its whole repository again. Editing the policy list can give the policies new ids, so take the ids for your next edit from the output `update` prints or from `actual adr show`.
+With `--policy`, prefix a policy's id and `=` to keep it, write a new policy with no id, and leave a policy out to remove it. A `WAIVED` policy, which switches off another decision's policy, can't be listed: leave it out and it stays where it was. `--level` changes one policy's level and can't be combined with `--policy`. `--context` replaces the whole context, and `--clear-scope` applies the decision to its whole repository again. Editing the policy list can give the policies new ids, so take the ids for your next edit from the output `update` prints or from `actual adr show`.
 
 ## When the repository is outside Actual AI
 
