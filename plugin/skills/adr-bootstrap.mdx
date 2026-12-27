@@ -126,7 +126,7 @@ For 100 or more, or whenever you'd rather choose in your editor, it offers a rev
 
 You set `keep` to `no` for a draft to skip, can edit any draft below its first line, and tell your agent when you're done. It creates the drafts you kept, with your edits and without that first line, then deletes the review file and the drafts it lists, kept or skipped, unless you ask to keep the skipped ones. Nothing else in `docs/adr/drafts/` is removed, even a file whose name matches a draft's. Because the review file also has the line `<!-- adr-bootstrap review -->`, a later run that finds one left unfinished offers to finish or remove it, as [Decisions you already have](#decisions-you-already-have) describes.
 
-Signed out, there's no status to pick: each pick becomes an accepted decision document in `docs/adr/` with its rule file in `.actual/rules/`, which the checks enforce at once. For drafts, sign in first; see [Sign in](/sign-in).
+Signed out, `adr-bootstrap` uses `adr-draft` to create your picks with `--status accepted` after you approve them. Each accepted decision gets a document in `docs/adr/` and a rule file in `.actual/rules/`. Neither skill offers a draft option while signed out. To save a local draft, run `actual adr create` yourself with `--status draft`.
 
 `adr-draft` then creates the picks in ranked order with the content you saw, checks each one and reports them.
 

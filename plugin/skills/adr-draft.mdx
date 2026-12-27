@@ -26,10 +26,10 @@ What each command does depends on whether you're signed in to Actual AI with `ac
 
 | Signed out | Signed in |
 |---|---|
-| `create` writes an accepted decision document to `docs/adr/` and its rule file to `.actual/rules/`, so the checks enforce it at once on the files its scope matches | `create` saves a decision to Actual AI, accepted or a draft as you pick, and writes no file; for an accepted one, the next `actual adr refresh`, which the plugin's hooks run, writes its rule file to `.actual/rules/` |
+| Once you say yes, the skill passes `--status accepted` and writes an accepted decision document to `docs/adr/` and its rule file to `.actual/rules/`, so the checks enforce it at once on the files its scope matches | `create` saves a decision to Actual AI, accepted or a draft as you pick, and writes no file; for an accepted one, the next `actual adr refresh`, which the plugin's hooks run, writes its rule file to `.actual/rules/` |
 | `update` rewrites the decision document and its rule file | `update` changes the decision in Actual AI |
 | `delete` removes both files, and `git restore` brings back a file git tracks while the deletion is uncommitted | `delete` archives the decision, and `actual adr restore <id>` brings it back |
-| No drafts: they live in Actual AI, so sign in first for one | A draft governs once someone publishes it |
+| For a local draft, run `actual adr create` yourself with `--status draft` | A draft governs once someone publishes it |
 
 From a CLI newer than 0.23.0, when a glob in a decision's scope matches no file in the repository, such as `servcies/**` in a repository with `services/`, signed-out `create` and `update` warn, usually with the command that fixes it. The agent shows you that warning, and after a create asks whether to fix the glob or keep it for files that come later. When no glob in the scope matches a file, it tells you the checks don't apply the decision until a file matches.
 
@@ -54,7 +54,7 @@ Signed in, the agent doesn't ask you to connect or add anything. When the checko
     It runs `actual adr create`, `update` or `delete` from the repository root with the content you saw. Signed out, it then checks the new or changed file with `actual adr check`. When the check names a likely duplicate among your ADRs, it shows you both and asks whether to keep the new ADR, fold it into the existing one or remove it. Signed in, Actual AI refuses a decision that looks like one the repository already has, and the agent sends it anyway only when you say to keep it after seeing the match.
   </Step>
   <Step title="Report">
-    Signed out, it names the decision document and the rule file it wrote, rewrote or removed; both are yours to commit with your change. Signed in, it gives the decision's id and status in Actual AI, and for a draft, how to publish it.
+    Signed out, it names the decision document and the rule file it wrote, rewrote or removed; both are yours to commit with your change. If the CLI saved a draft, the agent tells you it has no rule file and how to publish it. Signed in, it gives the decision's id and status in Actual AI, and for a draft, how to publish it.
   </Step>
 </Steps>
 
@@ -102,7 +102,7 @@ Signed out, the CLI refuses `create --all`, since sending needs a sign-in, and t
 ## Requirements
 
 - **The Actual CLI**, which creates, changes and removes the ADRs. Check with `actual --version`, and upgrade the way you installed it, such as `npm install -g @actualai/actual@latest` or `brew upgrade actual-software/actual/actual`; [Install the CLI](/install-cli#updates-by-install-method) has the command for each install method.
-- **A sign-in to Actual AI** only for drafts and for decisions kept in Actual AI. `actual login` opens a browser, so you run it yourself, in your terminal or, in Claude Code, by typing `! actual login` at the prompt; see [Sign in](/sign-in).
+- **A sign-in to Actual AI** only for decisions kept in Actual AI. `actual login` opens a browser, so you run it yourself, in your terminal or, in Claude Code, by typing `! actual login` at the prompt; see [Sign in](/sign-in).
 
 The skill comes with the plugin in Claude Code and Codex. To install it without the plugin, see [The skill on its own](/install-plugin#the-skill-on-its-own).
 
