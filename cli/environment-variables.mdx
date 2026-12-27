@@ -39,18 +39,16 @@ The plugin's own switches, such as `ACTUAL_UNATTENDED` and `ACTUAL_RULES_DIR`, a
 
 ## Runners
 
-The checks and `actual adr-bot` call a model through one of five runners. See [`actual runners`](/cli/runners) and the `runner` and `model` [configuration keys](/cli/configuration-keys).
+The checks call a model through one of five runners. See [`actual runners`](/cli/runners) and the `runner` and `model` [configuration keys](/cli/configuration-keys).
 
 | Variable | What it does | Values and default |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | The key for `anthropic-api`. Wins over `anthropic_api_key` in the config file. | An Anthropic API key. |
-| `OPENAI_API_KEY` | The key for `openai-api`, also handed to `codex-cli`, which otherwise uses its `codex login`. Wins over `openai_api_key`. | An OpenAI API key. `actual adr-bot` needs one to run `codex-cli` on any model but Codex's default. |
+| `OPENAI_API_KEY` | The key for `openai-api`, also handed to `codex-cli`, which otherwise uses its `codex login`. Wins over `openai_api_key`. | An OpenAI API key. |
 | `CURSOR_API_KEY` | The key handed to `cursor-cli`, which otherwise uses its `cursor-agent login`. Wins over `cursor_api_key`. | A Cursor API key. |
 | `CLAUDE_BINARY` | The `claude` binary `claude-cli` runs, in place of the one on `PATH`. | The path of an executable file. |
 | `CODEX_BINARY` | The `codex` binary `codex-cli` runs, in place of the one on `PATH`. | The path of an executable file. |
 | `CURSOR_BINARY` | The binary `cursor-cli` runs, in place of `cursor-agent` (or `agent`) on `PATH`. | The path of an executable file. |
-| `ANTHROPIC_API_BASE_URL` | The address `actual adr-bot` sends `anthropic-api` requests to. | A URL. Unset: Anthropic's API. |
-| `OPENAI_API_BASE_URL` | The address `actual adr-bot` sends `openai-api` requests to. | A URL. Unset: OpenAI's API. |
 
 ## Actual AI API
 
@@ -58,7 +56,7 @@ The checks and `actual adr-bot` call a model through one of five runners. See [`
 | --- | --- | --- |
 | `ACTUAL_API_URL` | The Actual AI API that signed-in commands (`actual adr`, `actual advisor`, `actual auth create-token`) call when their `--api-url` isn't given. Telemetry sent to this address carries your sign-in. | A URL. Unset: `https://api-service.api.prod.actual.ai`. |
 
-`actual adr-bot` and telemetry's default endpoint use the `api_url` [configuration key](/cli/configuration-keys) instead.
+The default telemetry endpoint uses the `api_url` [configuration key](/cli/configuration-keys) instead.
 
 ## Telemetry and updates
 

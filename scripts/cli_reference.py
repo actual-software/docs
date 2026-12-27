@@ -41,7 +41,7 @@ CHANGELOG_TAG = "Actual CLI"
 # that isn't listed here goes in "Other commands" until someone files it.
 NAV_GROUPS = [
     ("Checks", ["plan-check", "impl-check", "check-override", "stats", "mcp"]),
-    ("Rules and decisions", ["rules", "adr", "repo", "adr-bot", "advisor"]),
+    ("Rules and decisions", ["rules", "adr", "repo", "advisor"]),
     ("Account", ["login", "logout", "whoami", "auth", "mint-token", "report-bug"]),
     ("Setup and upkeep", ["config", "runners", "models", "cache", "status", "doctor", "session", "version", "self-update", "plugin", "hook"]),
 ]
