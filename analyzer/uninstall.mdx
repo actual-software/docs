@@ -33,6 +33,23 @@ gh api -X PUT "$r/$id" -f enforcement=disabled \
 
 It prints `{"enforcement":"disabled","name":"Enforce Checks"}`.
 
+### Find every repository with the ruleset
+
+Before you uninstall from the organization, find each repository that has an Enforce Checks ruleset. This checks every repository in `ORG` that isn't archived, one at a time, so it takes a few seconds per 10 repositories:
+
+```bash
+gh repo list ORG --limit 1000 --no-archived --json name --jq '.[].name' |
+  while read -r repo; do
+    if out=$(gh api "repos/ORG/$repo/rulesets?includes_parents=false" \
+      --jq '.[] | select(.name == "Enforce Checks") | "\(.id) \(.enforcement)"' \
+      2>/dev/null) && [ -n "$out" ]; then
+      echo "$repo $out"
+    fi
+  done
+```
+
+It prints one line for each ruleset, such as `actual-cli 29727068 active`: the repository, the ruleset's id and its enforcement. Keep the list, so you can set the same rulesets back to **Active** after [installing again](#install-again). A repository whose plan has no rulesets prints nothing.
+
 ## Remove one repository
 
 <Prompt description="**Computer use** · Revoke repository access" actions={["copy", "cursor"]}>
@@ -49,12 +66,14 @@ This works only when the installation uses **Only select repositories**. With **
 <Steps>
   <Step title="Open the installation">
     In your organization's **Settings** on GitHub, under **Third-party Access**, click **GitHub Apps**, then **Configure** next to **Actual AI Analyzer**.
+
+    GitHub can first ask you to **Confirm access** with a two-factor code, a passkey or your password, since installation settings need a recent sign-in. A coding agent has to ask you for it.
   </Step>
   <Step title="Remove the repository">
     Under **Repository access**, find the repository in the list and click the remove button (**×**) at the end of its row. The count goes down by one.
   </Step>
   <Step title="Save">
-    Click **Save**. The audit log records `integration_installation.repositories_removed` with the repository's name.
+    Click **Save**. GitHub saves the change, then sends you on to Actual AI's sign-in page; you don't need to sign in, since the change is already saved on GitHub. The audit log records `integration_installation.repositories_removed` with the repository's name.
   </Step>
   <Step title="Optional: remove it from Actual AI">
     The repository stays in your Actual AI organization with its decisions, which the CLI and plugin go on using. To remove it there too, remove it in [Settings → Repositories](https://app.actual.ai/settings?section=repositories). That deletes its decisions, as [Remove a repository](/guides/share-decisions-with-your-team#remove-a-repository) explains.
@@ -66,18 +85,22 @@ This works only when the installation uses **Only select repositories**. With **
 <Prompt description="**Computer use** · Uninstall from GitHub" actions={["copy", "cursor"]}>
 Uninstall the Actual AI Analyzer GitHub App from ORG, following "Uninstall from the organization" in `https://docs.actual.ai/analyzer/uninstall.md`. It removes the app from every repository and can't be undone, so ask me to confirm first.
 
-1. List the repositories the installation reaches and give me the list.
-2. Turn off the Enforce Checks ruleset on each repository that has one.
-3. In a browser signed in as an owner of ORG, click Uninstall under Danger zone and confirm.
+1. In a browser signed in as an owner of ORG, open the installation and give me the list of repositories under Repository access. If GitHub asks to Confirm access, ask me to do it.
+2. Run the command in "Find every repository with the ruleset" and give me its output. Turn off the Enforce Checks ruleset on each repository it lists.
+3. Click Uninstall under Danger zone and confirm.
 
 Done when the `gh api --paginate orgs/ORG/installations` command in `https://docs.actual.ai/analyzer/install.md` prints nothing.
 </Prompt>
 
-Write down the repositories under **Repository access** before you start, so you can pick the same ones if you install again.
+Before you start, [find every repository with the ruleset](#find-every-repository-with-the-ruleset) and turn it off on each one.
 
 <Steps>
   <Step title="Open the installation">
     In your organization's **Settings** on GitHub, under **Third-party Access**, click **GitHub Apps**, then **Configure** next to **Actual AI Analyzer**.
+
+    GitHub can first ask you to **Confirm access** with a two-factor code, a passkey or your password, since installation settings need a recent sign-in. A coding agent has to ask you for it.
+
+    Write down the repositories under **Repository access**, so you can pick the same ones if you install again. Only this page lists them: the API that does, `user/installations/ID/repositories`, answers `403` to a `gh auth login` token.
   </Step>
   <Step title="Uninstall">
     Scroll to **Danger zone** and click **Uninstall**.
@@ -92,9 +115,9 @@ Write down the repositories under **Repository access** before you start, so you
 
     ![The banner saying the uninstall job was queued](/images/analyzer/uninstall-queued.png)
 
-    In Actual AI, **Settings → Integrations** lists your organization with a **Disconnected** tag.
-
     From a terminal, the command in [Check the install](/analyzer/install#check-the-install) now prints nothing.
+
+    In Actual AI, **Settings → Integrations** can go on listing your organization as connected, with its **Disconnect** button and repositories, for minutes after GitHub finishes, instead of showing a **Disconnected** tag. Go by GitHub's result above. To install again in that case, click **Connect another GitHub account**, as [Install again](#install-again) shows.
   </Step>
 </Steps>
 
@@ -116,7 +139,19 @@ Report what Settings → Integrations shows afterwards.
 ## Install again
 
 <Prompt description="**Computer use** · Reconnect and re-enable" actions={["copy", "cursor"]}>
-Reinstall the Actual AI Analyzer GitHub App on ORG, following "Install again" in `https://docs.actual.ai/analyzer/uninstall.md` and then `https://docs.actual.ai/analyzer/install.md`. If Settings → Integrations shows ORG with a Disconnected tag, click Reconnect, not Connect GitHub. Once each repository is added in Actual AI again, set each Enforce Checks ruleset you turned off back to Active, then verify each repository with `https://docs.actual.ai/analyzer/verify.md`.
+Reinstall the Actual AI Analyzer GitHub App on ORG, following "Install again" in `https://docs.actual.ai/analyzer/uninstall.md` and then `https://docs.actual.ai/analyzer/install.md`. If Settings → Integrations shows ORG with a Disconnected tag, click Reconnect, not Connect GitHub. If it still shows ORG with a Disconnect button, click Connect another GitHub account. Once each repository is added in Actual AI again, set each Enforce Checks ruleset you turned off back to Active with the command in that section, then verify each repository with `https://docs.actual.ai/analyzer/verify.md`.
 </Prompt>
 
-[Install the app](/analyzer/install) from Actual AI as before. If your organization is listed as **Disconnected**, click **Reconnect**, which keeps the repositories Actual AI already reviews.
+[Install the app](/analyzer/install) from Actual AI as before. On **Settings → Integrations**:
+
+- If your organization is listed as **Disconnected**, click **Reconnect**, which keeps the repositories Actual AI already reviews.
+- If it's still listed with a **Disconnect** button, click **Connect another GitHub account**. GitHub then opens the same install page, and you come back to **Settings → Integrations**.
+
+Once each repository is added in Actual AI again, set each Enforce Checks ruleset you turned off back to **Active**: on GitHub, in the repository's **Settings → Rulesets → Rulesets**, click **Enforce Checks**, set **Enforcement status** to **Active** and click **Save changes**. Or from a terminal, find the ruleset's id as in [Turn off the ruleset first](#turn-off-the-ruleset-first), then:
+
+```bash
+gh api -X PUT "$r/$id" -f enforcement=active \
+  --jq '{name, enforcement}'
+```
+
+It prints `{"enforcement":"active","name":"Enforce Checks"}`. Then [verify the setup](/analyzer/verify) on each repository.
