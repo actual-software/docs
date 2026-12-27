@@ -38,6 +38,10 @@ actual impl-check [OPTIONS]
 0 when checked with no conflict (conforming or requires_decision), and when no rule applies or the diff is empty. 1 when a rule conflicts. 6 when the check couldn't run: no runner was available, the judge call failed, every changed path was left out, or the diff wasn't a readable git diff. With `--strict`, also 6 when no rule applies, the diff is empty, or only some of the rules that apply were judged. 5 when the check would have exited 0 but its report couldn't be written, or the diff file couldn't be read; a report that can't be written never changes a 1 or a 6. `--json`'s `reason` says why nothing was judged.
 
 {/* Hand-written below this line. The release job keeps it. */}
+## Where the diff comes from
+
+`actual impl-check` reads the diff from `--diff-file`, `--base`, or a piped stdin (read until it closes); if none of those is given, it checks your uncommitted working-tree changes. When stdin is an open pipe with nothing arriving, `impl-check` prints a note on stderr after 3 seconds showing how to add `< /dev/null` to check your uncommitted changes instead. If stdin closes empty while your working tree has uncommitted changes, it prints a warning on stderr with the same `< /dev/null` tip. An empty pipe still counts as nothing to check and exits `0`, or `6` when `--strict` is set.
+
 ## Reading the result
 
 For each rule the diff conflicts with, the panel shows `CONFLICT: <rule id> (<level>)`, then the rule's statement, the judge's reason and, in quotes, the part of the diff the verdict rests on. Each wraps to your terminal's width. A `DECISION` entry has the same shape and marks a change that deliberately supersedes the decision; it doesn't change the exit code.
