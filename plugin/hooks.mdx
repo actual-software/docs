@@ -3,7 +3,11 @@ title: "Hooks"
 description: "The hook events the plugin registers in Claude Code and Codex, the Actual CLI command each one runs, when they fail open and when they block."
 ---
 
-The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in each, and adds a mod in Claude Code. Past the [rule file refresh](#the-rule-file-refresh), every hook does nothing in a repository without rule files in `.actual/rules/` (or the directory `ACTUAL_RULES_DIR` names), except that in Claude Code the first prompt of a session tells your agent when the Actual CLI isn't installed. The refresh writes the first rule files for decisions in `docs/adr/` or in Actual AI, and in a repository no decision governs it tells your agent so once and offers the adr-bootstrap skill. The plan-approval hook also acts once you turn on unattended mode.
+The plugin works through hooks: Claude Code and Codex call a plugin script at fixed points in a session, and each script hands the moment to the Actual CLI. The plugin registers 7 hook events in each, and adds a mod in Claude Code. The CLI skips rule briefs and checks when it finds no rule files in `.actual/rules/` or the directory `ACTUAL_RULES_DIR` names. In Claude Code the first prompt of a session tells your agent when the Actual CLI isn't installed. The [rule file refresh](#the-rule-file-refresh) writes the first rule files for decisions in `docs/adr/` or in Actual AI, and in a repository no decision governs it tells your agent so once and offers the adr-bootstrap skill. The plan-approval hook also acts once you turn on unattended mode.
+
+If you start a session in a folder without rules, the Actual CLI looks for the nearest parent with committed rule files, up to the Git root. It stops before your home folder and never crosses into a parent repository. If it finds rules, you and your agent see which folder supplies them. If your folder has its own rules or you set `ACTUAL_RULES_DIR`, the CLI skips the search.
+
+To stop a subfolder from inheriting rules, commit `.actual/rules/.ungoverned` in that subfolder. You and your agent see the marker's path when it stops the search. Staging the marker alone has no effect. A folder's own rules take precedence over a marker in the same folder.
 
 ```mermaid
 flowchart LR
