@@ -4,7 +4,7 @@ sidebarTitle: Create with the GitHub CLI
 description: Create the Enforce Checks ruleset with one GitHub CLI command, and check it's in force.
 ---
 
-The command below makes the same ruleset as [Add the ruleset on GitHub](/analyzer/adr-enforce-ruleset), so a coding agent can add it without a browser. Run it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI. You need to be an admin of the repository, and `gh` signed in as you. Replace `ORG` and `REPO`, and run it once for each repository.
+The command below makes the same ruleset as [Add the ruleset on GitHub](/analyzer/adr-enforce-ruleset), so a coding agent can add it without a browser. Run it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI. You need to be an admin of the repository, and `gh` signed in as you. Replace `ORG` and `REPO`, and run it once for each repository. The check fails only after you choose what fails it in [ADR Enforcement settings](/analyzer/adr-enforcement-settings); until then it never blocks a merge.
 
 ## Create the ruleset
 

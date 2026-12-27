@@ -1,25 +1,28 @@
 ---
 title: ADR Enforcement settings
-sidebarTitle: Set mode and severity
-description: Choose per repository whether Actual AI reviews pull requests and which breaches fail the Actual ADR Enforce check, and how the check works with merge queues.
+sidebarTitle: Choose what fails the check
+description: Choose per repository whether Actual AI comments on pull requests and which breaches, if any, fail the Actual ADR Enforce check, and how the check works with merge queues.
 ---
 
-The [Enforce Checks ruleset](/analyzer/adr-enforce-ruleset) decides whether a pull request needs the **Actual ADR Enforce** check to merge. These settings decide when the check fails.
+The [Enforce Checks ruleset](/analyzer/adr-enforce-ruleset) decides whether a pull request needs the **Actual ADR Enforce** check to merge. These settings decide when the check fails. Until you choose what fails it, the check never fails, so the ruleset blocks nothing.
 
 ## Settings in Actual AI
 
-<Prompt description="**Computer use** · Read mode and severity" actions={["copy", "cursor"]}>
-Check the ADR Enforcement settings for REPO in Actual AI, following "Settings in Actual AI" in `https://docs.actual.ai/analyzer/adr-enforcement-settings.md`. In a browser signed in to `https://app.actual.ai` as an owner or admin, open Settings → Repositories, choose REPO and read its ADR Enforcement section. Report its Mode and Severity. Change them only if I asked, and only to a choice that page lists.
+<Prompt description="**Computer use** · Read the review settings" actions={["copy", "cursor"]}>
+Check the pull request review settings for REPO in Actual AI, following "Settings in Actual AI" in `https://docs.actual.ai/analyzer/adr-enforcement-settings.md`. In a browser signed in to `https://app.actual.ai` as an owner or admin, open Settings → Repositories, choose REPO and read its Pull request reviews section. Report whether Comment on pull requests is on and which choice Fail the Actual ADR Enforce check on has. Change them only if I asked, and only to a choice that page lists.
 </Prompt>
 
-What fails the check is set per repository in Actual AI, under [Settings → Repositories](https://app.actual.ai/settings?section=repositories), in the repository's **ADR Enforcement** section. Only owners and admins can change it.
+What fails the check is set per repository in Actual AI, under [Settings → Repositories](https://app.actual.ai/settings?section=repositories), in the repository's **Pull request reviews** section. Only owners and admins can change it.
 
 | Setting | Choice | What happens |
 |---|---|---|
-| **Mode** | **On** (default) | Actual comments on each pull request's breaches, and the check fails while a breach at or above **Severity** is open |
+| **Comment on pull requests** | **On** (default) | Actual comments on each pull request's breaches. Turning it back on after Off sets the check to **Never** |
 | | **Off** | Actual doesn't review the repository's pull requests, and the check never fails |
-| **Severity** | **Required** | Breaches of MUST and MUST NOT rules fail the check |
-| | **Recommended** | Breaches of SHOULD and SHOULD NOT rules fail it too |
+| **Fail the Actual ADR Enforce check on** | **Never** (default) | The check lists the breaches but never fails |
+| | **MUST rules** | Breaches of MUST and MUST NOT rules fail the check |
+| | **MUST and SHOULD rules** | Breaches of SHOULD and SHOULD NOT rules fail it too |
+
+To block merges on breaches, choose **MUST rules** or **MUST and SHOULD rules**, then add the [Enforce Checks ruleset](/analyzer/adr-enforce-ruleset).
 
 ## Merge queues
 
