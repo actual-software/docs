@@ -14,7 +14,9 @@ The Actual CLI sends usage telemetry to Actual, sends your plans, diffs and rule
 
 Signed out, `actual adr publish`, `actual adr update` and `actual adr delete` work on local files and send a review event with no decision id. `accept`, `reject`, `restore` and `unpublish` stop before reading a decision and report `not_signed_in`.
 
-The CLI's telemetry never carries plan text, diff content, source code, file contents, rule text, decision titles or policies, usernames or email addresses. Four things go only in a signed-in request: the text you type as the reason for an override coded `other` (with anything that looks like a secret replaced by `[redacted]`, cut to 280 characters, and shown only to your organization's admins), the file path of a claim the agent made about a decision that checked out against the turn's diff, the id of the decision an `actual adr` command saved or changed, and a session end's token totals per model.
+The CLI's telemetry never carries plan text, diff content, source code, file contents, rule text, decision titles or policies, usernames or email addresses. Four things go only in a signed-in request: the text you type as the reason for an override coded `other`, the file path of a claim the agent made about a decision that checked out against the turn's diff, the id of the decision an `actual adr` command saved or changed, and a session end's token totals per model.
+
+Before sending a typed override reason, the CLI replaces anything that looks like a secret with `[redacted]` and cuts the text to 280 characters. Typed reasons are shown to your organization's owners and admins, and Actual staff when supporting your organization.
 
 For those totals, the CLI reads a Claude Code transcript or Codex rollout on your machine when its session-end handler runs, and sends input, output, cache-read and cache-write counts, their source and the model names as the agent recorded them. A model name can include a cloud provider's deployment name. Signed out, it never opens the transcript for totals. The transcript's text and path stay on your machine. An unreadable transcript or a scan that exceeds 500 ms sends no totals, and a repeated end sends no update until another hook check completes.
 
@@ -27,7 +29,7 @@ For those totals, the CLI reads a Claude Code transcript or Codex rollout on you
 | Who can attribute them | Actual, as the first party. | Actual, through the repository the decisions belong to. |
 | Deletion | Deleted or unlinked when the account or organization is deleted, or on a verified request. | Not stored with an account, so a deletion request can't remove them. |
 
-Signed-out telemetry is pseudonymous, not anonymous. The installation id survives sign-in and sign-out. Once an installation has sent a signed-in event, Actual can link its signed-out events to your account. Repository hashes are plain hashes of the repository's URL, so anyone who knows a repository can recompute them and match its events. Actual doesn't sell telemetry. It doesn't share it for anyone else's purposes. Before check outcomes reach PostHog, Actual's servers pepper the account and organization hashes, so PostHog can't reverse them to raw ids.
+Signed-out telemetry is pseudonymous, not anonymous. The installation id survives sign-in and sign-out. From the CLI release after 0.26.0, which shows the [telemetry notice](#when-youre-told-about-telemetry), the CLI waits until it shows the notice to save a new installation id. It keeps an existing id. Once an installation has sent a signed-in event, Actual can link its signed-out events to your account. Repository hashes are plain hashes of the repository's URL, so anyone who knows a repository can recompute them and match its events. Actual doesn't sell telemetry. It doesn't share it for anyone else's purposes. Before check outcomes reach PostHog, Actual's servers pepper the account and organization hashes, so PostHog can't reverse them to raw ids.
 
 ## Records of what you do in the web app
 
@@ -48,6 +50,18 @@ These records differ from the CLI's telemetry in three ways:
 - They have no end date. They're deleted when your organization is deleted or on a verified deletion request for it. Deleting your Actual account alone doesn't remove them.
 
 Actual keeps them to measure how each organization creates and reviews its decisions in the web app, alongside what the CLI reports.
+
+## When you're told about telemetry
+
+Actual CLI shows a one-time notice before saving a new install ID, and a one-time sign-in notice when your CLI is connected to an organization.
+
+- **First session or terminal command:** You'll see the notice once on your first Claude Code or Codex session start (with plugin 4.0 or later and a CLI release after 0.26.0), or on stderr the first time you run an `actual` command in a terminal. On plugin 3.8.0, sessions don't show the notice, so you'll see it in a terminal instead.
+- **When it stays quiet:** The notice isn't shown on resume, compact, clear, or fork, in `claude -p` or unattended mode, in piped or CI runs, when the CLI's telemetry is off, or during `actual login` and `actual config set telemetry…`. A first `codex exec` run may show and count it.
+- **When you sign in:** You'll see a short sign-in notice after `actual login`, and once at the next eligible session start or terminal command when a new sign-in takes effect (such as via `ACTUAL_TOKEN` or switching organizations). Members see summaries in Actual. Your organization's owners and admins can also see typed override reasons, as can Actual staff when supporting your organization. Earlier usage from this install may be linked to your account.
+
+If the CLI already has an install ID, it keeps using it. Otherwise, each run sends a fresh temporary ID until the CLI shows the one-time notice and saves an ID. Piped and CI runs still send telemetry unless you turn it off. Even without a saved ID, repository hashes can link events to a repository.
+
+Turning off the CLI's telemetry (`actual config set telemetry.enabled false` or `ACTUAL_NO_TELEMETRY=1`) stops the CLI's telemetry events and the agent's end-of-turn question about which decisions it used, so the agent no longer runs `actual rules report-use`. It does not change the plugin's automatic approval of that command, and it does not affect the [records the Actual web app keeps](#records-of-what-you-do-in-the-web-app).
 
 ## Turning telemetry off
 
@@ -136,6 +150,8 @@ On Linux, when the CLI starts `claude` inside a Claude Code session and `CLAUDE_
 | `~/.actualai/actual/plugin-verify-claude.json`, `plugin-verify-codex.json` | The last plugin update check for each agent: the versions, the result, whether Actual turned the plugin off in Codex, and when you and your agent were last told. Never uploaded. |
 | `~/.actualai/actual/normalize-extractions/` | A model's reading of a decision written as prose, which `actual adr normalize --dry-run` keeps so the run that writes uses it. |
 | `~/.actualai/actual/telemetry-debug/` | Debug logs, only with `ACTUAL_TELEMETRY_DEBUG=1` |
+| `~/.actualai/actual/telemetry-notice` | Which version of the [telemetry notice](#when-youre-told-about-telemetry) you were shown, and a one-way hash of the organization, member and subject the sign-in text was shown for. Nothing from your sign-in's token. Never uploaded |
+| `~/.actualai/actual/telemetry-id` | The random installation id sent with check outcomes, created once the telemetry notice has been shown, never with telemetry off |
 
 An override's reason never goes into a prompt, but later hook rounds in that session repeat it to your agent, so it can reach the provider running the agent.
 
