@@ -2,6 +2,12 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Actual.AI Plugin",
+  "redirects": [
+    {
+      "source": "/cli/adr-bot",
+      "destination": "/guides/context-files-with-adr-bot"
+    }
+  ],
   "description": "Documentation for the Actual.AI Plugin: the Actual CLI and the plugin that checks your coding agent's plans and changes against your team's architecture decisions in Claude Code and Codex.",
   "colors": {
     "primary": "#047857",

@@ -11,24 +11,24 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 
 | Key | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `runner` | string | unset | Pins every command to one runner: `claude-cli`, `anthropic-api`, `openai-api`, `codex-cli` or `cursor-cli`. `--runner` overrides it for one run. Unset, a configured `model` picks the runners that can serve it; with neither set, the checks try `claude-cli` and then `anthropic-api` (inside Codex, `codex-cli`, `openai-api`, `claude-cli`, then `anthropic-api`), and `actual adr-bot` detects one. |
+| `runner` | string | unset | Pins every command to one runner: `claude-cli`, `anthropic-api`, `openai-api`, `codex-cli` or `cursor-cli`. `--runner` overrides it for one run. Unset, a configured `model` picks the runners that can serve it; with neither set, the checks try `claude-cli` and then `anthropic-api` (inside Codex, `codex-cli`, `openai-api`, `claude-cli`, then `anthropic-api`). |
 | `model` | string | unset | The model every runner uses, such as `sonnet`, `opus`, `haiku` or `gpt-5.2`. `--model` overrides it for one run. Unset, the Claude runners use Sonnet, `openai-api` uses `gpt-5.2`, and `codex-cli` and `cursor-cli` leave the choice to their own CLI. `actual config set` warns about a name `actual models` doesn't list. |
 | `anthropic_api_key` | string | unset | Anthropic key for `anthropic-api`, used when `ANTHROPIC_API_KEY` isn't set. |
 | `openai_api_key` | string | unset | OpenAI key for `openai-api` and `codex-cli`, used when `OPENAI_API_KEY` isn't set. |
 | `cursor_api_key` | string | unset | Cursor key for `cursor-cli`, used when `CURSOR_API_KEY` isn't set. |
 | `max_budget_usd` | number | unset | Spending cap in US dollars for each model call. Only `claude-cli` enforces it; the other runners take no per-request cap. |
 | `invocation_timeout_secs` | integer | `600` | Seconds one model call may take before it times out. The checks cap their own calls lower than this. |
-| `max_turns` | integer | `10` | Most agentic turns in one `actual adr-bot` tailoring call on `claude-cli`. |
+| `max_turns` | integer | `10` | Legacy turn limit. |
 | `max_tokens` | integer | `16384` | Most output tokens in one `anthropic-api` response. Raise it when responses come back cut off. |
 | `rules_min_score` | number | unset | The score a rule document must reach before `actual rules select` returns it or `actual rules brief` briefs it. Unset or `0` means no floor. A floor set for one repository with `--repo` wins over this one, and `--min-score` overrides both. |
-| `output_format` | string | `claude-md` | The file `actual adr-bot` writes: `claude-md` (`CLAUDE.md`), `agents-md` (`AGENTS.md`) or `cursor-rules` (`.cursor/rules/actual-policies.mdc`). |
-| `batch_size` | integer | `15` | ADRs in each `actual adr-bot` tailoring batch. |
-| `concurrency` | integer | `10` | Projects `actual adr-bot` tailors at once. |
-| `include_categories` | list | unset | ADR categories `actual adr-bot` always includes. `config set` takes them comma-separated. |
-| `exclude_categories` | list | unset | ADR categories `actual adr-bot` always leaves out. |
-| `include_general` | boolean | unset | Whether `actual adr-bot` includes general, language-agnostic ADRs. Unset leaves it to Actual AI. |
-| `max_per_framework` | integer | unset | Most ADRs `actual adr-bot` fetches for each framework. |
-| `api_url` | string | `https://api-service.api.prod.actual.ai` | The Actual AI API that `actual adr-bot` fetches ADRs from and telemetry goes to. Signed-in commands such as `actual adr` and `actual advisor` read [`ACTUAL_API_URL`](/cli/environment-variables) instead. |
+| `output_format` | string | `claude-md` | The file `actual status` inspects: `claude-md` (`CLAUDE.md`), `agents-md` (`AGENTS.md`) or `cursor-rules` (`.cursor/rules/actual-policies.mdc`). |
+| `batch_size` | integer | `15` | Legacy batch size. |
+| `concurrency` | integer | `10` | Legacy parallel project limit. |
+| `include_categories` | list | unset | Legacy category allowlist, comma-separated. |
+| `exclude_categories` | list | unset | Legacy category exclusions, comma-separated. |
+| `include_general` | boolean | unset | Legacy preference for language-independent ADRs. |
+| `max_per_framework` | integer | unset | Legacy limit per framework. |
+| `api_url` | string | `https://api-service.api.prod.actual.ai` | The default base URL for telemetry. Signed-in commands such as `actual adr` and `actual advisor` read [`ACTUAL_API_URL`](/cli/environment-variables) instead. |
 | `telemetry.enabled` | boolean | `true` | `false` stops every telemetry event, as `ACTUAL_NO_TELEMETRY` does. See [Privacy and telemetry](/resources/privacy-and-telemetry). |
 | `telemetry.otlp_logs_endpoint` | string | `/v1/logs` on `api_url` | The OTLP/HTTP logs URL for ADR, check and session-end events, used as written: HTTPS, or plain HTTP only to `localhost`, `127.0.0.1` or `[::1]`. `ACTUAL_OTLP_LOGS_ENDPOINT` overrides it. |
 | `telemetry.otlp_file` | string | unset | An absolute path to a local file that gets each of those event requests appended, one per line. `ACTUAL_OTLP_FILE` overrides it. |
@@ -42,7 +42,7 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 
 `batch_size`, `concurrency`, `max_turns`, `max_per_framework` and `invocation_timeout_secs` must be at least 1, `max_budget_usd` must be above zero, and `rules_min_score` can't be negative. `config set` refuses a value outside those limits, or one of the wrong type, and leaves the file as it was.
 
-The file also holds state the CLI writes for itself: the per-repository floors that `--repo` sets, ADRs you rejected in `actual adr-bot`, and the repository `actual advisor` remembers for each checkout. `actual adr-bot` keeps its cached analysis and tailoring in two files beside it, `analysis-cache.yaml` and `tailoring-cache.yaml`, so `actual config show` doesn't print them; `actual cache clear` deletes both.
+Actual CLI 0.27.0 keeps legacy settings and previously rejected ADRs, but no longer uses them to generate context files. The file also holds per-repository score floors and the repository `actual advisor` remembers for each checkout. `actual cache clear` removes `analysis-cache.yaml` and `tailoring-cache.yaml` beside the config file without changing your settings. See [Migrate from adr-bot](/guides/context-files-with-adr-bot).
 
 ## The config file
 
