@@ -47,9 +47,11 @@ Step 1 runs before anything else, in every scope. Your agent runs `actual adr di
 - MADR: `docs/decisions/`.
 - log4brains: the `adrFolder` in `.log4brains.yml`, and its packages' folders in a monorepo.
 - Backstage: the folder a `backstage.io/adr-location` annotation in a `catalog-info.yaml` names.
-- `docs/adrs/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/` and `decisions/`.
+- `docs/adrs/`, `docs/decision-records/`, `docs/architecture/decisions/`, `architecture/decisions/`, `adr/` and `decisions/`.
 
-An ADR there is a Markdown file named like `0001-use-postgres.md`, or one with Status, Context, Decision and Consequences headings or MADR's front matter. Indexes and templates, such as `README.md`, `index.md` and `template.md`, aren't ADRs. When there's nothing to convert, the agent goes on to step 3.
+An ADR there is a Markdown file named like `0001-use-postgres.md`, or one with Status, Context, Decision and Consequences headings or MADR's front matter. Indexes and templates, such as `README.md`, `index.md` and `template.md`, aren't ADRs.
+
+When none of those folders holds an ADR, the agent also searches the rest of `docs/`, leaving out `docs/adr/`, `docs/adr/drafts/` and `docs/adr-archive/`. There a file counts as an ADR only when it has Status, Context and Decision headings or MADR's front matter, since numbered tutorials, RFCs and release notes are common under `docs/`. It counts what it finds by folder and offers those ADRs in the same question as the listed folders'. When there's nothing to convert anywhere, the agent goes on to step 3.
 
 Otherwise it previews the files under `docs/adr/` with `actual adr normalize --all --dry-run --no-model`, which writes nothing and runs no model, and asks you one question: **Convert them**, the recommended answer, or **Leave them as they are**. The question says what a yes does: how many files convert as they stand, how many are decisions written as prose whose policies the CLI's own model writes with nobody reading them first, which folders' ADRs move into `docs/adr/` first, and how many have questions left for step 2.
 
