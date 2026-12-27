@@ -70,4 +70,6 @@ It leaves out a file whose own changes are over 160 KiB, such as a regenerated l
 - in the hook's notice, beside a conflict too;
 - as `skipped_files` in `--json`.
 
+The first time the hook leaves out paths in a session, it lists them. If the same paths are left out for the same reasons on the next turn, the notice gives a count instead: “The 2 paths named earlier in this session are still left out of the check. Review them yourself.” The list returns if the paths or reasons change, after a turn with nothing left out, or when a rule conflict blocks the turn.
+
 `status` covers only the files that were judged, so a CI job should treat a non-empty `skipped_files` as files someone still has to review; it lists every file and folder left out, whatever the reason. When every changed path is left out, `status` is `not_checked`, `reason` is `files_skipped`, and the check exits 6. A check that left out some files and judged the rest exits as its verdicts say, `--strict` included, so read `skipped_files` for those.
