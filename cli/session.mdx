@@ -45,3 +45,23 @@ When the rules folder can't be read, for example when `.actual/rules` is a file 
 The line leaves out the ADR count and the areas with no ADR, since both are measured against the rules. The hooks show it once a check is counted, or when the session already found an area with no ADR, and again whenever it changes. Otherwise they print nothing.
 
 In direct mode, `actual session summary --session <ID>` prints that line, prints the read error on stderr as `warning: …`, and exits 0, so a script checks `--json`, which writes nothing to stderr: `x` and `y` are 0, and `rules_error` gives the read error, such as `I/O error: Failed to read rules directory …: Permission denied (os error 13)`.
+
+## What a session added to context
+
+`actual session summary` estimates how many tokens Actual's briefs and check replies added to your agent's context during the session, for example: `3 of 12 ADRs added to context · briefs and checks added about 1.6k tokens`. Actual counts characters (never tokenizing) and estimates tokens at 2.62 characters per token. Only counts are stored on your machine, never the text itself, and nothing new is sent.
+
+- **What's counted:** rule briefs, the "briefing stopped" note, and the plan-check and end-of-turn check replies the agent reads (including, in Codex, conflicts handed to the agent on the next prompt).
+- **What's not counted:** lines shown only to you, the session-start message, ADR news Actual passes along, and override confirmations. The real total is somewhat higher than the estimate.
+- **When it appears:** compaction does not reset the count. In direct mode, the estimate appears as soon as anything is counted. In hooks, a higher number alone doesn't bring the summary line back; it appears the next time something else on the line changes.
+
+With `--json`, `actual session summary` includes a `context` object breaking down characters by source:
+
+```json
+"context": {
+  "brief_chars": 3500,
+  "plan_check_chars": 400,
+  "impl_check_chars": 292,
+  "total_chars": 4192,
+  "estimated_tokens": 1600
+}
+```
