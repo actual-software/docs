@@ -72,9 +72,21 @@ Codex's public plugin directory doesn't list plugins that carry hooks, so you wo
 
 ## Amp
 
-Copy [`amp/actual.ts`](https://github.com/actual-software/actual-plugin/blob/main/amp/actual.ts) from the plugin's repository into `~/.config/amp/plugins/` for every repository, or into `.amp/plugins/` in one. It needs Actual CLI 0.26.0 or later, and a thread's first prompt installs the CLI when it's missing.
+Copy [`amp/actual.ts`](https://github.com/actual-software/actual-plugin/blob/main/amp/actual.ts) from the plugin's repository into `~/.config/amp/plugins/` for every repository, or into `.amp/plugins/` in one.
 
-Amp then checks each turn's changes when the turn ends and sends your agent back over a conflict, and briefs the rules on the files your agent reads and edits. Amp has no plan check. While the CLI can't check a repository with rule files, Amp refuses edits there and tells you what to fix. To keep a conflict, run the `actual check-override` command Amp shows you in a separate terminal. Turn the checks off for Amp with `actual config set hooks.enabled false`, or start Amp with `ACTUAL_HOOKS=off` (see [Settings](/plugin/settings)).
+Amp needs Actual CLI 0.26.0 or later. If the workspace checkout has rule files but the CLI is missing, Amp tries to install it on the thread's first prompt. Decision files alone don't trigger installation.
+
+Amp picks up rules you add or remove while it's open, with no restart. By default, Amp looks in `.actual/rules/`. Set `ACTUAL_RULES_DIR` to use a different folder for rule briefs, checks and overrides. A relative path starts at the root of each checkout. An absolute path points every checkout to the same folder.
+
+With the CLI installed, the first prompt can generate missing rules from accepted decisions in the workspace checkout's `docs/adr/` folder. This also works for a subproject if its configured rules path ends in `.actual/rules`. Set `ACTUAL_ADR_REFRESH=off` to skip that refresh.
+
+Amp shows your agent the rules for files it reads and edits. At the end of a completed turn, Amp checks changes, including commits, separately in each checkout with rules: the workspace checkout and any checkout your agent edits or uses as a shell working directory. Those other checkouts still get checked if the workspace itself is outside Git.
+
+If a change conflicts with a rule, Amp sends your agent back to revise it. To keep the change, run the `actual check-override` command Amp shows you in a separate terminal. Amp has no plan check.
+
+If the CLI can't run or reports that it couldn't record a checkout's starting revision, Amp refuses edits there and tells you what to fix. Shell commands stay available for repairs. If the starting revision is missing, Amp warns once per checkout per turn when you use the shell.
+
+To turn off checks in Amp, run `actual config set hooks.enabled false` or start Amp with `ACTUAL_HOOKS=off`. See [Settings](/plugin/settings).
 
 ## The skill on its own
 
