@@ -41,7 +41,7 @@ Remove ORG/REPO from the Actual AI Analyzer installation, following "Remove one 
 1. Turn off the repository's Enforce Checks ruleset, as "Turn off the ruleset first" on that page shows.
 2. In a browser signed in as an owner of ORG, open the installation, remove only ORG/REPO under Repository access and click Save.
 
-Don't remove the repository from Actual AI unless I say so, because that deletes its decisions. Done when the installation no longer lists ORG/REPO.
+Don't remove the repository from Actual AI unless I say so, because that removes it for the whole team. Done when the installation no longer lists ORG/REPO.
 </Prompt>
 
 This works only when the installation uses **Only select repositories**. With **All repositories**, switch to **Only select repositories** and pick every other repository first, or uninstall instead.
@@ -57,7 +57,7 @@ This works only when the installation uses **Only select repositories**. With **
     Click **Save**. The audit log records `integration_installation.repositories_removed` with the repository's name.
   </Step>
   <Step title="Optional: remove it from Actual AI">
-    The repository stays in your Actual AI organization with its decisions, which the CLI and plugin go on using. To remove it there too, remove it in [Settings → Repositories](https://app.actual.ai/settings?section=repositories). That deletes its decisions, as [Remove a repository](/guides/share-decisions-with-your-team#remove-a-repository) explains.
+    The repository stays in your Actual AI organization with its decisions, which the CLI and plugin go on using. To remove it there too, remove it in [Settings → Repositories](https://app.actual.ai/settings?section=repositories). Its decisions are kept unless you also delete them, as [Remove a repository](/guides/share-decisions-with-your-team#remove-a-repository) explains.
   </Step>
 </Steps>
 
