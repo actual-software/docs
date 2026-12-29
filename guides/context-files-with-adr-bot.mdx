@@ -74,7 +74,7 @@ Tailoring runs on one of five runners. Claude Code CLI is the default.
 
 `actual status` checks the state of the output file: its managed markers and whether the content is stale. `--verbose` adds the full cached analysis and ADR counts.
 
-adr-bot caches its analysis and tailoring results between runs. `actual cache clear` removes them, and `--force` bypasses them for a single run.
+adr-bot caches its analysis and tailoring results between runs. `actual cache clear` removes them, and `--force` bypasses them for a single run. If your [config file](/cli/configuration-keys) has the same name as a cache file or its temporary file, the CLI leaves that cache in place.
 
 ```bash
 actual status --verbose

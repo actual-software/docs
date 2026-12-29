@@ -44,6 +44,8 @@ The Actual CLI reads its settings from one YAML file, which it creates the first
 
 The file also holds state the CLI writes for itself: the per-repository floors that `--repo` sets, ADRs you rejected in `actual adr-bot`, and the repository `actual advisor` remembers for each checkout. `actual adr-bot` keeps its cached analysis and tailoring in two files beside it, `analysis-cache.yaml` and `tailoring-cache.yaml`, so `actual config show` doesn't print them; `actual cache clear` deletes both.
 
+If `ACTUAL_CONFIG` names a cache file or its temporary file (`analysis-cache.yaml.tmp` or `tailoring-cache.yaml.tmp`), the CLI skips that cache to protect your settings. `actual cache clear` leaves any files for that cache in place and clears the other cache.
+
 ## The config file
 
 The file is `~/.actualai/actual/config.yaml`, created on first run and readable by your user only (mode `0600`). `actual config path` prints where it is. It can be up to 1 MiB; a change that would make it larger is refused and leaves the file as it was. The first time the CLI reads a file an earlier version wrote with its caches inside, it removes them and keeps your settings, so a file left over 1 MiB loads again.
