@@ -3,14 +3,15 @@ title: Write and draft decisions
 description: Write a decision and its rule file into your repository, or save it to Actual AI and publish it when it's ready.
 ---
 
-A decision governs your agent once its rule file sits under `.actual/rules/`. `actual adr create` puts it there, and your sign-in decides how. Signed out, it writes the decision and its rule file into your repository. Signed in with `actual login`, it saves the decision to Actual AI, where you can keep it as a draft and publish it when it's ready, and `actual adr refresh` writes its rule file into every teammate's checkout. `list`, `show`, `update`, `publish` and `delete` split the same way: signed out they work on the decision files under `docs/adr/`, and signed in on your organization's decisions in Actual AI.
+A decision governs your agent once its rule file sits under `.actual/rules/`. Signed out, `actual adr create` writes a decision under `docs/adr/` and adds a rule file only for an accepted decision. Signed in with `actual login`, it saves the decision to Actual AI and `actual adr refresh` brings accepted rules into each teammate's checkout. `list`, `show`, `update`, `publish` and `delete` work on local files when signed out and your organization's decisions when signed in.
 
 ## Write a decision into the repository
 
-Signed out, run `actual adr create` from the repository root with a title and one `--policy` per rule:
+To accept a decision you've reviewed while signed out, run `actual adr create` from the repository root with a title and one `--policy` per rule:
 
 ```bash
 actual adr create "Use Postgres for storage" \
+  --status accepted \
   --context "Each service picked its own database, and three engines are now in production." \
   --policy "MUST: Services store relational data in Postgres." \
   --policy "MUST NOT: Services open SQLite files outside tests." \
@@ -33,7 +34,7 @@ Commit both. [Decisions and rule files](/concepts/decisions-and-rule-files) cove
 | `--policy "<LEVEL>: <statement>"` | One policy per flag. The level is `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` or `MAY` |
 | `--deciders <NAMES>` | The decision's Deciders line. Signed out only, since a decision in Actual AI has none |
 | `--scope <GLOB>` | A path the decision applies to, relative to the repository root, one per flag. A leading `!` excludes a path. Leave it out for the whole repository |
-| `--status accepted` | The only status a signed-out `create` writes, so you can leave it out. See [Accepted or draft](#accepted-or-draft) |
+| `--status accepted` or `--status draft` | Choose whether the decision governs now or waits for publication. See [Accepted or draft](#accepted-or-draft) |
 | `--root <PATH>` | The repository root to write into. Defaults to the current directory |
 | `--allow-duplicate` | Writes the decision even when it looks like one already under `docs/adr/`. Pass it only when you mean to keep both |
 | `--json` | Prints the files written as JSON |
@@ -42,15 +43,15 @@ Before it writes anything, `create` runs the same check Actual AI runs before it
 
 With a CLI newer than 0.22.0, `create` also compares the new decision with the decision docs under `docs/adr/`, as `actual adr check` does. When it looks like one of them, it writes nothing, names each file it looks like, and exits 1. Change the decision it names instead, or run the same command with `--allow-duplicate` to write it anyway.
 
-`--file`, `--all`, `--repo` and `--status draft` belong to the signed-in pathway. Signed out, `create` refuses each one with what to do instead and exits 2.
+`--file`, `--all` and `--repo` require sign-in. Signed out, `create` refuses each one with what to do instead and exits 2.
 
 ## Accepted or draft
 
 An accepted decision governs at once: `plan-check` and `impl-check` read its rules. A draft is read by no check until it's published.
 
-Signed out, every decision `create` writes is accepted, whether you run it at a terminal or a coding agent runs it from its shell, a script or CI, since a draft lives in Actual AI. `update`, `publish` and `delete` keep it that way, so no file under `docs/adr/` turns into a draft. A decision your agent writes therefore governs the checks in that working tree at once, and you review it before you commit it, as you would any change.
+From CLI 0.27.0, `create` defaults to a draft in a shell started by Claude Code, Codex or Cursor, even with a terminal and whether you're signed in or out. A local draft has no rule file (`rule_file` is `null` in `--json`). Review the file and run `actual adr publish <id>` to accept it. On CLI 0.26.0, signed-out `create` accepts the decision by default and refuses `--status draft`.
 
-Signed in, `create` saves an accepted decision when you run it at a terminal and a draft when standard input isn't a terminal, so an agent never publishes a governing decision in Actual AI on its own. `--status accepted` or `--status draft` sets either one yourself. `create --all` takes no `--status`: each file keeps its own status, so a file marked accepted is published whether you or your agent runs it, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
+Outside an agent's shell, `create` defaults to accepted unless you're signed in and standard input isn't a terminal. Use `--status accepted` or `--status draft` to choose explicitly. `create --all` takes no `--status`: each file keeps its own status, as [Send every decision file to Actual AI](#send-every-decision-file-to-actual-ai) describes.
 
 A file already in another status still lists and shows: one written by hand or by another tool. `actual adr publish <id>` accepts it once it passes the check an accepted decision has to pass, and writes its rule file. A status of `proposed`, `pending`, `review`, `open` or `wip` reads as a draft, so such a file governs nothing until `publish` accepts it. A decision marked `superseded`, `deprecated`, `rejected`, `retired`, `obsolete`, `declined`, `abandoned` or `superceded` is one your team set aside, so it governs nothing and `publish` refuses it (exit 3) and leaves it as it is, rather than enforce it beside the decision that replaced it (CLI newer than 0.20.1, and for `proposed` through `wip` and `retired` through `superceded`, CLI newer than 0.22.0). To bring one back, change `status:` in its header to `draft`, then publish it.
 
@@ -108,7 +109,7 @@ actual adr delete <id>             # remove the file and its rule file
 
 Each change brings the decision's rule file in step before the command returns and names the rule file it wrote, rewrote or removed, so `plan-check` and `impl-check` read the change on their next run. `update` writes the whole file back, so it refuses a file with text or header fields outside the layout `create` writes rather than drop them; edit such a file yourself. It also refuses a file whose status doesn't govern (exit 3): a draft until `publish` accepts it, and a file your team set aside, such as a superseded one, which it names for you to edit yourself.
 
-`unpublish` is refused signed out, since a draft lives in Actual AI, and `delete` removes a file that shouldn't govern. `restore`, `accept` and `reject` act on what only Actual AI keeps, its archive and its suggestions, so signed out they're refused too, each with what to do instead. Every refusal exits 2.
+You can publish a local draft, but `unpublish`, `restore`, `accept` and `reject` require sign-in. Each exits 2 if you're signed out.
 
 ## Keep the rule files in step
 
