@@ -199,7 +199,7 @@ Signed in, these commands act on your organization's decisions in Actual AI and 
 | `actual adr accept <id>` | Accepts a suggestion |
 | `actual adr reject <id> --reason <TEXT>` | Rejects a suggestion; the reason, up to 10,000 characters, is saved with it |
 
-From CLI 0.19.0, `publish` also handles a draft Actual AI grouped from several policies, using the decision id or any policy row id in the group. It sends the group's accept request and reads the decision back, exiting 3 unless it is active.
+To publish a draft Actual AI grouped from several policies, use the current draft ID from `actual adr list`. A versioned draft requires that ID rather than a policy row ID. If someone changes the draft while you publish, [review the latest version](/cli/adr#publishing-a-grouped-draft) before trying again.
 
 A change reaches the repository's rule files with the next `actual adr refresh`.
 
