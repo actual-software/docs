@@ -369,6 +369,8 @@ With CLI newer than 0.23.0, `actual adr discover` lists each rule file under `.a
 
 ## Publishing a grouped draft
 
-From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. It doesn't treat a successful accept response as proof that the draft became active: it reads the decision back to check. An unconfirmed publish exits 3.
+From CLI 0.19.0, `actual adr publish <id>` can publish a draft Actual AI grouped from several policies. For an unversioned group, the CLI reads the decision back after publishing and exits 3 if it cannot confirm that the decision is active.
 
-Use an id from `actual adr list`. Any policy row id in the group works too. This is the signed-in pathway. A grouped decision still can't be restored with `actual adr restore`.
+When signed in, use the decision ID from `actual adr list`. For a versioned draft, use the current draft ID rather than a policy row ID. A grouped decision still can't be restored with `actual adr restore`.
+
+If someone changes a versioned decision while you run `actual adr update` or `actual adr publish`, the command stops without retrying against their edit. Run `actual adr show <id>` with the ID in the message and review the changes before trying again. If the message says the version is missing, [update the CLI](/install-cli#updates-by-install-method) and run `actual adr list` again.
